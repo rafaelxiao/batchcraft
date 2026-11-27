@@ -1,10 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy — BatchCraft</title>
   <link rel="stylesheet" href="assets/style.css" />
+  <style>
+    .lang-switcher select {
+      background: transparent; color: var(--text-sec); border: 1px solid var(--border, #2a2724);
+      border-radius: 6px; padding: 3px 6px; font-size: 0.75rem; font-family: inherit; cursor: pointer;
+    }
+    html[dir="rtl"] .nav-inner { flex-direction: row-reverse; }
+    html[dir="rtl"] .prose ul { padding-right: 22px; padding-left: 0; }
+  </style>
 </head>
 <body>
 
@@ -12,109 +20,839 @@
   <div class="nav-inner">
     <span class="nav-brand">BatchCraft</span>
     <div class="nav-links">
-      <a href="index.html">Home</a>
-      <a href="support.html">Support</a>
-      <a href="terms.html">Terms</a>
-      <div class="lang-switcher">
-        <a href="privacy.html" class="active">EN</a>
-        <a href="privacy-zh-hans.html">简体</a>
-        <a href="privacy-zh-hant.html">繁體</a>
-      </div>
+      <a href="index.html" data-i18n="nav.home">Home</a>
+      <a href="support.html" data-i18n="nav.support">Support</a>
+      <a href="terms.html" data-i18n="nav.terms">Terms</a>
+      <div class="lang-switcher"><select id="lang" aria-label="Language"></select></div>
     </div>
   </div>
 </nav>
 
 <div class="page-header container">
-  <h1>Privacy Policy</h1>
-  <p>Effective date: April 2025 &nbsp;·&nbsp; Developer: Yuxuan Xiao</p>
+  <h1 data-i18n="hdr.title">Privacy Policy</h1>
+  <p data-i18n="hdr.sub">Effective date: April 2025 · Developer: Yuxuan Xiao</p>
 </div>
 
 <div class="prose">
 
   <div class="highlight-box">
-    <strong>Short version:</strong> BatchCraft does not collect, transmit, or store any of your personal data or photos on any server. Everything stays on your device.
+    <strong data-i18n="short.label">Short version:</strong> <span data-i18n="short.body">BatchCraft does not collect, transmit, or store any of your personal data or photos on any server. Everything stays on your device.</span>
   </div>
 
-  <h2>1. Overview</h2>
-  <p>
-    BatchCraft ("the app", "we", "our") is a photo editing app for iOS developed by Yuxuan Xiao ("developer"). This Privacy Policy explains what information the app accesses, how it is used, and your rights regarding that information.
-  </p>
+  <h2 data-i18n="s1">1. Overview</h2>
+  <p data-i18n="p1">BatchCraft ("the app", "we", "our") is a photo editing app for iOS developed by Yuxuan Xiao ("developer"). This Privacy Policy explains what information the app accesses, how it is used, and your rights regarding that information.</p>
 
-  <h2>2. Information We Access</h2>
-  <p>The app requests access to your device's photo library solely to enable its core functionality:</p>
+  <h2 data-i18n="s2">2. Information We Access</h2>
+  <p data-i18n="p2a">The app requests access to your device's photo library solely to enable its core functionality:</p>
   <ul>
-    <li>Reading photos you select for editing</li>
-    <li>Saving edited photos back to your library</li>
+    <li data-i18n="p2li1">Reading photos you select for editing</li>
+    <li data-i18n="p2li2">Saving edited photos back to your library</li>
   </ul>
-  <p>
-    <strong>No photos are ever transmitted off your device.</strong> All image processing happens locally using Apple's CoreImage framework. We never upload, transmit, or store your photos on any server.
-  </p>
-  <p>You may deny photo library access at any time in iOS Settings → Privacy & Security → Photos. The app will not function without this permission.</p>
+  <p data-i18n="p2b">No photos are ever transmitted off your device. All image processing happens locally using Apple's CoreImage framework. We never upload, transmit, or store your photos on any server.</p>
+  <p data-i18n="p2c">You may deny photo library access at any time in iOS Settings → Privacy &amp; Security → Photos. The app will not function without this permission.</p>
 
-  <h2>3. Data We Do Not Collect</h2>
-  <p>The app does not collect, store, or transmit:</p>
+  <h2 data-i18n="s3">3. Data We Do Not Collect</h2>
+  <p data-i18n="p3a">The app does not collect, store, or transmit:</p>
   <ul>
-    <li>Personal information (name, email, phone number)</li>
-    <li>Location data</li>
-    <li>Device identifiers or advertising IDs</li>
-    <li>Usage analytics or crash reports</li>
-    <li>Health or fitness data</li>
-    <li>Contacts or calendar data</li>
-    <li>Browsing history or search history</li>
+    <li data-i18n="p3li1">Personal information (name, email, phone number)</li>
+    <li data-i18n="p3li2">Location data</li>
+    <li data-i18n="p3li3">Device identifiers or advertising IDs</li>
+    <li data-i18n="p3li4">Usage analytics or crash reports</li>
+    <li data-i18n="p3li5">Health or fitness data</li>
+    <li data-i18n="p3li6">Contacts or calendar data</li>
+    <li data-i18n="p3li7">Browsing history or search history</li>
   </ul>
 
-  <h2>4. Local Storage</h2>
-  <p>The app stores the following data locally on your device only:</p>
+  <h2 data-i18n="s4">4. Local Storage</h2>
+  <p data-i18n="p4a">The app stores the following data locally on your device only:</p>
   <ul>
-    <li>Edit presets you create (saved to app's local container)</li>
-    <li>Imported LUT (look-up table) filter files you add manually</li>
-    <li>Edit states for photos in your library (to resume edits across sessions)</li>
+    <li data-i18n="p4li1">Edit presets you create (saved to app's local container)</li>
+    <li data-i18n="p4li2">Imported LUT (look-up table) filter files you add manually</li>
+    <li data-i18n="p4li3">Edit states for photos in your library (to resume edits across sessions)</li>
   </ul>
-  <p>This data is stored entirely on your device using iOS's local file system. It is never synced to iCloud, transmitted to servers, or shared with any third party. Deleting the app removes all locally stored data.</p>
+  <p data-i18n="p4b">This data is stored entirely on your device using iOS's local file system. It is never synced to iCloud, transmitted to servers, or shared with any third party. Deleting the app removes all locally stored data.</p>
 
-  <h2>5. In-App Purchases</h2>
-  <p>
-    BatchCraft offers a one-time Pro unlock ($4.99) processed entirely by Apple through the App Store. We never see your payment details, billing address, or any financial information. Apple's privacy practices apply to that transaction. You can review Apple's Privacy Policy at <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">apple.com/legal/privacy</a>.
-  </p>
-  <p>Purchase status (whether Pro is unlocked) is verified locally via Apple's StoreKit framework. No account creation is required.</p>
+  <h2 data-i18n="s5">5. In-App Purchases</h2>
+  <p data-i18n="p5a">BatchCraft offers a one-time Pro unlock ($4.99) processed entirely by Apple through the App Store. We never see your payment details, billing address, or any financial information. Apple's privacy practices apply to that transaction.</p>
+  <p data-i18n="p5b">Purchase status (whether Pro is unlocked) is verified locally via Apple's StoreKit framework. No account creation is required.</p>
 
-  <h2>6. Third-Party Libraries</h2>
-  <p>The app uses the following open-source library:</p>
+  <h2 data-i18n="s6">6. Third-Party Libraries</h2>
+  <p data-i18n="p6a">The app uses the following open-source library:</p>
   <ul>
-    <li><strong>Mantis</strong> (image cropping) — open-source, runs entirely on-device, collects no data</li>
+    <li data-i18n="p6li1">Mantis (image cropping) — open-source, runs entirely on-device, collects no data</li>
   </ul>
-  <p>No third-party analytics SDKs, advertising SDKs, or data-sharing services are included.</p>
+  <p data-i18n="p6b">No third-party analytics SDKs, advertising SDKs, or data-sharing services are included.</p>
 
-  <h2>7. Children's Privacy</h2>
-  <p>
-    The app is not directed at children under the age of 13. We do not knowingly collect any personal information from children. If you believe a child has provided personal information, please contact us and we will take steps to remove it.
-  </p>
+  <h2 data-i18n="s7">7. Children's Privacy</h2>
+  <p data-i18n="p7">The app is not directed at children under the age of 13. We do not knowingly collect any personal information from children. If you believe a child has provided personal information, please contact us and we will take steps to remove it.</p>
 
-  <h2>8. Changes to This Policy</h2>
-  <p>
-    We may update this Privacy Policy from time to time. The updated version will be posted at this URL. We encourage you to review this page periodically. Continued use of the app after changes constitutes acceptance of the updated policy.
-  </p>
+  <h2 data-i18n="s8">8. Changes to This Policy</h2>
+  <p data-i18n="p8">We may update this Privacy Policy from time to time. The updated version will be posted at this URL. We encourage you to review this page periodically. Continued use of the app after changes constitutes acceptance of the updated policy.</p>
 
-  <h2>9. Contact</h2>
-  <p>
-    If you have questions or concerns about this Privacy Policy, please contact:
-  </p>
-  <p>
-    <strong>Yuxuan Xiao</strong><br />
-    Email: <a href="mailto:rafaelxiao@hotmail.com">rafaelxiao@hotmail.com</a>
-  </p>
+  <h2 data-i18n="s9">9. Contact</h2>
+  <p data-i18n="p9a">If you have questions or concerns about this Privacy Policy, please contact:</p>
+  <p data-i18n="p9b">Yuxuan Xiao · rafaelxiao@hotmail.com</p>
 
 </div>
 
 <footer>
   <div class="footer-links">
-    <a href="index.html">Home</a>
-    <a href="privacy.html">Privacy Policy</a>
-    <a href="terms.html">Terms of Use</a>
-    <a href="support.html">Support</a>
+    <a href="index.html" data-i18n="footer.home">Home</a>
+    <a href="privacy.html" data-i18n="footer.privacy">Privacy Policy</a>
+    <a href="terms.html" data-i18n="footer.terms">Terms of Use</a>
+    <a href="support.html" data-i18n="footer.support">Support</a>
   </div>
-  <p>© 2025 Yuxuan Xiao. All rights reserved.</p>
+  <p data-i18n="footer.copy">© 2025 Yuxuan Xiao. All rights reserved.</p>
 </footer>
+
+<script>
+const NAMES = {
+  "en":"English","zh-Hans":"简体中文","zh-Hant":"繁體中文","ja":"日本語","ko":"한국어",
+  "de":"Deutsch","fr":"Français","es":"Español","pt-BR":"Português (Brasil)","ru":"Русский",
+  "ar":"العربية","id":"Bahasa Indonesia","ms":"Bahasa Melayu","tr":"Türkçe","nb":"Norsk bokmål",
+  "nl":"Nederlands","vi":"Tiếng Việt","th":"ไทย"
+};
+
+const I18N = {
+  "en": {
+    "meta.title":"Privacy Policy — BatchCraft",
+    "nav.home":"Home","nav.support":"Support","nav.terms":"Terms",
+    "hdr.title":"Privacy Policy","hdr.sub":"Effective date: April 2025 · Developer: Yuxuan Xiao",
+    "short.label":"Short version:","short.body":"BatchCraft does not collect, transmit, or store any of your personal data or photos on any server. Everything stays on your device.",
+    "s1":"1. Overview",
+    "p1":"BatchCraft (\"the app\", \"we\", \"our\") is a photo editing app for iOS developed by Yuxuan Xiao (\"developer\"). This Privacy Policy explains what information the app accesses, how it is used, and your rights regarding that information.",
+    "s2":"2. Information We Access",
+    "p2a":"The app requests access to your device's photo library solely to enable its core functionality:",
+    "p2li1":"Reading photos you select for editing","p2li2":"Saving edited photos back to your library",
+    "p2b":"No photos are ever transmitted off your device. All image processing happens locally using Apple's CoreImage framework. We never upload, transmit, or store your photos on any server.",
+    "p2c":"You may deny photo library access at any time in iOS Settings → Privacy & Security → Photos. The app will not function without this permission.",
+    "s3":"3. Data We Do Not Collect",
+    "p3a":"The app does not collect, store, or transmit:",
+    "p3li1":"Personal information (name, email, phone number)","p3li2":"Location data",
+    "p3li3":"Device identifiers or advertising IDs","p3li4":"Usage analytics or crash reports",
+    "p3li5":"Health or fitness data","p3li6":"Contacts or calendar data","p3li7":"Browsing history or search history",
+    "s4":"4. Local Storage",
+    "p4a":"The app stores the following data locally on your device only:",
+    "p4li1":"Edit presets you create (saved to app's local container)",
+    "p4li2":"Imported LUT (look-up table) filter files you add manually",
+    "p4li3":"Edit states for photos in your library (to resume edits across sessions)",
+    "p4b":"This data is stored entirely on your device using iOS's local file system. It is never synced to iCloud, transmitted to servers, or shared with any third party. Deleting the app removes all locally stored data.",
+    "s5":"5. In-App Purchases",
+    "p5a":"BatchCraft offers a one-time Pro unlock ($4.99) processed entirely by Apple through the App Store. We never see your payment details, billing address, or any financial information. Apple's privacy practices apply to that transaction.",
+    "p5b":"Purchase status (whether Pro is unlocked) is verified locally via Apple's StoreKit framework. No account creation is required.",
+    "s6":"6. Third-Party Libraries",
+    "p6a":"The app uses the following open-source library:",
+    "p6li1":"Mantis (image cropping) — open-source, runs entirely on-device, collects no data",
+    "p6b":"No third-party analytics SDKs, advertising SDKs, or data-sharing services are included.",
+    "s7":"7. Children's Privacy",
+    "p7":"The app is not directed at children under the age of 13. We do not knowingly collect any personal information from children. If you believe a child has provided personal information, please contact us and we will take steps to remove it.",
+    "s8":"8. Changes to This Policy",
+    "p8":"We may update this Privacy Policy from time to time. The updated version will be posted at this URL. We encourage you to review this page periodically. Continued use of the app after changes constitutes acceptance of the updated policy.",
+    "s9":"9. Contact","p9a":"If you have questions or concerns about this Privacy Policy, please contact:",
+    "p9b":"Yuxuan Xiao · rafaelxiao@hotmail.com",
+    "footer.home":"Home","footer.privacy":"Privacy Policy","footer.terms":"Terms of Use","footer.support":"Support",
+    "footer.copy":"© 2025 Yuxuan Xiao. All rights reserved."
+  },
+  "zh-Hans": {
+    "meta.title":"隐私政策 — BatchCraft",
+    "nav.home":"首页","nav.support":"支持","nav.terms":"条款",
+    "hdr.title":"隐私政策","hdr.sub":"生效日期：2025 年 4 月 · 开发者：Yuxuan Xiao",
+    "short.label":"简要说明：","short.body":"BatchCraft 不会在任何服务器上收集、传输或存储你的个人数据或照片。一切都留在你的设备上。",
+    "s1":"1. 概述",
+    "p1":"BatchCraft（下称「本应用」「我们」）是由 Yuxuan Xiao（下称「开发者」）开发的 iOS 照片编辑应用。本隐私政策说明本应用访问哪些信息、如何使用这些信息，以及你对此享有的权利。",
+    "s2":"2. 我们访问的信息",
+    "p2a":"本应用请求访问你设备的照片图库，仅用于实现其核心功能：",
+    "p2li1":"读取你选择用于编辑的照片","p2li2":"将编辑后的照片保存回你的图库",
+    "p2b":"照片绝不会离开你的设备。所有图像处理都在本地使用 Apple 的 CoreImage 框架完成，我们不会将你的照片上传、传输或存储到任何服务器。",
+    "p2c":"你可以随时在 iOS「设置 → 隐私与安全性 → 照片」中拒绝照片图库访问。没有该权限，本应用将无法正常工作。",
+    "s3":"3. 我们不收集的数据",
+    "p3a":"本应用不会收集、存储或传输：",
+    "p3li1":"个人信息（姓名、电子邮箱、电话号码）","p3li2":"位置数据",
+    "p3li3":"设备标识符或广告标识符","p3li4":"使用分析或崩溃报告",
+    "p3li5":"健康或健身数据","p3li6":"通讯录或日历数据","p3li7":"浏览记录或搜索记录",
+    "s4":"4. 本地存储",
+    "p4a":"本应用仅在你的设备本地存储以下数据：",
+    "p4li1":"你创建的编辑预设（保存在应用的本地容器中）",
+    "p4li2":"你手动添加的 LUT 滤镜文件",
+    "p4li3":"图库中照片的编辑状态（用于跨会话继续编辑）",
+    "p4b":"这些数据完全通过 iOS 本地文件系统存储在你的设备上，不会同步到 iCloud、传输到服务器，也不会与任何第三方共享。删除应用会移除所有本地存储的数据。",
+    "s5":"5. 应用内购买",
+    "p5a":"BatchCraft 提供 4.99 美元的一次性 Pro 解锁，完全由 Apple 通过 App Store 处理。我们不会看到你的支付信息、账单地址或任何财务信息。该交易适用 Apple 的隐私做法。",
+    "p5b":"购买状态（是否已解锁 Pro）通过 Apple 的 StoreKit 框架在本地验证。无需创建账号。",
+    "s6":"6. 第三方库",
+    "p6a":"本应用使用以下开源库：",
+    "p6li1":"Mantis（图像裁剪）— 开源，完全在设备上运行，不收集任何数据",
+    "p6b":"本应用不包含任何第三方分析 SDK、广告 SDK 或数据共享服务。",
+    "s7":"7. 儿童隐私",
+    "p7":"本应用不面向 13 岁以下的儿童。我们不会在知情的情况下收集儿童的个人信息。如果你认为儿童提供了个人信息，请联系我们，我们会采取措施予以删除。",
+    "s8":"8. 本政策的变更",
+    "p8":"我们可能会不时更新本隐私政策，更新后的版本将发布在此网址。建议你定期查看本页面。变更后继续使用本应用即表示接受更新后的政策。",
+    "s9":"9. 联系我们","p9a":"如果你对本隐私政策有疑问或顾虑，请联系：",
+    "p9b":"Yuxuan Xiao · rafaelxiao@hotmail.com",
+    "footer.home":"首页","footer.privacy":"隐私政策","footer.terms":"使用条款","footer.support":"支持",
+    "footer.copy":"© 2025 Yuxuan Xiao。保留所有权利。"
+  },
+  "zh-Hant": {
+    "meta.title":"隱私政策 — BatchCraft",
+    "nav.home":"首頁","nav.support":"支援","nav.terms":"條款",
+    "hdr.title":"隱私政策","hdr.sub":"生效日期：2025 年 4 月 · 開發者：Yuxuan Xiao",
+    "short.label":"簡要說明：","short.body":"BatchCraft 不會在任何伺服器上收集、傳輸或儲存你的個人資料或照片。一切都留在你的裝置上。",
+    "s1":"1. 概述",
+    "p1":"BatchCraft（下稱「本應用程式」「我們」）是由 Yuxuan Xiao（下稱「開發者」）開發的 iOS 照片編輯應用程式。本隱私政策說明本應用程式存取哪些資訊、如何使用這些資訊，以及你對此享有的權利。",
+    "s2":"2. 我們存取的資訊",
+    "p2a":"本應用程式請求存取你裝置的照片圖庫，僅用於實現其核心功能：",
+    "p2li1":"讀取你選擇用於編輯的照片","p2li2":"將編輯後的照片存回你的圖庫",
+    "p2b":"照片絕不會離開你的裝置。所有影像處理都在本機使用 Apple 的 CoreImage 框架完成，我們不會將你的照片上傳、傳輸或儲存到任何伺服器。",
+    "p2c":"你可以隨時在 iOS「設定 → 隱私權與安全性 → 照片」中拒絕照片圖庫存取。沒有此權限，本應用程式將無法運作。",
+    "s3":"3. 我們不收集的資料",
+    "p3a":"本應用程式不會收集、儲存或傳輸：",
+    "p3li1":"個人資訊（姓名、電子郵件、電話號碼）","p3li2":"位置資料",
+    "p3li3":"裝置識別碼或廣告識別碼","p3li4":"使用分析或當機報告",
+    "p3li5":"健康或健身資料","p3li6":"聯絡人或行事曆資料","p3li7":"瀏覽記錄或搜尋記錄",
+    "s4":"4. 本機儲存",
+    "p4a":"本應用程式僅在你的裝置本機儲存以下資料：",
+    "p4li1":"你建立的編輯預設（儲存在應用程式的本機容器中）",
+    "p4li2":"你手動加入的 LUT 濾鏡檔案",
+    "p4li3":"圖庫中照片的編輯狀態（用於跨工作階段繼續編輯）",
+    "p4b":"這些資料完全透過 iOS 本機檔案系統儲存在你的裝置上，不會同步到 iCloud、傳輸到伺服器，也不會與任何第三方分享。刪除應用程式會移除所有本機儲存的資料。",
+    "s5":"5. 應用程式內購買",
+    "p5a":"BatchCraft 提供 4.99 美元的一次性 Pro 解鎖，完全由 Apple 透過 App Store 處理。我們不會看到你的付款資訊、帳單地址或任何財務資訊。該交易適用 Apple 的隱私做法。",
+    "p5b":"購買狀態（是否已解鎖 Pro）透過 Apple 的 StoreKit 框架在本機驗證。無需建立帳號。",
+    "s6":"6. 第三方函式庫",
+    "p6a":"本應用程式使用以下開源函式庫：",
+    "p6li1":"Mantis（影像裁切）— 開源，完全在裝置上執行，不收集任何資料",
+    "p6b":"本應用程式不包含任何第三方分析 SDK、廣告 SDK 或資料分享服務。",
+    "s7":"7. 兒童隱私",
+    "p7":"本應用程式並非針對 13 歲以下兒童。我們不會在知情的情況下收集兒童的個人資訊。若你認為兒童提供了個人資訊，請聯絡我們，我們會採取措施予以刪除。",
+    "s8":"8. 本政策的變更",
+    "p8":"我們可能不時更新本隱私政策，更新後的版本將發布於此網址。建議你定期查看本頁面。變更後繼續使用本應用程式即表示接受更新後的政策。",
+    "s9":"9. 聯絡我們","p9a":"若你對本隱私政策有疑問或疑慮，請聯絡：",
+    "p9b":"Yuxuan Xiao · rafaelxiao@hotmail.com",
+    "footer.home":"首頁","footer.privacy":"隱私政策","footer.terms":"使用條款","footer.support":"支援",
+    "footer.copy":"© 2025 Yuxuan Xiao。保留所有權利。"
+  },
+  "ja": {
+    "meta.title":"プライバシーポリシー — BatchCraft",
+    "nav.home":"ホーム","nav.support":"サポート","nav.terms":"規約",
+    "hdr.title":"プライバシーポリシー","hdr.sub":"施行日：2025年4月 · 開発者：Yuxuan Xiao",
+    "short.label":"要点：","short.body":"BatchCraftは、個人データや写真をサーバーに収集・送信・保存しません。すべて端末内に留まります。",
+    "s1":"1. 概要",
+    "p1":"BatchCraft（以下「本アプリ」）は、Yuxuan Xiao（以下「開発者」）が開発したiOS向け写真編集アプリです。本ポリシーは、本アプリがアクセスする情報、その利用方法、およびあなたの権利について説明します。",
+    "s2":"2. アクセスする情報",
+    "p2a":"本アプリが写真ライブラリへのアクセスを求めるのは、中核機能のためだけです：",
+    "p2li1":"編集のために選択した写真の読み取り","p2li2":"編集した写真をライブラリへ保存",
+    "p2b":"写真が端末外に送信されることはありません。画像処理はすべてAppleのCoreImageで端末内で行われ、サーバーへのアップロードや保存は行いません。",
+    "p2c":"写真ライブラリへのアクセスは、iOSの「設定 → プライバシーとセキュリティ → 写真」でいつでも拒否できます。この権限がないと本アプリは動作しません。",
+    "s3":"3. 収集しないデータ",
+    "p3a":"本アプリは次を収集・保存・送信しません：",
+    "p3li1":"個人情報（氏名、メール、電話番号）","p3li2":"位置情報",
+    "p3li3":"端末識別子や広告ID","p3li4":"利用状況の分析やクラッシュレポート",
+    "p3li5":"健康・フィットネスデータ","p3li6":"連絡先やカレンダーのデータ","p3li7":"閲覧履歴や検索履歴",
+    "s4":"4. ローカル保存",
+    "p4a":"本アプリは次のデータを端末内にのみ保存します：",
+    "p4li1":"作成した編集プリセット（アプリのローカル領域）",
+    "p4li2":"手動で追加したLUTフィルタファイル",
+    "p4li3":"ライブラリ内の写真の編集状態（セッションをまたいで再開するため）",
+    "p4b":"これらのデータはiOSのローカルファイルシステムで端末内に保存されます。iCloudとの同期、サーバーへの送信、第三者との共有は行いません。アプリを削除するとローカルデータは消えます。",
+    "s5":"5. アプリ内課金",
+    "p5a":"BatchCraftのPro解除は$4.99の買い切りで、AppleがApp Storeを通じて処理します。支払い情報や請求先、財務情報を当方が見ることはありません。取引にはAppleのプライバシー慣行が適用されます。",
+    "p5b":"購入状態（Pro解除の有無）はAppleのStoreKitで端末内で確認されます。アカウント作成は不要です。",
+    "s6":"6. サードパーティ製ライブラリ",
+    "p6a":"本アプリは次のオープンソースライブラリを使用しています：",
+    "p6li1":"Mantis（画像の切り抜き）— オープンソース、端末内で動作、データ収集なし",
+    "p6b":"サードパーティの分析SDK、広告SDK、データ共有サービスは含まれていません。",
+    "s7":"7. お子様のプライバシー",
+    "p7":"本アプリは13歳未満の子どもを対象としていません。子どもの個人情報を故意に収集することはありません。子どもが個人情報を提供したと思われる場合はご連絡ください。削除の措置を取ります。",
+    "s8":"8. 本ポリシーの変更",
+    "p8":"本ポリシーは随時更新されることがあります。更新版はこのURLに掲載します。定期的にご確認ください。変更後もアプリを継続して使用した場合、更新後のポリシーに同意したものとみなされます。",
+    "s9":"9. お問い合わせ","p9a":"本ポリシーについてのご質問やご懸念は、こちらまで：",
+    "p9b":"Yuxuan Xiao · rafaelxiao@hotmail.com",
+    "footer.home":"ホーム","footer.privacy":"プライバシーポリシー","footer.terms":"利用規約","footer.support":"サポート",
+    "footer.copy":"© 2025 Yuxuan Xiao. All rights reserved."
+  },
+  "ko": {
+    "meta.title":"개인정보 처리방침 — BatchCraft",
+    "nav.home":"홈","nav.support":"지원","nav.terms":"약관",
+    "hdr.title":"개인정보 처리방침","hdr.sub":"시행일: 2025년 4월 · 개발자: Yuxuan Xiao",
+    "short.label":"요약:","short.body":"BatchCraft는 개인 데이터나 사진을 서버에 수집, 전송, 저장하지 않습니다. 모든 데이터는 기기에 남습니다.",
+    "s1":"1. 개요",
+    "p1":"BatchCraft(이하 '본 앱')는 Yuxuan Xiao(이하 '개발자')가 개발한 iOS 사진 편집 앱입니다. 본 방침은 앱이 접근하는 정보, 사용 방식, 그리고 귀하의 권리를 설명합니다.",
+    "s2":"2. 접근하는 정보",
+    "p2a":"본 앱이 사진 보관함 접근을 요청하는 것은 오직 핵심 기능을 위해서입니다:",
+    "p2li1":"편집하려고 선택한 사진 읽기","p2li2":"편집한 사진을 보관함에 저장",
+    "p2b":"사진은 절대 기기 밖으로 전송되지 않습니다. 모든 처리는 Apple의 CoreImage로 기기에서 이루어지며, 서버에 업로드하거나 저장하지 않습니다.",
+    "p2c":"사진 보관함 접근은 iOS '설정 → 개인정보 보호 및 보안 → 사진'에서 언제든 거부할 수 있습니다. 이 권한이 없으면 앱이 작동하지 않습니다.",
+    "s3":"3. 수집하지 않는 데이터",
+    "p3a":"본 앱은 다음을 수집, 저장, 전송하지 않습니다:",
+    "p3li1":"개인 정보(이름, 이메일, 전화번호)","p3li2":"위치 데이터",
+    "p3li3":"기기 식별자 또는 광고 ID","p3li4":"사용 분석 또는 충돌 보고서",
+    "p3li5":"건강 또는 피트니스 데이터","p3li6":"연락처 또는 캘린더 데이터","p3li7":"방문 기록 또는 검색 기록",
+    "s4":"4. 로컬 저장",
+    "p4a":"본 앱은 다음 데이터를 기기에만 저장합니다:",
+    "p4li1":"직접 만든 편집 프리셋(앱 로컬 영역)",
+    "p4li2":"직접 추가한 LUT 필터 파일",
+    "p4li3":"보관함 사진의 편집 상태(세션을 넘어 이어서 편집)",
+    "p4b":"이 데이터는 iOS 로컬 파일 시스템으로 기기에 저장되며, iCloud와 동기화되거나 서버로 전송되거나 제3자와 공유되지 않습니다. 앱을 삭제하면 로컬 데이터가 모두 사라집니다.",
+    "s5":"5. 앱 내 구입",
+    "p5a":"BatchCraft의 Pro 잠금 해제는 $4.99 1회 구매이며 Apple이 App Store를 통해 전액 처리합니다. 결제 정보나 청구지 주소, 금융 정보를 저희가 볼 수 없습니다. 해당 거래에는 Apple의 개인정보 처리 방식이 적용됩니다.",
+    "p5b":"구매 상태(Pro 잠금 해제 여부)는 Apple의 StoreKit으로 기기에서 확인됩니다. 계정을 만들 필요가 없습니다.",
+    "s6":"6. 타사 라이브러리",
+    "p6a":"본 앱은 다음 오픈 소스 라이브러리를 사용합니다:",
+    "p6li1":"Mantis(이미지 자르기) — 오픈 소스, 전부 기기에서 실행, 데이터 수집 없음",
+    "p6b":"타사 분석 SDK, 광고 SDK, 데이터 공유 서비스는 포함되지 않습니다.",
+    "s7":"7. 아동의 개인정보",
+    "p7":"본 앱은 만 13세 미만 아동을 대상으로 하지 않습니다. 아동의 개인정보를 알면서 수집하지 않습니다. 아동이 개인정보를 제공했다고 판단되면 연락해 주시면 삭제 조치하겠습니다.",
+    "s8":"8. 방침의 변경",
+    "p8":"본 방침은 수시로 업데이트될 수 있으며, 변경된 버전은 이 URL에 게시됩니다. 주기적으로 확인해 주세요. 변경 후에도 앱을 계속 사용하면 업데이트된 방침에 동의한 것으로 간주됩니다.",
+    "s9":"9. 문의","p9a":"본 방침에 대한 질문이나 우려가 있으시면 연락해 주세요:",
+    "p9b":"Yuxuan Xiao · rafaelxiao@hotmail.com",
+    "footer.home":"홈","footer.privacy":"개인정보 처리방침","footer.terms":"이용약관","footer.support":"지원",
+    "footer.copy":"© 2025 Yuxuan Xiao. All rights reserved."
+  },
+  "de": {
+    "meta.title":"Datenschutzerklärung — BatchCraft",
+    "nav.home":"Start","nav.support":"Support","nav.terms":"AGB",
+    "hdr.title":"Datenschutzerklärung","hdr.sub":"Gültig ab: April 2025 · Entwickler: Yuxuan Xiao",
+    "short.label":"Kurzfassung:","short.body":"BatchCraft erhebt, überträgt und speichert keine personenbezogenen Daten oder Fotos auf einem Server. Alles bleibt auf deinem Gerät.",
+    "s1":"1. Überblick",
+    "p1":"BatchCraft („die App“, „wir“) ist eine Foto-App für iOS, entwickelt von Yuxuan Xiao („Entwickler“). Diese Erklärung beschreibt, auf welche Informationen die App zugreift, wie sie verwendet werden und welche Rechte du hast.",
+    "s2":"2. Informationen, auf die wir zugreifen",
+    "p2a":"Die App fragt nur für ihre Kernfunktion Zugriff auf die Fotomediathek an:",
+    "p2li1":"Lesen der Fotos, die du zum Bearbeiten auswählst","p2li2":"Zurückschreiben bearbeiteter Fotos in deine Mediathek",
+    "p2b":"Fotos verlassen dein Gerät niemals. Die gesamte Verarbeitung erfolgt lokal mit Apples CoreImage. Wir laden deine Fotos nicht hoch, übertragen sie nicht und speichern sie auf keinem Server.",
+    "p2c":"Du kannst den Zugriff jederzeit unter iOS-Einstellungen → Datenschutz & Sicherheit → Fotos verweigern. Ohne diese Berechtigung funktioniert die App nicht.",
+    "s3":"3. Daten, die wir nicht erheben",
+    "p3a":"Die App erhebt, speichert und überträgt nicht:",
+    "p3li1":"Persönliche Daten (Name, E-Mail, Telefonnummer)","p3li2":"Standortdaten",
+    "p3li3":"Geräte- oder Werbe-IDs","p3li4":"Nutzungsanalyse oder Absturzberichte",
+    "p3li5":"Gesundheits- oder Fitnessdaten","p3li6":"Kontakt- oder Kalenderdaten","p3li7":"Verlaufs- oder Suchdaten",
+    "s4":"4. Lokale Speicherung",
+    "p4a":"Die App speichert folgende Daten ausschließlich lokal:",
+    "p4li1":"Von dir erstellte Bearbeitungsvoreinstellungen",
+    "p4li2":"Manuell hinzugefügte LUT-Filterdateien",
+    "p4li3":"Bearbeitungsstände der Fotos (um Sitzungen fortzusetzen)",
+    "p4b":"Diese Daten liegen vollständig im lokalen Dateisystem deines Geräts. Sie werden nie mit iCloud synchronisiert, an Server übertragen oder an Dritte weitergegeben. Beim Löschen der App werden alle lokalen Daten entfernt.",
+    "s5":"5. In-App-Käufe",
+    "p5a":"Die Pro-Freischaltung ist ein Einmalkauf für 4,99 $, den Apple vollständig über den App Store abwickelt. Wir sehen weder Zahlungsdaten noch Rechnungsadresse oder Finanzinformationen. Für die Transaktion gilt Apples Datenschutzpraxis.",
+    "p5b":"Der Kaufstatus wird lokal über Apples StoreKit geprüft. Ein Konto ist nicht erforderlich.",
+    "s6":"6. Bibliotheken von Drittanbietern",
+    "p6a":"Die App nutzt folgende Open-Source-Bibliothek:",
+    "p6li1":"Mantis (Bildzuschnitt) – Open Source, läuft vollständig auf dem Gerät, erhebt keine Daten",
+    "p6b":"Es sind keine Analyse- oder Werbe-SDKs oder Datenaustauschdienste Dritter enthalten.",
+    "s7":"7. Privatsphäre von Kindern",
+    "p7":"Die App richtet sich nicht an Kinder unter 13 Jahren. Wir erheben wissentlich keine personenbezogenen Daten von Kindern. Wenn du glaubst, dass ein Kind Daten bereitgestellt hat, kontaktiere uns – wir entfernen sie.",
+    "s8":"8. Änderungen dieser Erklärung",
+    "p8":"Wir können diese Erklärung gelegentlich aktualisieren. Die neue Fassung wird unter dieser URL veröffentlicht. Bitte prüfe die Seite regelmäßig. Die weitere Nutzung nach Änderungen gilt als Zustimmung.",
+    "s9":"9. Kontakt","p9a":"Bei Fragen oder Bedenken zu dieser Erklärung kontaktiere:",
+    "p9b":"Yuxuan Xiao · rafaelxiao@hotmail.com",
+    "footer.home":"Start","footer.privacy":"Datenschutz","footer.terms":"Nutzungsbedingungen","footer.support":"Support",
+    "footer.copy":"© 2025 Yuxuan Xiao. Alle Rechte vorbehalten."
+  },
+  "fr": {
+    "meta.title":"Politique de confidentialité — BatchCraft",
+    "nav.home":"Accueil","nav.support":"Assistance","nav.terms":"Conditions",
+    "hdr.title":"Politique de confidentialité","hdr.sub":"Entrée en vigueur : avril 2025 · Développeur : Yuxuan Xiao",
+    "short.label":"En bref :","short.body":"BatchCraft ne collecte, ne transmet et ne stocke aucune de vos données personnelles ni photos sur un serveur. Tout reste sur votre appareil.",
+    "s1":"1. Présentation",
+    "p1":"BatchCraft (« l'app ») est une application de retouche photo pour iOS développée par Yuxuan Xiao (« le développeur »). Cette politique explique quelles informations l'app consulte, comment elles sont utilisées et quels sont vos droits.",
+    "s2":"2. Informations auxquelles nous accédons",
+    "p2a":"L'app demande l'accès à votre photothèque uniquement pour sa fonction principale :",
+    "p2li1":"Lire les photos que vous sélectionnez pour les modifier","p2li2":"Enregistrer les photos modifiées dans votre photothèque",
+    "p2b":"Aucune photo ne quitte votre appareil. Tout le traitement se fait localement avec CoreImage d'Apple. Nous ne téléversons, ne transmettons et ne stockons jamais vos photos sur un serveur.",
+    "p2c":"Vous pouvez refuser l'accès à tout moment dans Réglages iOS → Confidentialité et sécurité → Photos. Sans cette autorisation, l'app ne fonctionne pas.",
+    "s3":"3. Données que nous ne collectons pas",
+    "p3a":"L'app ne collecte, ne stocke et ne transmet pas :",
+    "p3li1":"Informations personnelles (nom, e-mail, téléphone)","p3li2":"Données de localisation",
+    "p3li3":"Identifiants d'appareil ou de publicité","p3li4":"Analyses d'usage ou rapports de plantage",
+    "p3li5":"Données de santé ou de fitness","p3li6":"Données de contacts ou d'agenda","p3li7":"Historique de navigation ou de recherche",
+    "s4":"4. Stockage local",
+    "p4a":"L'app stocke les données suivantes uniquement en local :",
+    "p4li1":"Les préréglages que vous créez (dans le conteneur de l'app)",
+    "p4li2":"Les fichiers LUT que vous ajoutez manuellement",
+    "p4li3":"L'état des retouches des photos (pour reprendre entre sessions)",
+    "p4b":"Ces données sont stockées entièrement sur votre appareil via le système de fichiers iOS. Elles ne sont jamais synchronisées avec iCloud, transmises à des serveurs ou partagées. Supprimer l'app efface toutes les données locales.",
+    "s5":"5. Achats intégrés",
+    "p5a":"Le déblocage Pro est un achat unique de 4,99 $ traité entièrement par Apple via l'App Store. Nous ne voyons jamais vos données de paiement, votre adresse de facturation ou vos informations financières. Les pratiques d'Apple s'appliquent à cette transaction.",
+    "p5b":"L'état de l'achat est vérifié localement via StoreKit. Aucun compte n'est requis.",
+    "s6":"6. Bibliothèques tierces",
+    "p6a":"L'app utilise la bibliothèque open source suivante :",
+    "p6li1":"Mantis (recadrage) — open source, fonctionne entièrement sur l'appareil, ne collecte aucune donnée",
+    "p6b":"Aucun SDK d'analyse, de publicité ou de partage de données tiers n'est inclus.",
+    "s7":"7. Confidentialité des enfants",
+    "p7":"L'app ne s'adresse pas aux enfants de moins de 13 ans. Nous ne collectons pas sciemment de données personnelles auprès d'eux. Si vous pensez qu'un enfant a fourni des données, contactez-nous : nous les supprimerons.",
+    "s8":"8. Modifications de cette politique",
+    "p8":"Nous pouvons mettre à jour cette politique. La version actualisée sera publiée à cette adresse. Nous vous invitons à la consulter régulièrement. Continuer à utiliser l'app vaut acceptation.",
+    "s9":"9. Contact","p9a":"Pour toute question ou préoccupation concernant cette politique, contactez :",
+    "p9b":"Yuxuan Xiao · rafaelxiao@hotmail.com",
+    "footer.home":"Accueil","footer.privacy":"Confidentialité","footer.terms":"Conditions d'utilisation","footer.support":"Assistance",
+    "footer.copy":"© 2025 Yuxuan Xiao. Tous droits réservés."
+  },
+  "es": {
+    "meta.title":"Política de privacidad — BatchCraft",
+    "nav.home":"Inicio","nav.support":"Soporte","nav.terms":"Términos",
+    "hdr.title":"Política de privacidad","hdr.sub":"Fecha de entrada en vigor: abril de 2025 · Desarrollador: Yuxuan Xiao",
+    "short.label":"En resumen:","short.body":"BatchCraft no recopila, transmite ni almacena tus datos personales o fotos en ningún servidor. Todo se queda en tu dispositivo.",
+    "s1":"1. Descripción general",
+    "p1":"BatchCraft («la app») es una aplicación de edición de fotos para iOS desarrollada por Yuxuan Xiao («el desarrollador»). Esta política explica qué información accede la app, cómo se usa y cuáles son tus derechos.",
+    "s2":"2. Información a la que accedemos",
+    "p2a":"La app solicita acceso a la fototeca solo para su función principal:",
+    "p2li1":"Leer las fotos que seleccionas para editar","p2li2":"Guardar las fotos editadas en tu fototeca",
+    "p2b":"Ninguna foto sale de tu dispositivo. Todo el procesamiento se hace localmente con CoreImage de Apple. Nunca subimos, transmitimos ni almacenamos tus fotos en un servidor.",
+    "p2c":"Puedes denegar el acceso en cualquier momento en Ajustes de iOS → Privacidad y seguridad → Fotos. Sin este permiso, la app no funciona.",
+    "s3":"3. Datos que no recopilamos",
+    "p3a":"La app no recopila, almacena ni transmite:",
+    "p3li1":"Información personal (nombre, correo, teléfono)","p3li2":"Datos de ubicación",
+    "p3li3":"Identificadores de dispositivo o publicidad","p3li4":"Analíticas de uso o informes de fallos",
+    "p3li5":"Datos de salud o actividad física","p3li6":"Datos de contactos o calendario","p3li7":"Historial de navegación o búsquedas",
+    "s4":"4. Almacenamiento local",
+    "p4a":"La app almacena los siguientes datos solo localmente:",
+    "p4li1":"Preajustes que creas (en el contenedor local de la app)",
+    "p4li2":"Archivos de filtro LUT que añades manualmente",
+    "p4li3":"Estados de edición de las fotos (para retomar entre sesiones)",
+    "p4b":"Estos datos se guardan íntegramente en tu dispositivo con el sistema de archivos de iOS. Nunca se sincronizan con iCloud, se envían a servidores ni se comparten. Borrar la app elimina todos los datos locales.",
+    "s5":"5. Compras dentro de la app",
+    "p5a":"El desbloqueo Pro es una compra única de 4,99 $ procesada íntegramente por Apple a través del App Store. Nunca vemos tus datos de pago, dirección de facturación ni información financiera. Se aplican las prácticas de privacidad de Apple.",
+    "p5b":"El estado de la compra se verifica localmente con StoreKit. No hace falta crear una cuenta.",
+    "s6":"6. Bibliotecas de terceros",
+    "p6a":"La app usa la siguiente biblioteca de código abierto:",
+    "p6li1":"Mantis (recorte de imágenes): código abierto, se ejecuta en el dispositivo y no recopila datos",
+    "p6b":"No se incluyen SDK de analítica, publicidad ni servicios de intercambio de datos de terceros.",
+    "s7":"7. Privacidad de los menores",
+    "p7":"La app no está dirigida a menores de 13 años. No recopilamos a sabiendas información personal de menores. Si crees que un menor ha facilitado datos, contáctanos y los eliminaremos.",
+    "s8":"8. Cambios en esta política",
+    "p8":"Podemos actualizar esta política ocasionalmente. La versión actualizada se publicará en esta URL. Te recomendamos revisarla periódicamente. Seguir usando la app tras los cambios implica aceptarlos.",
+    "s9":"9. Contacto","p9a":"Si tienes preguntas o dudas sobre esta política, contacta con:",
+    "p9b":"Yuxuan Xiao · rafaelxiao@hotmail.com",
+    "footer.home":"Inicio","footer.privacy":"Privacidad","footer.terms":"Términos de uso","footer.support":"Soporte",
+    "footer.copy":"© 2025 Yuxuan Xiao. Todos los derechos reservados."
+  },
+  "pt-BR": {
+    "meta.title":"Política de Privacidade — BatchCraft",
+    "nav.home":"Início","nav.support":"Suporte","nav.terms":"Termos",
+    "hdr.title":"Política de Privacidade","hdr.sub":"Data de vigência: abril de 2025 · Desenvolvedor: Yuxuan Xiao",
+    "short.label":"Resumo:","short.body":"O BatchCraft não coleta, transmite nem armazena seus dados pessoais ou fotos em nenhum servidor. Tudo fica no seu aparelho.",
+    "s1":"1. Visão geral",
+    "p1":"O BatchCraft (“o app”) é um aplicativo de edição de fotos para iOS desenvolvido por Yuxuan Xiao (“o desenvolvedor”). Esta política explica quais informações o app acessa, como são usadas e quais são os seus direitos.",
+    "s2":"2. Informações a que temos acesso",
+    "p2a":"O app solicita acesso à fototeca apenas para sua função principal:",
+    "p2li1":"Ler as fotos que você seleciona para editar","p2li2":"Salvar as fotos editadas de volta na sua fototeca",
+    "p2b":"Nenhuma foto sai do seu aparelho. Todo o processamento é local, com o CoreImage da Apple. Nunca enviamos, transmitimos ou armazenamos suas fotos em servidores.",
+    "p2c":"Você pode negar o acesso a qualquer momento em Ajustes do iOS → Privacidade e Segurança → Fotos. Sem essa permissão, o app não funciona.",
+    "s3":"3. Dados que não coletamos",
+    "p3a":"O app não coleta, armazena nem transmite:",
+    "p3li1":"Informações pessoais (nome, e-mail, telefone)","p3li2":"Dados de localização",
+    "p3li3":"Identificadores de aparelho ou de publicidade","p3li4":"Análises de uso ou relatórios de falhas",
+    "p3li5":"Dados de saúde ou condicionamento físico","p3li6":"Dados de contatos ou calendário","p3li7":"Histórico de navegação ou pesquisa",
+    "s4":"4. Armazenamento local",
+    "p4a":"O app armazena os dados a seguir somente no aparelho:",
+    "p4li1":"Predefinições que você cria (no contêiner local do app)",
+    "p4li2":"Arquivos de filtro LUT adicionados manualmente",
+    "p4li3":"Estados de edição das fotos (para retomar entre sessões)",
+    "p4b":"Esses dados ficam inteiramente no seu aparelho, no sistema de arquivos do iOS. Nunca são sincronizados com o iCloud, enviados a servidores ou compartilhados. Apagar o app remove todos os dados locais.",
+    "s5":"5. Compras no app",
+    "p5a":"A liberação Pro é uma compra única de US$ 4,99 processada inteiramente pela Apple via App Store. Nunca vemos seus dados de pagamento, endereço de cobrança ou informações financeiras. Aplicam-se as práticas de privacidade da Apple.",
+    "p5b":"O status da compra é verificado localmente pelo StoreKit. Não é preciso criar conta.",
+    "s6":"6. Bibliotecas de terceiros",
+    "p6a":"O app usa a seguinte biblioteca de código aberto:",
+    "p6li1":"Mantis (recorte de imagem) — código aberto, roda totalmente no aparelho, não coleta dados",
+    "p6b":"Não há SDKs de análise, publicidade ou compartilhamento de dados de terceiros.",
+    "s7":"7. Privacidade das crianças",
+    "p7":"O app não é direcionado a menores de 13 anos. Não coletamos intencionalmente informações pessoais de crianças. Se acreditar que uma criança forneceu dados, fale conosco e tomaremos providências.",
+    "s8":"8. Alterações nesta política",
+    "p8":"Podemos atualizar esta política periodicamente. A versão atualizada será publicada nesta URL. Recomendamos revisar esta página com regularidade. Continuar usando o app após mudanças significa aceitá-las.",
+    "s9":"9. Contato","p9a":"Se tiver dúvidas sobre esta política, fale conosco:",
+    "p9b":"Yuxuan Xiao · rafaelxiao@hotmail.com",
+    "footer.home":"Início","footer.privacy":"Política de Privacidade","footer.terms":"Termos de Uso","footer.support":"Suporte",
+    "footer.copy":"© 2025 Yuxuan Xiao. Todos os direitos reservados."
+  },
+  "ru": {
+    "meta.title":"Политика конфиденциальности — BatchCraft",
+    "nav.home":"Главная","nav.support":"Поддержка","nav.terms":"Условия",
+    "hdr.title":"Политика конфиденциальности","hdr.sub":"Дата вступления в силу: апрель 2025 г. · Разработчик: Yuxuan Xiao",
+    "short.label":"Коротко:","short.body":"BatchCraft не собирает, не передаёт и не хранит ваши личные данные или фото на серверах. Всё остаётся на вашем устройстве.",
+    "s1":"1. Обзор",
+    "p1":"BatchCraft («приложение») — приложение для редактирования фото на iOS, разработанное Yuxuan Xiao («разработчик»). Эта политика объясняет, к каким данным обращается приложение, как они используются и какие у вас права.",
+    "s2":"2. К каким данным мы обращаемся",
+    "p2a":"Приложение запрашивает доступ к медиатеке исключительно для основной функции:",
+    "p2li1":"Чтение выбранных вами фото для редактирования","p2li2":"Сохранение отредактированных фото в медиатеку",
+    "p2b":"Фото никогда не покидают устройство. Вся обработка идёт локально через CoreImage от Apple. Мы не загружаем, не передаём и не храним ваши фото на серверах.",
+    "p2c":"Доступ можно отозвать в любой момент в «Настройках iOS → Конфиденциальность и безопасность → Фото». Без этого разрешения приложение не работает.",
+    "s3":"3. Данные, которые мы не собираем",
+    "p3a":"Приложение не собирает, не хранит и не передаёт:",
+    "p3li1":"Личные данные (имя, e-mail, телефон)","p3li2":"Данные о местоположении",
+    "p3li3":"Идентификаторы устройства или рекламы","p3li4":"Аналитику использования и отчёты о сбоях",
+    "p3li5":"Данные о здоровье и фитнесе","p3li6":"Контакты и данные календаря","p3li7":"Историю браузера и поиска",
+    "s4":"4. Локальное хранение",
+    "p4a":"Приложение хранит следующие данные только на устройстве:",
+    "p4li1":"Созданные вами пресеты редактирования",
+    "p4li2":"Добавленные вручную файлы LUT-фильтров",
+    "p4li3":"Состояния редактирования фото (для продолжения между сеансами)",
+    "p4b":"Эти данные хранятся полностью на устройстве в локальной файловой системе iOS. Они не синхронизируются с iCloud, не передаются на серверы и не передаются третьим лицам. Удаление приложения стирает все локальные данные.",
+    "s5":"5. Встроенные покупки",
+    "p5a":"Открытие Pro — разовая покупка за 4,99 $, полностью обрабатываемая Apple через App Store. Мы не видим ваши платёжные данные, адрес выставления счёта или финансовую информацию. К транзакции применяются правила конфиденциальности Apple.",
+    "p5b":"Статус покупки проверяется локально через StoreKit. Создавать аккаунт не нужно.",
+    "s6":"6. Сторонние библиотеки",
+    "p6a":"Приложение использует следующую библиотеку с открытым кодом:",
+    "p6li1":"Mantis (обрезка изображений) — открытый код, работает на устройстве, не собирает данные",
+    "p6b":"Сторонние SDK аналитики и рекламы, а также сервисы обмена данными не включены.",
+    "s7":"7. Конфиденциальность детей",
+    "p7":"Приложение не предназначено для детей младше 13 лет. Мы сознательно не собираем личные данные детей. Если вы считаете, что ребёнок предоставил данные, напишите нам — мы их удалим.",
+    "s8":"8. Изменения политики",
+    "p8":"Мы можем обновлять эту политику. Новая версия будет опубликована по этому адресу. Рекомендуем периодически проверять страницу. Продолжение использования означает согласие с обновлённой политикой.",
+    "s9":"9. Контакты","p9a":"Если у вас есть вопросы по этой политике, напишите:",
+    "p9b":"Yuxuan Xiao · rafaelxiao@hotmail.com",
+    "footer.home":"Главная","footer.privacy":"Конфиденциальность","footer.terms":"Условия использования","footer.support":"Поддержка",
+    "footer.copy":"© 2025 Yuxuan Xiao. Все права защищены."
+  },
+  "ar": {
+    "meta.title":"سياسة الخصوصية — BatchCraft",
+    "nav.home":"الرئيسية","nav.support":"الدعم","nav.terms":"الشروط",
+    "hdr.title":"سياسة الخصوصية","hdr.sub":"تاريخ السريان: أبريل 2025 · المطوّر: Yuxuan Xiao",
+    "short.label":"باختصار:","short.body":"لا يجمع BatchCraft بياناتك الشخصية أو صورك ولا ينقلها ولا يخزّنها على أي خادم. كل شيء يبقى على جهازك.",
+    "s1":"1. نظرة عامة",
+    "p1":"BatchCraft («التطبيق») تطبيق لتحرير الصور على iOS من تطوير Yuxuan Xiao («المطوّر»). توضح هذه السياسة المعلومات التي يصل إليها التطبيق وكيف تُستخدم وحقوقك بشأنها.",
+    "s2":"2. المعلومات التي نصل إليها",
+    "p2a":"يطلب التطبيق الوصول إلى مكتبة الصور فقط من أجل وظيفته الأساسية:",
+    "p2li1":"قراءة الصور التي تختارها للتحرير","p2li2":"حفظ الصور المحررة في مكتبتك",
+    "p2b":"لا تغادر أي صورة جهازك أبدًا. تتم كل المعالجة محليًا باستخدام CoreImage من Apple، ولا نرفع صورك أو ننقلها أو نخزّنها على أي خادم.",
+    "p2c":"يمكنك رفض الوصول إلى مكتبة الصور في أي وقت من إعدادات iOS ← الخصوصية والأمان ← الصور. لن يعمل التطبيق دون هذا الإذن.",
+    "s3":"3. بيانات لا نجمعها",
+    "p3a":"لا يجمع التطبيق ولا يخزّن ولا ينقل:",
+    "p3li1":"المعلومات الشخصية (الاسم، البريد، الهاتف)","p3li2":"بيانات الموقع",
+    "p3li3":"معرّفات الجهاز أو الإعلانات","p3li4":"تحليلات الاستخدام أو تقارير الأعطال",
+    "p3li5":"بيانات الصحة أو اللياقة","p3li6":"بيانات جهات الاتصال أو التقويم","p3li7":"سجل التصفح أو البحث",
+    "s4":"4. التخزين المحلي",
+    "p4a":"يخزّن التطبيق البيانات التالية محليًا على جهازك فقط:",
+    "p4li1":"إعدادات التحرير المسبقة التي تنشئها",
+    "p4li2":"ملفات LUT التي تضيفها يدويًا",
+    "p4li3":"حالات تحرير الصور (لاستئناف التحرير بين الجلسات)",
+    "p4b":"تُخزَّن هذه البيانات بالكامل على جهازك عبر نظام ملفات iOS المحلي، ولا تُزامَن مع iCloud ولا تُنقل إلى خوادم ولا تُشارك مع أي طرف ثالث. حذف التطبيق يزيل كل البيانات المحلية.",
+    "s5":"5. عمليات الشراء داخل التطبيق",
+    "p5a":"فتح Pro عملية شراء واحدة بقيمة 4.99 دولارًا تعالجها Apple بالكامل عبر App Store. لا نرى بيانات الدفع أو عنوان الفوترة أو أي معلومات مالية. تنطبق ممارسات الخصوصية لدى Apple على تلك العملية.",
+    "p5b":"يُتحقق من حالة الشراء محليًا عبر StoreKit. لا حاجة إلى إنشاء حساب.",
+    "s6":"6. مكتبات الطرف الثالث",
+    "p6a":"يستخدم التطبيق المكتبة مفتوحة المصدر التالية:",
+    "p6li1":"Mantis (اقتصاص الصور) — مفتوح المصدر، يعمل بالكامل على الجهاز، لا يجمع بيانات",
+    "p6b":"لا تتضمن أي SDK تحليلات أو إعلانات أو خدمات مشاركة بيانات من طرف ثالث.",
+    "s7":"7. خصوصية الأطفال",
+    "p7":"التطبيق غير موجّه للأطفال دون 13 عامًا. لا نجمع عن علم أي معلومات شخصية من الأطفال. إذا كنت تعتقد أن طفلًا قدّم معلومات، تواصل معنا وسنتخذ خطوات لإزالتها.",
+    "s8":"8. التغييرات على هذه السياسة",
+    "p8":"قد نحدّث هذه السياسة من وقت لآخر، وسيُنشر الإصدار المحدّث على هذا الرابط. ننصحك بمراجعته دوريًا. استمرار استخدام التطبيق بعد التغييرات يعني قبول السياسة المحدّثة.",
+    "s9":"9. التواصل","p9a":"لأي أسئلة أو ملاحظات حول هذه السياسة، تواصل مع:",
+    "p9b":"Yuxuan Xiao · rafaelxiao@hotmail.com",
+    "footer.home":"الرئيسية","footer.privacy":"سياسة الخصوصية","footer.terms":"شروط الاستخدام","footer.support":"الدعم",
+    "footer.copy":"© 2025 Yuxuan Xiao. جميع الحقوق محفوظة."
+  },
+  "id": {
+    "meta.title":"Kebijakan Privasi — BatchCraft",
+    "nav.home":"Beranda","nav.support":"Dukungan","nav.terms":"Ketentuan",
+    "hdr.title":"Kebijakan Privasi","hdr.sub":"Berlaku sejak: April 2025 · Pengembang: Yuxuan Xiao",
+    "short.label":"Ringkasnya:","short.body":"BatchCraft tidak mengumpulkan, mengirim, atau menyimpan data pribadi maupun foto Anda di server mana pun. Semuanya tetap di perangkat Anda.",
+    "s1":"1. Ringkasan",
+    "p1":"BatchCraft (“aplikasi”) adalah aplikasi penyunting foto untuk iOS yang dikembangkan oleh Yuxuan Xiao (“pengembang”). Kebijakan ini menjelaskan informasi yang diakses aplikasi, cara penggunaannya, dan hak Anda.",
+    "s2":"2. Informasi yang Kami Akses",
+    "p2a":"Aplikasi meminta akses ke pustaka foto hanya untuk fungsi utamanya:",
+    "p2li1":"Membaca foto yang Anda pilih untuk disunting","p2li2":"Menyimpan foto hasil suntingan ke pustaka",
+    "p2b":"Tidak ada foto yang keluar dari perangkat Anda. Semua pemrosesan dilakukan lokal dengan CoreImage Apple. Kami tidak pernah mengunggah, mengirim, atau menyimpan foto Anda di server.",
+    "p2c":"Anda dapat menolak akses kapan saja di Pengaturan iOS → Privasi & Keamanan → Foto. Tanpa izin ini aplikasi tidak berfungsi.",
+    "s3":"3. Data yang Tidak Kami Kumpulkan",
+    "p3a":"Aplikasi tidak mengumpulkan, menyimpan, atau mengirim:",
+    "p3li1":"Informasi pribadi (nama, email, nomor telepon)","p3li2":"Data lokasi",
+    "p3li3":"Pengenal perangkat atau ID iklan","p3li4":"Analitik penggunaan atau laporan mogok",
+    "p3li5":"Data kesehatan atau kebugaran","p3li6":"Data kontak atau kalender","p3li7":"Riwayat penjelajahan atau pencarian",
+    "s4":"4. Penyimpanan Lokal",
+    "p4a":"Aplikasi menyimpan data berikut hanya secara lokal di perangkat Anda:",
+    "p4li1":"Preset edit yang Anda buat (di kontainer lokal aplikasi)",
+    "p4li2":"Berkas filter LUT yang Anda tambahkan manual",
+    "p4li3":"Status edit foto di pustaka (untuk melanjutkan antar sesi)",
+    "p4b":"Data ini disimpan sepenuhnya di perangkat melalui sistem berkas iOS. Tidak pernah disinkronkan ke iCloud, dikirim ke server, atau dibagikan ke pihak ketiga. Menghapus aplikasi menghapus semua data lokal.",
+    "s5":"5. Pembelian Dalam Aplikasi",
+    "p5a":"Pembukaan Pro adalah pembelian sekali bayar $4.99 yang diproses sepenuhnya oleh Apple melalui App Store. Kami tidak pernah melihat data pembayaran, alamat penagihan, atau informasi keuangan Anda. Praktik privasi Apple berlaku untuk transaksi tersebut.",
+    "p5b":"Status pembelian diverifikasi secara lokal lewat StoreKit. Tidak perlu membuat akun.",
+    "s6":"6. Pustaka Pihak Ketiga",
+    "p6a":"Aplikasi menggunakan pustaka sumber terbuka berikut:",
+    "p6li1":"Mantis (pemangkasan gambar) — sumber terbuka, berjalan sepenuhnya di perangkat, tidak mengumpulkan data",
+    "p6b":"Tidak ada SDK analitik, SDK iklan, atau layanan berbagi data pihak ketiga.",
+    "s7":"7. Privasi Anak",
+    "p7":"Aplikasi tidak ditujukan untuk anak di bawah 13 tahun. Kami tidak dengan sengaja mengumpulkan informasi pribadi dari anak. Jika Anda yakin seorang anak memberikan data, hubungi kami dan kami akan menghapusnya.",
+    "s8":"8. Perubahan Kebijakan Ini",
+    "p8":"Kami dapat memperbarui kebijakan ini dari waktu ke waktu. Versi terbaru akan dipublikasikan di URL ini. Kami sarankan meninjaunya secara berkala. Penggunaan berkelanjutan berarti menyetujui kebijakan yang diperbarui.",
+    "s9":"9. Kontak","p9a":"Jika ada pertanyaan tentang kebijakan ini, hubungi:",
+    "p9b":"Yuxuan Xiao · rafaelxiao@hotmail.com",
+    "footer.home":"Beranda","footer.privacy":"Kebijakan Privasi","footer.terms":"Ketentuan Penggunaan","footer.support":"Dukungan",
+    "footer.copy":"© 2025 Yuxuan Xiao. Hak cipta dilindungi."
+  },
+  "ms": {
+    "meta.title":"Dasar Privasi — BatchCraft",
+    "nav.home":"Utama","nav.support":"Sokongan","nav.terms":"Terma",
+    "hdr.title":"Dasar Privasi","hdr.sub":"Berkuat kuasa: April 2025 · Pembangun: Yuxuan Xiao",
+    "short.label":"Ringkasnya:","short.body":"BatchCraft tidak mengumpul, menghantar atau menyimpan data peribadi atau foto anda pada mana-mana pelayan. Semuanya kekal pada peranti anda.",
+    "s1":"1. Gambaran Keseluruhan",
+    "p1":"BatchCraft (“aplikasi”) ialah aplikasi penyuntingan foto untuk iOS yang dibangunkan oleh Yuxuan Xiao (“pembangun”). Dasar ini menerangkan maklumat yang diakses, cara ia digunakan dan hak anda.",
+    "s2":"2. Maklumat yang Kami Akses",
+    "p2a":"Aplikasi meminta akses kepada pustaka foto semata-mata untuk fungsi terasnya:",
+    "p2li1":"Membaca foto yang anda pilih untuk disunting","p2li2":"Menyimpan foto yang disunting ke pustaka anda",
+    "p2b":"Tiada foto yang keluar dari peranti anda. Semua pemprosesan berlaku secara setempat dengan CoreImage Apple. Kami tidak memuat naik, menghantar atau menyimpan foto anda pada mana-mana pelayan.",
+    "p2c":"Anda boleh menolak akses pada bila-bila masa dalam Tetapan iOS → Privasi & Keselamatan → Foto. Tanpa kebenaran ini aplikasi tidak berfungsi.",
+    "s3":"3. Data yang Kami Tidak Kumpul",
+    "p3a":"Aplikasi tidak mengumpul, menyimpan atau menghantar:",
+    "p3li1":"Maklumat peribadi (nama, e-mel, nombor telefon)","p3li2":"Data lokasi",
+    "p3li3":"Pengecam peranti atau ID pengiklanan","p3li4":"Analitik penggunaan atau laporan ranap",
+    "p3li5":"Data kesihatan atau kecergasan","p3li6":"Data kenalan atau kalendar","p3li7":"Sejarah pelayaran atau carian",
+    "s4":"4. Storan Setempat",
+    "p4a":"Aplikasi menyimpan data berikut hanya secara setempat pada peranti anda:",
+    "p4li1":"Pratetap suntingan yang anda cipta",
+    "p4li2":"Fail penapis LUT yang anda tambah sendiri",
+    "p4li3":"Status suntingan foto dalam pustaka (untuk menyambung antara sesi)",
+    "p4b":"Data ini disimpan sepenuhnya pada peranti melalui sistem fail iOS. Ia tidak disegerakkan ke iCloud, dihantar ke pelayan atau dikongsi dengan pihak ketiga. Memadam aplikasi menghapuskan semua data setempat.",
+    "s5":"5. Pembelian Dalam Aplikasi",
+    "p5a":"Pembukaan Pro ialah pembelian sekali bayar $4.99 yang diproses sepenuhnya oleh Apple melalui App Store. Kami tidak pernah melihat maklumat pembayaran, alamat bil atau maklumat kewangan anda. Amalan privasi Apple terpakai.",
+    "p5b":"Status pembelian disahkan secara setempat melalui StoreKit. Tiada akaun diperlukan.",
+    "s6":"6. Pustaka Pihak Ketiga",
+    "p6a":"Aplikasi menggunakan pustaka sumber terbuka berikut:",
+    "p6li1":"Mantis (pemangkasan imej) — sumber terbuka, berjalan sepenuhnya pada peranti, tidak mengumpul data",
+    "p6b":"Tiada SDK analitik, SDK pengiklanan atau perkhidmatan perkongsian data pihak ketiga.",
+    "s7":"7. Privasi Kanak-kanak",
+    "p7":"Aplikasi ini tidak ditujukan kepada kanak-kanak bawah 13 tahun. Kami tidak mengumpul maklumat peribadi kanak-kanak secara sedar. Jika anda percaya seorang kanak-kanak memberikan maklumat, hubungi kami dan kami akan mengambil tindakan.",
+    "s8":"8. Perubahan pada Dasar Ini",
+    "p8":"Kami mungkin mengemas kini dasar ini dari semasa ke semasa. Versi terkini akan disiarkan di URL ini. Sila semak secara berkala. Penggunaan berterusan selepas perubahan bermaksud anda menerimanya.",
+    "s9":"9. Hubungi","p9a":"Jika ada soalan tentang dasar ini, hubungi:",
+    "p9b":"Yuxuan Xiao · rafaelxiao@hotmail.com",
+    "footer.home":"Utama","footer.privacy":"Dasar Privasi","footer.terms":"Terma Penggunaan","footer.support":"Sokongan",
+    "footer.copy":"© 2025 Yuxuan Xiao. Hak cipta terpelihara."
+  },
+  "tr": {
+    "meta.title":"Gizlilik Politikası — BatchCraft",
+    "nav.home":"Ana sayfa","nav.support":"Destek","nav.terms":"Koşullar",
+    "hdr.title":"Gizlilik Politikası","hdr.sub":"Yürürlük tarihi: Nisan 2025 · Geliştirici: Yuxuan Xiao",
+    "short.label":"Kısaca:","short.body":"BatchCraft kişisel verilerinizi veya fotoğraflarınızı hiçbir sunucuda toplamaz, iletmez veya saklamaz. Her şey cihazınızda kalır.",
+    "s1":"1. Genel Bakış",
+    "p1":"BatchCraft (“uygulama”), Yuxuan Xiao (“geliştirici”) tarafından geliştirilen bir iOS fotoğraf düzenleme uygulamasıdır. Bu politika, uygulamanın hangi bilgilere eriştiğini, nasıl kullanıldığını ve haklarınızı açıklar.",
+    "s2":"2. Eriştiğimiz Bilgiler",
+    "p2a":"Uygulama, fotoğraf kitaplığına yalnızca temel işlevi için erişim ister:",
+    "p2li1":"Düzenlemek için seçtiğiniz fotoğrafları okuma","p2li2":"Düzenlenen fotoğrafları kitaplığa geri kaydetme",
+    "p2b":"Hiçbir fotoğraf cihazınızdan çıkmaz. Tüm işleme Apple'ın CoreImage'ı ile cihazda yapılır. Fotoğraflarınızı hiçbir sunucuya yüklemeyiz, iletmeyiz veya saklamayız.",
+    "p2c":"Erişimi iOS Ayarlar → Gizlilik ve Güvenlik → Fotoğraflar'dan istediğiniz zaman reddedebilirsiniz. Bu izin olmadan uygulama çalışmaz.",
+    "s3":"3. Toplamadığımız Veriler",
+    "p3a":"Uygulama şunları toplamaz, saklamaz veya iletmez:",
+    "p3li1":"Kişisel bilgiler (ad, e-posta, telefon)","p3li2":"Konum verileri",
+    "p3li3":"Cihaz tanımlayıcıları veya reklam kimlikleri","p3li4":"Kullanım analizi veya çökme raporları",
+    "p3li5":"Sağlık veya fitness verileri","p3li6":"Kişi veya takvim verileri","p3li7":"Tarama veya arama geçmişi",
+    "s4":"4. Yerel Depolama",
+    "p4a":"Uygulama aşağıdaki verileri yalnızca cihazınızda saklar:",
+    "p4li1":"Oluşturduğunuz düzenleme ön ayarları",
+    "p4li2":"Elle eklediğiniz LUT filtre dosyaları",
+    "p4li3":"Fotoğrafların düzenleme durumları (oturumlar arası sürdürmek için)",
+    "p4b":"Bu veriler iOS yerel dosya sistemiyle tamamen cihazınızda saklanır. iCloud ile eşitlenmez, sunuculara iletilmez, üçüncü taraflarla paylaşılmaz. Uygulamayı silmek tüm yerel verileri kaldırır.",
+    "s5":"5. Uygulama İçi Satın Alımlar",
+    "p5a":"Pro açma, Apple tarafından App Store üzerinden tamamen işlenen 4,99 $ değerinde tek seferlik bir satın alımdır. Ödeme bilgilerinizi, fatura adresinizi veya mali bilgilerinizi asla görmeyiz. Bu işlemde Apple'ın gizlilik uygulamaları geçerlidir.",
+    "p5b":"Satın alma durumu StoreKit ile cihazda doğrulanır. Hesap oluşturmak gerekmez.",
+    "s6":"6. Üçüncü Taraf Kitaplıkları",
+    "p6a":"Uygulama şu açık kaynak kitaplığı kullanır:",
+    "p6li1":"Mantis (görüntü kırpma) — açık kaynak, tamamen cihazda çalışır, veri toplamaz",
+    "p6b":"Üçüncü taraf analiz veya reklam SDK'ları ya da veri paylaşım hizmetleri yoktur.",
+    "s7":"7. Çocukların Gizliliği",
+    "p7":"Uygulama 13 yaşın altındaki çocuklara yönelik değildir. Çocuklardan bilerek kişisel bilgi toplamayız. Bir çocuğun bilgi verdiğini düşünüyorsanız bize ulaşın, gerekli adımları atarız.",
+    "s8":"8. Bu Politikadaki Değişiklikler",
+    "p8":"Bu politikayı zaman zaman güncelleyebiliriz. Güncel sürüm bu adreste yayınlanır. Düzenli olarak kontrol etmenizi öneririz. Değişikliklerden sonra kullanmaya devam etmeniz kabul sayılır.",
+    "s9":"9. İletişim","p9a":"Bu politikayla ilgili soru veya endişeleriniz için:",
+    "p9b":"Yuxuan Xiao · rafaelxiao@hotmail.com",
+    "footer.home":"Ana sayfa","footer.privacy":"Gizlilik Politikası","footer.terms":"Kullanım Koşulları","footer.support":"Destek",
+    "footer.copy":"© 2025 Yuxuan Xiao. Tüm hakları saklıdır."
+  },
+  "nb": {
+    "meta.title":"Personvernerklæring — BatchCraft",
+    "nav.home":"Hjem","nav.support":"Støtte","nav.terms":"Vilkår",
+    "hdr.title":"Personvernerklæring","hdr.sub":"Gyldig fra: april 2025 · Utvikler: Yuxuan Xiao",
+    "short.label":"Kort sagt:","short.body":"BatchCraft samler ikke inn, overfører eller lagrer personopplysningene eller bildene dine på noen server. Alt blir på enheten din.",
+    "s1":"1. Oversikt",
+    "p1":"BatchCraft («appen») er en fotoredigeringsapp for iOS utviklet av Yuxuan Xiao («utvikler»). Denne erklæringen forklarer hvilken informasjon appen bruker, hvordan den brukes, og hvilke rettigheter du har.",
+    "s2":"2. Informasjon vi har tilgang til",
+    "p2a":"Appen ber om tilgang til bildebiblioteket kun for kjernefunksjonen:",
+    "p2li1":"Leser bildene du velger for redigering","p2li2":"Lagrer redigerte bilder tilbake i biblioteket",
+    "p2b":"Ingen bilder forlater enheten din. All behandling skjer lokalt med Apples CoreImage. Vi laster aldri opp, overfører eller lagrer bildene dine på en server.",
+    "p2c":"Du kan avslå tilgang når som helst i iOS-innstillinger → Personvern og sikkerhet → Bilder. Uten denne tillatelsen virker ikke appen.",
+    "s3":"3. Data vi ikke samler inn",
+    "p3a":"Appen samler ikke inn, lagrer eller overfører:",
+    "p3li1":"Personopplysninger (navn, e-post, telefon)","p3li2":"Posisjonsdata",
+    "p3li3":"Enhets-ID-er eller annonse-ID-er","p3li4":"Bruksanalyse eller krasjrapporter",
+    "p3li5":"Helse- eller treningsdata","p3li6":"Kontakt- eller kalenderdata","p3li7":"Nettleser- eller søkehistorikk",
+    "s4":"4. Lokal lagring",
+    "p4a":"Appen lagrer følgende data kun lokalt på enheten:",
+    "p4li1":"Redigeringsforhåndsinnstillinger du lager",
+    "p4li2":"LUT-filterfiler du legger til manuelt",
+    "p4li3":"Redigeringstilstand for bilder (for å fortsette mellom økter)",
+    "p4b":"Disse dataene ligger helt på enheten i iOS' lokale filsystem. De synkroniseres aldri til iCloud, overføres til servere eller deles. Sletter du appen, fjernes alle lokale data.",
+    "s5":"5. Kjøp i appen",
+    "p5a":"Pro-opplåsing er et engangskjøp på 4,99 $ som Apple behandler helt via App Store. Vi ser aldri betalingsinformasjon, fakturaadresse eller finansopplysninger. Apples personvernpraksis gjelder.",
+    "p5b":"Kjøpsstatus bekreftes lokalt med StoreKit. Ingen konto kreves.",
+    "s6":"6. Tredjepartsbiblioteker",
+    "p6a":"Appen bruker følgende åpen kildekode-bibliotek:",
+    "p6li1":"Mantis (bildetilskjæring) — åpen kildekode, kjører helt på enheten, samler ingen data",
+    "p6b":"Ingen tredjeparts analyse- eller annonse-SDK-er eller datadelingstjenester er inkludert.",
+    "s7":"7. Barns personvern",
+    "p7":"Appen er ikke rettet mot barn under 13 år. Vi samler ikke bevisst personopplysninger fra barn. Mener du at et barn har oppgitt opplysninger, kontakt oss, så fjerner vi dem.",
+    "s8":"8. Endringer i denne erklæringen",
+    "p8":"Vi kan oppdatere denne erklæringen. Oppdatert versjon publiseres på denne URL-en. Vi anbefaler å sjekke siden jevnlig. Fortsatt bruk etter endringer betyr at du godtar dem.",
+    "s9":"9. Kontakt","p9a":"Har du spørsmål om denne erklæringen, kontakt:",
+    "p9b":"Yuxuan Xiao · rafaelxiao@hotmail.com",
+    "footer.home":"Hjem","footer.privacy":"Personvernerklæring","footer.terms":"Bruksvilkår","footer.support":"Støtte",
+    "footer.copy":"© 2025 Yuxuan Xiao. Med enerett."
+  },
+  "nl": {
+    "meta.title":"Privacybeleid — BatchCraft",
+    "nav.home":"Start","nav.support":"Ondersteuning","nav.terms":"Voorwaarden",
+    "hdr.title":"Privacybeleid","hdr.sub":"Ingangsdatum: april 2025 · Ontwikkelaar: Yuxuan Xiao",
+    "short.label":"Kort:","short.body":"BatchCraft verzamelt, verzendt en bewaart je persoonlijke gegevens of foto's niet op een server. Alles blijft op je apparaat.",
+    "s1":"1. Overzicht",
+    "p1":"BatchCraft (‘de app’) is een foto-app voor iOS, ontwikkeld door Yuxuan Xiao (‘de ontwikkelaar’). Dit beleid legt uit welke informatie de app gebruikt, hoe die wordt gebruikt en welke rechten je hebt.",
+    "s2":"2. Informatie waar wij toegang toe hebben",
+    "p2a":"De app vraagt alleen toegang tot de fotobibliotheek voor de kernfunctie:",
+    "p2li1":"Foto's lezen die je selecteert om te bewerken","p2li2":"Bewerkte foto's terugzetten in je bibliotheek",
+    "p2b":"Er gaan nooit foto's je apparaat af. Alle verwerking gebeurt lokaal met Apples CoreImage. We uploaden, verzenden of bewaren je foto's nooit op een server.",
+    "p2c":"Je kunt toegang altijd weigeren in iOS-instellingen → Privacy en beveiliging → Foto's. Zonder deze toestemming werkt de app niet.",
+    "s3":"3. Gegevens die wij niet verzamelen",
+    "p3a":"De app verzamelt, bewaart of verzendt niet:",
+    "p3li1":"Persoonlijke gegevens (naam, e-mail, telefoon)","p3li2":"Locatiegegevens",
+    "p3li3":"Apparaat- of advertentie-ID's","p3li4":"Gebruiksanalyse of crashrapporten",
+    "p3li5":"Gezondheids- of fitnessgegevens","p3li6":"Contact- of agendagegevens","p3li7":"Browse- of zoekgeschiedenis",
+    "s4":"4. Lokale opslag",
+    "p4a":"De app bewaart de volgende gegevens alleen lokaal:",
+    "p4li1":"Voorinstellingen die je maakt (in de lokale container)",
+    "p4li2":"LUT-filterbestanden die je handmatig toevoegt",
+    "p4li3":"Bewerkstatus van foto's (om later verder te gaan)",
+    "p4b":"Deze gegevens staan volledig op je apparaat in het lokale iOS-bestandssysteem. Ze worden nooit naar iCloud gesynchroniseerd, naar servers verzonden of gedeeld. De app verwijderen wist alle lokale gegevens.",
+    "s5":"5. Aankopen in de app",
+    "p5a":"Pro ontgrendelen is een eenmalige aankoop van $4.99 die Apple volledig via de App Store verwerkt. Wij zien nooit betaalgegevens, factuuradres of financiële informatie. Het privacybeleid van Apple is van toepassing.",
+    "p5b":"De aankoopstatus wordt lokaal geverifieerd met StoreKit. Een account is niet nodig.",
+    "s6":"6. Bibliotheken van derden",
+    "p6a":"De app gebruikt de volgende open-sourcelibrary:",
+    "p6li1":"Mantis (afbeelding bijsnijden) — open source, draait volledig op het apparaat, verzamelt geen gegevens",
+    "p6b":"Er zijn geen SDK's voor analyse of advertenties van derden of diensten voor gegevensdeling inbegrepen.",
+    "s7":"7. Privacy van kinderen",
+    "p7":"De app is niet gericht op kinderen onder de 13 jaar. We verzamelen niet bewust persoonlijke gegevens van kinderen. Denk je dat een kind gegevens heeft gegeven, neem contact op en wij verwijderen ze.",
+    "s8":"8. Wijzigingen in dit beleid",
+    "p8":"We kunnen dit beleid van tijd tot tijd bijwerken. De nieuwe versie verschijnt op deze URL. Controleer deze pagina regelmatig. Blijven gebruiken na wijzigingen betekent acceptatie.",
+    "s9":"9. Contact","p9a":"Heb je vragen over dit beleid, neem contact op met:",
+    "p9b":"Yuxuan Xiao · rafaelxiao@hotmail.com",
+    "footer.home":"Start","footer.privacy":"Privacybeleid","footer.terms":"Gebruiksvoorwaarden","footer.support":"Ondersteuning",
+    "footer.copy":"© 2025 Yuxuan Xiao. Alle rechten voorbehouden."
+  },
+  "vi": {
+    "meta.title":"Chính sách quyền riêng tư — BatchCraft",
+    "nav.home":"Trang chủ","nav.support":"Hỗ trợ","nav.terms":"Điều khoản",
+    "hdr.title":"Chính sách quyền riêng tư","hdr.sub":"Ngày hiệu lực: tháng 4 năm 2025 · Nhà phát triển: Yuxuan Xiao",
+    "short.label":"Tóm tắt:","short.body":"BatchCraft không thu thập, truyền hoặc lưu dữ liệu cá nhân hay ảnh của bạn trên bất kỳ máy chủ nào. Mọi thứ ở lại trên thiết bị.",
+    "s1":"1. Tổng quan",
+    "p1":"BatchCraft (“ứng dụng”) là ứng dụng chỉnh sửa ảnh cho iOS do Yuxuan Xiao (“nhà phát triển”) phát triển. Chính sách này giải thích ứng dụng truy cập thông tin gì, cách sử dụng và quyền của bạn.",
+    "s2":"2. Thông tin chúng tôi truy cập",
+    "p2a":"Ứng dụng yêu cầu truy cập thư viện ảnh chỉ cho chức năng cốt lõi:",
+    "p2li1":"Đọc ảnh bạn chọn để chỉnh sửa","p2li2":"Lưu ảnh đã chỉnh sửa trở lại thư viện",
+    "p2b":"Không ảnh nào rời khỏi thiết bị của bạn. Mọi xử lý diễn ra cục bộ bằng CoreImage của Apple. Chúng tôi không bao giờ tải lên, truyền hay lưu ảnh trên máy chủ.",
+    "p2c":"Bạn có thể từ chối truy cập bất cứ lúc nào trong Cài đặt iOS → Quyền riêng tư và bảo mật → Ảnh. Không có quyền này, ứng dụng không hoạt động.",
+    "s3":"3. Dữ liệu chúng tôi không thu thập",
+    "p3a":"Ứng dụng không thu thập, lưu trữ hoặc truyền:",
+    "p3li1":"Thông tin cá nhân (tên, email, số điện thoại)","p3li2":"Dữ liệu vị trí",
+    "p3li3":"Mã thiết bị hoặc ID quảng cáo","p3li4":"Phân tích sử dụng hoặc báo cáo sự cố",
+    "p3li5":"Dữ liệu sức khỏe hoặc thể dục","p3li6":"Dữ liệu liên hệ hoặc lịch","p3li7":"Lịch sử duyệt hoặc tìm kiếm",
+    "s4":"4. Lưu trữ cục bộ",
+    "p4a":"Ứng dụng chỉ lưu các dữ liệu sau trên thiết bị:",
+    "p4li1":"Cài đặt sẵn chỉnh sửa do bạn tạo",
+    "p4li2":"Tệp bộ lọc LUT bạn thêm thủ công",
+    "p4li3":"Trạng thái chỉnh sửa của ảnh (để tiếp tục giữa các phiên)",
+    "p4b":"Dữ liệu này được lưu hoàn toàn trên thiết bị qua hệ thống tệp iOS. Không đồng bộ lên iCloud, không gửi đến máy chủ và không chia sẻ với bên thứ ba. Gỡ ứng dụng sẽ xóa mọi dữ liệu cục bộ.",
+    "s5":"5. Mua trong ứng dụng",
+    "p5a":"Mở khóa Pro là giao dịch mua một lần $4.99 do Apple xử lý hoàn toàn qua App Store. Chúng tôi không bao giờ thấy thông tin thanh toán, địa chỉ lập hóa đơn hay thông tin tài chính. Chính sách quyền riêng tư của Apple áp dụng.",
+    "p5b":"Trạng thái mua được xác minh cục bộ bằng StoreKit. Không cần tạo tài khoản.",
+    "s6":"6. Thư viện bên thứ ba",
+    "p6a":"Ứng dụng dùng thư viện mã nguồn mở sau:",
+    "p6li1":"Mantis (cắt ảnh) — mã nguồn mở, chạy hoàn toàn trên thiết bị, không thu thập dữ liệu",
+    "p6b":"Không có SDK phân tích, SDK quảng cáo hay dịch vụ chia sẻ dữ liệu bên thứ ba.",
+    "s7":"7. Quyền riêng tư của trẻ em",
+    "p7":"Ứng dụng không dành cho trẻ dưới 13 tuổi. Chúng tôi không cố ý thu thập thông tin cá nhân của trẻ. Nếu bạn cho rằng một trẻ đã cung cấp thông tin, hãy liên hệ để chúng tôi xóa.",
+    "s8":"8. Thay đổi chính sách",
+    "p8":"Chúng tôi có thể cập nhật chính sách này theo thời gian. Bản mới sẽ được đăng tại URL này. Hãy kiểm tra định kỳ. Tiếp tục dùng ứng dụng sau thay đổi nghĩa là bạn chấp nhận.",
+    "s9":"9. Liên hệ","p9a":"Nếu có câu hỏi về chính sách này, vui lòng liên hệ:",
+    "p9b":"Yuxuan Xiao · rafaelxiao@hotmail.com",
+    "footer.home":"Trang chủ","footer.privacy":"Chính sách quyền riêng tư","footer.terms":"Điều khoản sử dụng","footer.support":"Hỗ trợ",
+    "footer.copy":"© 2025 Yuxuan Xiao. Bảo lưu mọi quyền."
+  },
+  "th": {
+    "meta.title":"นโยบายความเป็นส่วนตัว — BatchCraft",
+    "nav.home":"หน้าแรก","nav.support":"ช่วยเหลือ","nav.terms":"ข้อกำหนด",
+    "hdr.title":"นโยบายความเป็นส่วนตัว","hdr.sub":"วันที่มีผล: เมษายน 2025 · ผู้พัฒนา: Yuxuan Xiao",
+    "short.label":"สรุปสั้น ๆ:","short.body":"BatchCraft ไม่เก็บ ส่ง หรือบันทึกข้อมูลส่วนตัวหรือรูปภาพของคุณบนเซิร์ฟเวอร์ใด ๆ ทุกอย่างอยู่บนอุปกรณ์ของคุณ",
+    "s1":"1. ภาพรวม",
+    "p1":"BatchCraft (“แอป”) คือแอปแต่งภาพสำหรับ iOS พัฒนาโดย Yuxuan Xiao (“ผู้พัฒนา”) นโยบายนี้อธิบายว่าแอปเข้าถึงข้อมูลใด ใช้อย่างไร และสิทธิของคุณ",
+    "s2":"2. ข้อมูลที่เราเข้าถึง",
+    "p2a":"แอปขอเข้าถึงคลังภาพเพียงเพื่อการทำงานหลักเท่านั้น:",
+    "p2li1":"อ่านรูปที่คุณเลือกเพื่อแก้ไข","p2li2":"บันทึกรูปที่แก้ไขกลับเข้าคลังภาพ",
+    "p2b":"ไม่มีรูปใดออกจากอุปกรณ์ของคุณ การประมวลผลทั้งหมดทำในเครื่องด้วย CoreImage ของ Apple เราไม่อัปโหลด ส่ง หรือบันทึกรูปของคุณบนเซิร์ฟเวอร์",
+    "p2c":"คุณสามารถปฏิเสธการเข้าถึงได้ทุกเมื่อในการตั้งค่า iOS → ความเป็นส่วนตัวและความปลอดภัย → รูปภาพ หากไม่มีสิทธิ์นี้แอปจะไม่ทำงาน",
+    "s3":"3. ข้อมูลที่เราไม่เก็บ",
+    "p3a":"แอปไม่เก็บ บันทึก หรือส่ง:",
+    "p3li1":"ข้อมูลส่วนตัว (ชื่อ อีเมล เบอร์โทร)","p3li2":"ข้อมูลตำแหน่ง",
+    "p3li3":"รหัสอุปกรณ์หรือรหัสโฆษณา","p3li4":"การวิเคราะห์การใช้งานหรือรายงานข้อขัดข้อง",
+    "p3li5":"ข้อมูลสุขภาพหรือการออกกำลังกาย","p3li6":"ข้อมูลผู้ติดต่อหรือปฏิทิน","p3li7":"ประวัติการท่องเว็บหรือการค้นหา",
+    "s4":"4. การจัดเก็บในเครื่อง",
+    "p4a":"แอปเก็บข้อมูลต่อไปนี้ไว้บนอุปกรณ์เท่านั้น:",
+    "p4li1":"พรีเซ็ตการแก้ไขที่คุณสร้าง",
+    "p4li2":"ไฟล์ฟิลเตอร์ LUT ที่คุณเพิ่มเอง",
+    "p4li3":"สถานะการแก้ไขของรูป (เพื่อแก้ต่อในครั้งถัดไป)",
+    "p4b":"ข้อมูลนี้เก็บอยู่บนอุปกรณ์ทั้งหมดผ่านระบบไฟล์ของ iOS ไม่ซิงก์กับ iCloud ไม่ส่งไปเซิร์ฟเวอร์ และไม่แชร์กับบุคคลที่สาม การลบแอปจะลบข้อมูลในเครื่องทั้งหมด",
+    "s5":"5. การซื้อในแอป",
+    "p5a":"การปลดล็อก Pro คือการซื้อครั้งเดียวราคา $4.99 ซึ่ง Apple ดำเนินการทั้งหมดผ่าน App Store เราไม่เห็นข้อมูลการชำระเงิน ที่อยู่สำหรับเรียกเก็บเงิน หรือข้อมูลทางการเงิน หลักปฏิบัติด้านความเป็นส่วนตัวของ Apple มีผลกับการทำธุรกรรมนี้",
+    "p5b":"สถานะการซื้อตรวจสอบในเครื่องผ่าน StoreKit ไม่ต้องสร้างบัญชี",
+    "s6":"6. ไลบรารีของบุคคลที่สาม",
+    "p6a":"แอปใช้ไลบรารีโอเพนซอร์สต่อไปนี้:",
+    "p6li1":"Mantis (การครอปรูป) — โอเพนซอร์ส ทำงานบนอุปกรณ์ทั้งหมด ไม่เก็บข้อมูล",
+    "p6b":"ไม่มี SDK วิเคราะห์หรือโฆษณา หรือบริการแชร์ข้อมูลของบุคคลที่สาม",
+    "s7":"7. ความเป็นส่วนตัวของเด็ก",
+    "p7":"แอปไม่ได้มุ่งเป้าไปที่เด็กอายุต่ำกว่า 13 ปี เราไม่เก็บข้อมูลส่วนตัวของเด็กโดยเจตนา หากคุณเชื่อว่าเด็กให้ข้อมูลไว้ โปรดติดต่อเรา เราจะดำเนินการลบ",
+    "s8":"8. การเปลี่ยนแปลงนโยบาย",
+    "p8":"เราอาจปรับปรุงนโยบายนี้เป็นครั้งคราว ฉบับปรับปรุงจะเผยแพร่ที่ URL นี้ โปรดตรวจสอบเป็นระยะ การใช้งานต่อหลังการเปลี่ยนแปลงถือว่ายอมรับ",
+    "s9":"9. ติดต่อ","p9a":"หากมีคำถามเกี่ยวกับนโยบายนี้ โปรดติดต่อ:",
+    "p9b":"Yuxuan Xiao · rafaelxiao@hotmail.com",
+    "footer.home":"หน้าแรก","footer.privacy":"นโยบายความเป็นส่วนตัว","footer.terms":"ข้อกำหนดการใช้งาน","footer.support":"ช่วยเหลือ",
+    "footer.copy":"© 2025 Yuxuan Xiao สงวนลิขสิทธิ์"
+  }
+};
+
+(function () {
+  const langs = Object.keys(I18N);
+  const params = new URLSearchParams(location.search);
+  const stored = localStorage.getItem("bc.lang");
+  const nav = navigator.language || "en";
+  const guess = params.get("lang") || stored ||
+    (I18N[nav] ? nav : null) ||
+    (nav.startsWith("zh") ? (nav.includes("TW") || nav.includes("HK") ? "zh-Hant" : "zh-Hans") : null) ||
+    (nav.split("-")[0] === "pt" ? "pt-BR" : null) || "en";
+  const lang = I18N[guess] ? guess : "en";
+
+  const select = document.getElementById("lang");
+  langs.forEach(function (code) {
+    const opt = document.createElement("option");
+    opt.value = code; opt.textContent = NAMES[code] || code;
+    select.appendChild(opt);
+  });
+  select.value = lang;
+
+  function apply(code) {
+    const dict = I18N[code] || I18N.en;
+    document.documentElement.lang = code;
+    document.documentElement.dir = code === "ar" ? "rtl" : "ltr";
+    document.title = dict["meta.title"];
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      const v = dict[el.getAttribute("data-i18n")];
+      if (v) el.textContent = v;
+    });
+    localStorage.setItem("bc.lang", code);
+  }
+
+  apply(lang);
+  select.addEventListener("change", function () { apply(select.value); });
+})();
+</script>
 
 </body>
 </html>
