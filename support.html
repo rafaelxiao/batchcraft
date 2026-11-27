@@ -1,10 +1,17 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Support — BatchCraft</title>
   <link rel="stylesheet" href="assets/style.css" />
+  <style>
+    .lang-switcher select {
+      background: transparent; color: var(--text-sec); border: 1px solid var(--border, #2a2724);
+      border-radius: 6px; padding: 3px 6px; font-size: 0.75rem; font-family: inherit; cursor: pointer;
+    }
+    html[dir="rtl"] .nav-inner { flex-direction: row-reverse; }
+  </style>
 </head>
 <body>
 
@@ -12,93 +19,658 @@
   <div class="nav-inner">
     <span class="nav-brand">BatchCraft</span>
     <div class="nav-links">
-      <a href="index.html">Home</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="terms.html">Terms</a>
-      <div class="lang-switcher">
-        <a href="support.html" class="active">EN</a>
-        <a href="support-zh-hans.html">简体</a>
-        <a href="support-zh-hant.html">繁體</a>
-      </div>
+      <a href="index.html" data-i18n="nav.home">Home</a>
+      <a href="privacy.html" data-i18n="nav.privacy">Privacy</a>
+      <a href="terms.html" data-i18n="nav.terms">Terms</a>
+      <div class="lang-switcher"><select id="lang" aria-label="Language"></select></div>
     </div>
   </div>
 </nav>
 
 <div class="page-header container">
-  <h1>Support</h1>
-  <p>Frequently asked questions and contact information</p>
+  <h1 data-i18n="hdr.title">Support</h1>
+  <p data-i18n="hdr.sub">Frequently asked questions and contact information</p>
 </div>
 
 <div class="prose">
 
-  <h2>Frequently Asked Questions</h2>
+  <h2 data-i18n="faq.title">Frequently Asked Questions</h2>
 
   <div class="faq-item">
-    <h3>How do I restore my Pro purchase?</h3>
-    <p>Open the app, tap the gear icon (⚙) in the top-right corner of the library, then tap <strong>Restore Purchase</strong>. Make sure you are signed in to the same Apple ID used for the original purchase. If the problem persists, try signing out and back in to the App Store.</p>
+    <h3 data-i18n="q1">How do I restore my Pro purchase?</h3>
+    <p data-i18n="a1">Open the app, tap the gear icon in the top-right corner of the library, then tap Restore Purchase. Make sure you are signed in to the same Apple ID used for the original purchase. If the problem persists, try signing out and back in to the App Store.</p>
   </div>
 
   <div class="faq-item">
-    <h3>What's included in the Pro unlock?</h3>
-    <p>Pro is a one-time $4.99 purchase that unlocks: 4 additional LUT filters (Golden Hour, Teal &amp; Orange, Matte Fade, Cyberpunk), 5 additional fonts, all grid layouts, unlimited batch export (free tier: up to 5 photos), full 100% export quality (free tier: up to 75%), custom LUT import (.cube files), and unlimited saved presets (free tier: up to 3).</p>
+    <h3 data-i18n="q2">What's included in the Pro unlock?</h3>
+    <p data-i18n="a2">Pro is a one-time $4.99 purchase that unlocks: 4 additional LUT filters (Golden Hour, Teal &amp; Orange, Matte Fade, Cyberpunk), 5 additional fonts, all grid layouts, unlimited batch export (free tier: up to 5 photos), full 100% export quality (free tier: up to 75%), custom LUT import (.cube files), and unlimited saved presets (free tier: up to 3).</p>
   </div>
 
   <div class="faq-item">
-    <h3>How do I import a custom LUT filter?</h3>
-    <p>Pro users can import any standard .cube LUT file. In the editor, go to the <strong>LUTs</strong> tab and tap <strong>Import LUT</strong> in the top-right corner. Select your .cube file from Files. The imported LUT will appear in the "Imported" section of the filter strip.</p>
+    <h3 data-i18n="q3">How do I import a custom LUT filter?</h3>
+    <p data-i18n="a3">Pro users can import any standard .cube LUT file. In the editor, go to the LUTs tab and tap Import LUT in the top-right corner. Select your .cube file from Files. The imported LUT will appear in the "Imported" section of the filter strip.</p>
   </div>
 
   <div class="faq-item">
-    <h3>How does batch export work?</h3>
-    <p>From the editor, tap the <strong>Stack</strong> icon (⊞) in the top toolbar to enter batch mode. Select multiple photos from your library, apply edits once (filters, adjustments, frames, text), and export all at the same time. Free users can batch export up to 5 photos; Pro users have unlimited batch export.</p>
+    <h3 data-i18n="q4">How does batch export work?</h3>
+    <p data-i18n="a4">From the editor, tap the Stack icon in the top toolbar to enter batch mode. Select multiple photos from your library, apply edits once (filters, adjustments, frames, text), and export all at the same time. Free users can batch export up to 5 photos; Pro users have unlimited batch export.</p>
   </div>
 
   <div class="faq-item">
-    <h3>How do I use the Grid / Collage feature?</h3>
-    <p>From the editor, tap the <strong>Grid</strong> icon (⊟) in the top toolbar. Choose a layout preset, add photos to each slot, adjust spacing and background color, then export. Pro users have access to all 7 grid layouts; free users can use the 3 basic layouts.</p>
+    <h3 data-i18n="q5">How do I use the Grid / Collage feature?</h3>
+    <p data-i18n="a5">From the editor, tap the Grid icon in the top toolbar. Choose a layout preset, add photos to each slot, adjust spacing and background color, then export. Pro users have access to all 7 grid layouts; free users can use the 3 basic layouts.</p>
   </div>
 
   <div class="faq-item">
-    <h3>How do I save an edit preset?</h3>
-    <p>After editing a photo, tap the <strong>Bookmark</strong> icon in the top toolbar. Tap <strong>Save Current Settings</strong>, give your preset a name, and tap Save. You can then apply the same settings to any other photo from the preset list. Free users can save up to 3 presets.</p>
+    <h3 data-i18n="q6">How do I save an edit preset?</h3>
+    <p data-i18n="a6">After editing a photo, tap the Bookmark icon in the top toolbar. Tap Save Current Settings, give your preset a name, and tap Save. You can then apply the same settings to any other photo from the preset list. Free users can save up to 3 presets.</p>
   </div>
 
   <div class="faq-item">
-    <h3>My edits aren't saving. What do I do?</h3>
-    <p>Make sure BatchCraft has photo library access set to <strong>Full Access</strong> (not "Limited" or "None") in iOS Settings → Privacy &amp; Security → Photos. The app requires write access to save edited photos back to your library.</p>
+    <h3 data-i18n="q7">My edits aren't saving. What do I do?</h3>
+    <p data-i18n="a7">Make sure BatchCraft has photo library access set to Full Access (not "Limited" or "None") in iOS Settings → Privacy &amp; Security → Photos. The app requires write access to save edited photos back to your library.</p>
   </div>
 
   <div class="faq-item">
-    <h3>Does the app require an internet connection?</h3>
-    <p>No. BatchCraft works entirely offline. All editing, processing, and export happens on your device. The only time an internet connection is needed is when purchasing or restoring the Pro unlock (handled by the App Store).</p>
+    <h3 data-i18n="q8">Does the app require an internet connection?</h3>
+    <p data-i18n="a8">No. BatchCraft works entirely offline. All editing, processing, and export happens on your device. The only time an internet connection is needed is when purchasing or restoring the Pro unlock (handled by the App Store).</p>
   </div>
 
   <div class="faq-item">
-    <h3>Will my edits be lost if I delete the app?</h3>
-    <p>Edited photos you have exported to your library are safe — they are saved as standard image files. However, unsaved presets and imported LUT files stored within the app will be deleted if you uninstall the app.</p>
+    <h3 data-i18n="q9">Will my edits be lost if I delete the app?</h3>
+    <p data-i18n="a9">Edited photos you have exported to your library are safe — they are saved as standard image files. However, unsaved presets and imported LUT files stored within the app will be deleted if you uninstall the app.</p>
   </div>
 
   <div class="contact-card">
-    <h2>Still need help?</h2>
-    <p>Send us an email and we'll get back to you as soon as possible.</p>
-    <a href="mailto:rafaelxiao@hotmail.com" class="btn-primary">✉ Contact Support</a>
+    <h2 data-i18n="contact.title">Still need help?</h2>
+    <p data-i18n="contact.body">Send us an email and we'll get back to you as soon as possible.</p>
+    <a href="mailto:rafaelxiao@hotmail.com" class="btn-primary" data-i18n="contact.cta">✉ Contact Support</a>
   </div>
 
   <p style="text-align:center; font-size:0.85rem; color: var(--text-sec);">
-    <a href="privacy.html">Privacy Policy</a>
+    <a href="privacy.html" data-i18n="footer.privacy">Privacy Policy</a>
   </p>
 
 </div>
 
 <footer>
   <div class="footer-links">
-    <a href="index.html">Home</a>
-    <a href="privacy.html">Privacy Policy</a>
-    <a href="terms.html">Terms of Use</a>
-    <a href="support.html">Support</a>
+    <a href="index.html" data-i18n="footer.home">Home</a>
+    <a href="privacy.html" data-i18n="footer.privacy2">Privacy Policy</a>
+    <a href="terms.html" data-i18n="footer.terms">Terms of Use</a>
+    <a href="support.html" data-i18n="footer.support">Support</a>
   </div>
-  <p>© 2025 Yuxuan Xiao. All rights reserved.</p>
+  <p data-i18n="footer.copy">© 2025 Yuxuan Xiao. All rights reserved.</p>
 </footer>
+
+<script>
+const NAMES = {
+  "en":"English","zh-Hans":"简体中文","zh-Hant":"繁體中文","ja":"日本語","ko":"한국어",
+  "de":"Deutsch","fr":"Français","es":"Español","pt-BR":"Português (Brasil)","ru":"Русский",
+  "ar":"العربية","id":"Bahasa Indonesia","ms":"Bahasa Melayu","tr":"Türkçe","nb":"Norsk bokmål",
+  "nl":"Nederlands","vi":"Tiếng Việt","th":"ไทย"
+};
+
+const I18N = {
+  "en": {
+    "meta.title":"Support — BatchCraft",
+    "nav.home":"Home","nav.privacy":"Privacy","nav.terms":"Terms",
+    "hdr.title":"Support","hdr.sub":"Frequently asked questions and contact information",
+    "faq.title":"Frequently Asked Questions",
+    "q1":"How do I restore my Pro purchase?",
+    "a1":"Open the app, tap the gear icon in the top-right corner of the library, then tap Restore Purchase. Make sure you are signed in to the same Apple ID used for the original purchase. If the problem persists, try signing out and back in to the App Store.",
+    "q2":"What's included in the Pro unlock?",
+    "a2":"Pro is a one-time $4.99 purchase that unlocks: 4 additional LUT filters (Golden Hour, Teal & Orange, Matte Fade, Cyberpunk), 5 additional fonts, all grid layouts, unlimited batch export (free tier: up to 5 photos), full 100% export quality (free tier: up to 75%), custom LUT import (.cube files), and unlimited saved presets (free tier: up to 3).",
+    "q3":"How do I import a custom LUT filter?",
+    "a3":"Pro users can import any standard .cube LUT file. In the editor, go to the LUTs tab and tap Import LUT in the top-right corner. Select your .cube file from Files. The imported LUT will appear in the \"Imported\" section of the filter strip.",
+    "q4":"How does batch export work?",
+    "a4":"From the editor, tap the Stack icon in the top toolbar to enter batch mode. Select multiple photos from your library, apply edits once (filters, adjustments, frames, text), and export all at the same time. Free users can batch export up to 5 photos; Pro users have unlimited batch export.",
+    "q5":"How do I use the Grid / Collage feature?",
+    "a5":"From the editor, tap the Grid icon in the top toolbar. Choose a layout preset, add photos to each slot, adjust spacing and background color, then export. Pro users have access to all 7 grid layouts; free users can use the 3 basic layouts.",
+    "q6":"How do I save an edit preset?",
+    "a6":"After editing a photo, tap the Bookmark icon in the top toolbar. Tap Save Current Settings, give your preset a name, and tap Save. You can then apply the same settings to any other photo from the preset list. Free users can save up to 3 presets.",
+    "q7":"My edits aren't saving. What do I do?",
+    "a7":"Make sure BatchCraft has photo library access set to Full Access (not \"Limited\" or \"None\") in iOS Settings → Privacy & Security → Photos. The app requires write access to save edited photos back to your library.",
+    "q8":"Does the app require an internet connection?",
+    "a8":"No. BatchCraft works entirely offline. All editing, processing, and export happens on your device. The only time an internet connection is needed is when purchasing or restoring the Pro unlock (handled by the App Store).",
+    "q9":"Will my edits be lost if I delete the app?",
+    "a9":"Edited photos you have exported to your library are safe — they are saved as standard image files. However, unsaved presets and imported LUT files stored within the app will be deleted if you uninstall the app.",
+    "contact.title":"Still need help?","contact.body":"Send us an email and we'll get back to you as soon as possible.",
+    "contact.cta":"✉ Contact Support",
+    "footer.home":"Home","footer.privacy":"Privacy Policy","footer.privacy2":"Privacy Policy",
+    "footer.terms":"Terms of Use","footer.support":"Support",
+    "footer.copy":"© 2025 Yuxuan Xiao. All rights reserved."
+  },
+  "zh-Hans": {
+    "meta.title":"支持 — BatchCraft",
+    "nav.home":"首页","nav.privacy":"隐私","nav.terms":"条款",
+    "hdr.title":"支持","hdr.sub":"常见问题与联系方式",
+    "faq.title":"常见问题",
+    "q1":"如何恢复我的 Pro 购买？",
+    "a1":"打开应用，点相册右上角的齿轮图标，再点「恢复购买」。请确保登录的是当初购买时使用的同一个 Apple ID。若仍不行，可尝试退出 App Store 账号后重新登录。",
+    "q2":"Pro 解锁包含哪些内容？",
+    "a2":"Pro 是 4.99 美元的一次性购买，解锁：4 款额外 LUT 滤镜（黄金时刻、青橙、哑光褪色、赛博朋克）、5 款额外字体、全部宫格版式、无限批量导出（免费版最多 5 张）、100% 最高导出画质（免费版最高 75%）、导入自定义 LUT（.cube 文件）、无限保存预设（免费版最多 3 个）。",
+    "q3":"如何导入自定义 LUT 滤镜？",
+    "a3":"Pro 用户可导入任意标准 .cube LUT 文件。在编辑器中进入「LUT」标签，点右上角「导入 LUT」，从「文件」中选择 .cube 文件。导入的 LUT 会出现在滤镜条的「已导入」区域。",
+    "q4":"批量导出怎么用？",
+    "a4":"在编辑器中点顶部工具栏的「堆叠」图标进入批量模式，从相册选择多张照片，套用一次编辑（滤镜、调整、相框、文字），然后一次全部导出。免费用户最多 5 张，Pro 无限制。",
+    "q5":"宫格 / 拼图功能怎么用？",
+    "a5":"在编辑器中点顶部工具栏的「宫格」图标，选择版式预设，为每个格子添加照片，调整间距和背景色，然后导出。Pro 用户可用全部 7 种版式，免费用户可用 3 种基础版式。",
+    "q6":"如何保存编辑预设？",
+    "a6":"编辑完照片后，点顶部工具栏的「书签」图标，点「保存当前设置」，给预设起名后保存。之后可在预设列表里把同样的设置套用到其他照片。免费用户最多保存 3 个预设。",
+    "q7":"编辑保存不下来怎么办？",
+    "a7":"请确认 BatchCraft 在 iOS「设置 → 隐私与安全性 → 照片」中拥有「完全访问」权限（不是「受限」或「无」）。应用需要写入权限才能把编辑后的照片存回相册。",
+    "q8":"应用需要联网吗？",
+    "a8":"不需要。BatchCraft 完全离线运行，所有编辑、处理与导出都在设备上完成。只有在购买或恢复 Pro 解锁时才需要联网（由 App Store 处理）。",
+    "q9":"删除应用会丢失我的编辑吗？",
+    "a9":"已导出到相册的照片是安全的，它们以标准图片文件保存。但应用内未保存的预设和已导入的 LUT 文件，会在卸载应用时被删除。",
+    "contact.title":"还需要帮助？","contact.body":"给我们发邮件，我们会尽快回复。",
+    "contact.cta":"✉ 联系支持",
+    "footer.home":"首页","footer.privacy":"隐私政策","footer.privacy2":"隐私政策",
+    "footer.terms":"使用条款","footer.support":"支持",
+    "footer.copy":"© 2025 Yuxuan Xiao。保留所有权利。"
+  },
+  "zh-Hant": {
+    "meta.title":"支援 — BatchCraft",
+    "nav.home":"首頁","nav.privacy":"隱私","nav.terms":"條款",
+    "hdr.title":"支援","hdr.sub":"常見問題與聯絡方式",
+    "faq.title":"常見問題",
+    "q1":"如何恢復我的 Pro 購買？",
+    "a1":"開啟應用程式，點相簿右上角的齒輪圖示，再點「恢復購買」。請確認登入的是當初購買時使用的同一個 Apple ID。若仍不行，可嘗試登出 App Store 帳號後重新登入。",
+    "q2":"Pro 解鎖包含哪些內容？",
+    "a2":"Pro 是 4.99 美元的一次性購買，解鎖：4 款額外 LUT 濾鏡（黃金時刻、青橙、霧面褪色、賽博龐克）、5 款額外字體、全部格狀版型、無限批次匯出（免費版最多 5 張）、100% 最高匯出畫質（免費版最高 75%）、匯入自訂 LUT（.cube 檔案）、無限儲存預設（免費版最多 3 個）。",
+    "q3":"如何匯入自訂 LUT 濾鏡？",
+    "a3":"Pro 使用者可匯入任意標準 .cube LUT 檔案。在編輯器中進入「LUT」標籤，點右上角「匯入 LUT」，從「檔案」中選擇 .cube 檔案。匯入的 LUT 會出現在濾鏡列的「已匯入」區域。",
+    "q4":"批次匯出怎麼用？",
+    "a4":"在編輯器中點頂部工具列的「堆疊」圖示進入批次模式，從相簿選擇多張照片，套用一次編輯（濾鏡、調整、相框、文字），再一次全部匯出。免費使用者最多 5 張，Pro 無限制。",
+    "q5":"格狀 / 拼圖功能怎麼用？",
+    "a5":"在編輯器中點頂部工具列的「格狀」圖示，選擇版型預設，為每個格子加入照片，調整間距和背景色，然後匯出。Pro 使用者可用全部 7 種版型，免費使用者可用 3 種基礎版型。",
+    "q6":"如何儲存編輯預設？",
+    "a6":"編輯完照片後，點頂部工具列的「書籤」圖示，點「儲存目前設定」，為預設命名後儲存。之後可在預設清單中把同樣的設定套用到其他照片。免費使用者最多儲存 3 個預設。",
+    "q7":"編輯存不下來怎麼辦？",
+    "a7":"請確認 BatchCraft 在 iOS「設定 → 隱私權與安全性 → 照片」中擁有「完整存取」權限（不是「受限」或「無」）。應用程式需要寫入權限才能把編輯後的照片存回相簿。",
+    "q8":"應用程式需要連網嗎？",
+    "a8":"不需要。BatchCraft 完全離線運作，所有編輯、處理與匯出都在裝置上完成。只有購買或恢復 Pro 解鎖時才需要連網（由 App Store 處理）。",
+    "q9":"刪除應用程式會遺失我的編輯嗎？",
+    "a9":"已匯出到相簿的照片是安全的，它們以標準圖片檔儲存。但應用程式內未儲存的預設和已匯入的 LUT 檔案，會在解除安裝時被刪除。",
+    "contact.title":"還需要協助？","contact.body":"寄信給我們，我們會盡快回覆。",
+    "contact.cta":"✉ 聯絡支援",
+    "footer.home":"首頁","footer.privacy":"隱私政策","footer.privacy2":"隱私政策",
+    "footer.terms":"使用條款","footer.support":"支援",
+    "footer.copy":"© 2025 Yuxuan Xiao。保留所有權利。"
+  },
+  "ja": {
+    "meta.title":"サポート — BatchCraft",
+    "nav.home":"ホーム","nav.privacy":"プライバシー","nav.terms":"規約",
+    "hdr.title":"サポート","hdr.sub":"よくある質問とお問い合わせ",
+    "faq.title":"よくある質問",
+    "q1":"Proの購入はどう復元しますか？",
+    "a1":"アプリを開き、ライブラリ右上の歯車アイコンをタップして「購入を復元」をタップします。購入時と同じApple IDでサインインしていることを確認してください。解決しない場合はApp Storeからサインアウトし、再度サインインしてください。",
+    "q2":"Proの解除には何が含まれますか？",
+    "a2":"Proは$4.99の買い切り購入で、追加LUTフィルター4種（ゴールデンアワー、ティール＆オレンジ、マットフェード、サイバーパンク）、追加フォント5種、すべてのグリッドレイアウト、無制限の一括書き出し（無料版は5枚まで）、100%の書き出し画質（無料版は75%まで）、カスタムLUTの読み込み（.cubeファイル）、プリセットの無制限保存（無料版は3件まで）が含まれます。",
+    "q3":"カスタムLUTフィルターはどう読み込みますか？",
+    "a3":"Proユーザーは標準的な.cube LUTファイルを読み込めます。エディタで「LUT」タブを開き、右上の「LUTを読み込む」をタップします。ファイルから.cubeファイルを選択してください。読み込んだLUTはフィルタ一覧の「読み込み済み」に表示されます。",
+    "q4":"一括書き出しはどう使いますか？",
+    "a4":"エディタ上部のスタックアイコンをタップして一括モードに入り、ライブラリから複数の写真を選び、編集（フィルター、調整、フレーム、テキスト）を一度適用してまとめて書き出します。無料ユーザーは5枚まで、Proは無制限です。",
+    "q5":"グリッド／コラージュはどう使いますか？",
+    "a5":"エディタ上部のグリッドアイコンをタップし、レイアウトを選んで各枠に写真を入れ、間隔と背景色を調整して書き出します。Proユーザーは全7種類、無料ユーザーは基本3種類を利用できます。",
+    "q6":"編集プリセットはどう保存しますか？",
+    "a6":"編集後に上部のブックマークアイコンをタップし、「現在の設定を保存」をタップして名前を付けて保存します。以後、プリセット一覧から他の写真にも同じ設定を適用できます。無料ユーザーは3件まで保存できます。",
+    "q7":"編集が保存されません。どうすれば？",
+    "a7":"iOSの「設定 → プライバシーとセキュリティ → 写真」で、BatchCraftが「フルアクセス」になっていることを確認してください（「限定」や「なし」では保存できません）。編集後の写真を書き戻すには書き込み権限が必要です。",
+    "q8":"インターネット接続は必要ですか？",
+    "a8":"いいえ。BatchCraftは完全にオフラインで動作し、編集・処理・書き出しはすべて端末内で行われます。インターネットが必要なのはPro解除の購入や復元のときだけです（App Storeが処理します）。",
+    "q9":"アプリを削除すると編集は失われますか？",
+    "a9":"ライブラリに書き出した写真は標準の画像ファイルとして保存されているため安全です。ただし、アプリ内に保存したプリセットや読み込んだLUTファイルは、アプリを削除すると失われます。",
+    "contact.title":"まだお困りですか？","contact.body":"メールをお送りください。できるだけ早く返信します。",
+    "contact.cta":"✉ サポートに連絡",
+    "footer.home":"ホーム","footer.privacy":"プライバシーポリシー","footer.privacy2":"プライバシーポリシー",
+    "footer.terms":"利用規約","footer.support":"サポート",
+    "footer.copy":"© 2025 Yuxuan Xiao. All rights reserved."
+  },
+  "ko": {
+    "meta.title":"지원 — BatchCraft",
+    "nav.home":"홈","nav.privacy":"개인정보","nav.terms":"약관",
+    "hdr.title":"지원","hdr.sub":"자주 묻는 질문과 문의처",
+    "faq.title":"자주 묻는 질문",
+    "q1":"Pro 구입은 어떻게 복원하나요?",
+    "a1":"앱을 열고 보관함 오른쪽 위의 톱니바퀴 아이콘을 눌러 '구입 복원'을 선택하세요. 처음 구입한 것과 같은 Apple ID로 로그인되어 있어야 합니다. 해결되지 않으면 App Store에서 로그아웃 후 다시 로그인해 보세요.",
+    "q2":"Pro 잠금 해제에는 무엇이 포함되나요?",
+    "a2":"Pro는 $4.99 1회 구매로 다음을 제공합니다: 추가 LUT 필터 4종(골든 아워, 틸 & 오렌지, 매트 페이드, 사이버펑크), 추가 서체 5종, 모든 그리드 레이아웃, 무제한 일괄 내보내기(무료: 5장까지), 100% 내보내기 화질(무료: 75%까지), 사용자 LUT 가져오기(.cube 파일), 프리셋 무제한 저장(무료: 3개까지).",
+    "q3":"사용자 LUT 필터는 어떻게 가져오나요?",
+    "a3":"Pro 사용자는 표준 .cube LUT 파일을 가져올 수 있습니다. 편집기에서 'LUT' 탭으로 이동해 오른쪽 위의 'LUT 가져오기'를 누르세요. 파일 앱에서 .cube 파일을 선택하면 필터 목록의 '가져옴'에 표시됩니다.",
+    "q4":"일괄 내보내기는 어떻게 쓰나요?",
+    "a4":"편집기 상단의 스택 아이콘을 눌러 일괄 모드로 들어가 보관함에서 여러 장을 선택하고, 편집(필터, 조정, 프레임, 텍스트)을 한 번 적용해 모두 함께 내보냅니다. 무료 사용자는 5장까지, Pro는 무제한입니다.",
+    "q5":"그리드 / 콜라주는 어떻게 쓰나요?",
+    "a5":"편집기 상단의 그리드 아이콘을 눌러 레이아웃을 고르고 각 칸에 사진을 넣은 뒤 간격과 배경색을 조정해 내보냅니다. Pro는 7종 전부, 무료는 기본 3종을 사용할 수 있습니다.",
+    "q6":"편집 프리셋은 어떻게 저장하나요?",
+    "a6":"편집 후 상단의 북마크 아이콘을 눌러 '현재 설정 저장'을 선택하고 이름을 붙여 저장합니다. 이후 프리셋 목록에서 다른 사진에도 같은 설정을 적용할 수 있습니다. 무료 사용자는 3개까지 저장됩니다.",
+    "q7":"편집이 저장되지 않습니다.",
+    "a7":"iOS '설정 → 개인정보 보호 및 보안 → 사진'에서 BatchCraft가 '전체 접근'으로 설정되어 있는지 확인하세요('제한됨'이나 '없음'이면 저장되지 않습니다). 편집한 사진을 되돌려 저장하려면 쓰기 권한이 필요합니다.",
+    "q8":"인터넷 연결이 필요한가요?",
+    "a8":"아니요. BatchCraft는 완전히 오프라인으로 동작하며 모든 편집과 처리는 기기에서 이루어집니다. 인터넷은 Pro 잠금 해제를 구입하거나 복원할 때만 필요합니다(App Store 처리).",
+    "q9":"앱을 삭제하면 편집 내용이 사라지나요?",
+    "a9":"보관함으로 내보낸 사진은 표준 이미지 파일로 저장되므로 안전합니다. 다만 앱 안에 저장한 프리셋과 가져온 LUT 파일은 앱을 삭제하면 사라집니다.",
+    "contact.title":"도움이 더 필요하신가요?","contact.body":"이메일을 보내 주시면 최대한 빨리 답변드리겠습니다.",
+    "contact.cta":"✉ 지원팀에 문의",
+    "footer.home":"홈","footer.privacy":"개인정보 처리방침","footer.privacy2":"개인정보 처리방침",
+    "footer.terms":"이용약관","footer.support":"지원",
+    "footer.copy":"© 2025 Yuxuan Xiao. All rights reserved."
+  },
+  "de": {
+    "meta.title":"Support — BatchCraft",
+    "nav.home":"Start","nav.privacy":"Datenschutz","nav.terms":"AGB",
+    "hdr.title":"Support","hdr.sub":"Häufige Fragen und Kontakt",
+    "faq.title":"Häufige Fragen",
+    "q1":"Wie stelle ich meinen Pro-Kauf wieder her?",
+    "a1":"Öffne die App, tippe oben rechts in der Mediathek auf das Zahnrad und dann auf „Kauf wiederherstellen“. Stelle sicher, dass du mit derselben Apple-ID angemeldet bist wie beim Kauf. Hilft das nicht, melde dich im App Store ab und wieder an.",
+    "q2":"Was ist im Pro-Paket enthalten?",
+    "a2":"Pro ist ein Einmalkauf für 4,99 $ und schaltet frei: 4 zusätzliche LUT-Filter (Golden Hour, Teal & Orange, Matte Fade, Cyberpunk), 5 zusätzliche Schriften, alle Raster-Layouts, unbegrenzten Stapelexport (kostenlos: bis 5 Fotos), volle 100 % Exportqualität (kostenlos: bis 75 %), Import eigener LUTs (.cube-Dateien) und unbegrenzte Voreinstellungen (kostenlos: bis 3).",
+    "q3":"Wie importiere ich einen eigenen LUT-Filter?",
+    "a3":"Pro-Nutzer können jede standardisierte .cube-LUT importieren. Gehe im Editor zum Tab „LUT“ und tippe oben rechts auf „LUT importieren“. Wähle die .cube-Datei in Dateien. Die LUT erscheint im Abschnitt „Importiert“.",
+    "q4":"Wie funktioniert der Stapelexport?",
+    "a4":"Tippe im Editor oben auf das Stapel-Symbol, um den Stapelmodus zu öffnen. Wähle mehrere Fotos, wende die Bearbeitung einmal an (Filter, Anpassungen, Rahmen, Text) und exportiere alle zusammen. Kostenlos bis 5 Fotos, Pro unbegrenzt.",
+    "q5":"Wie nutze ich Raster / Collage?",
+    "a5":"Tippe im Editor oben auf das Raster-Symbol, wähle ein Layout, fülle die Plätze mit Fotos, passe Abstand und Hintergrundfarbe an und exportiere. Pro nutzt alle 7 Layouts, kostenlos die 3 grundlegenden.",
+    "q6":"Wie speichere ich eine Bearbeitungsvoreinstellung?",
+    "a6":"Tippe nach dem Bearbeiten oben auf das Lesezeichen-Symbol, dann auf „Aktuelle Einstellungen sichern“, gib einen Namen ein und sichere. Danach kannst du dieselben Einstellungen auf andere Fotos anwenden. Kostenlos bis 3 Voreinstellungen.",
+    "q7":"Meine Bearbeitungen werden nicht gespeichert.",
+    "a7":"Prüfe unter iOS-Einstellungen → Datenschutz & Sicherheit → Fotos, ob BatchCraft „Voller Zugriff“ hat (nicht „Begrenzt“ oder „Keine“). Zum Zurückschreiben bearbeiteter Fotos ist Schreibzugriff nötig.",
+    "q8":"Braucht die App eine Internetverbindung?",
+    "a8":"Nein. BatchCraft arbeitet vollständig offline. Bearbeitung, Verarbeitung und Export laufen auf dem Gerät. Internet brauchst du nur beim Kauf oder Wiederherstellen von Pro (über den App Store).",
+    "q9":"Gehen meine Bearbeitungen verloren, wenn ich die App lösche?",
+    "a9":"Exportierte Fotos in deiner Mediathek sind sicher – sie liegen als normale Bilddateien vor. Nicht gesicherte Voreinstellungen und importierte LUT-Dateien in der App werden beim Löschen der App entfernt.",
+    "contact.title":"Noch Fragen?","contact.body":"Schreib uns eine E-Mail, wir antworten so schnell wie möglich.",
+    "contact.cta":"✉ Support kontaktieren",
+    "footer.home":"Start","footer.privacy":"Datenschutz","footer.privacy2":"Datenschutz",
+    "footer.terms":"Nutzungsbedingungen","footer.support":"Support",
+    "footer.copy":"© 2025 Yuxuan Xiao. Alle Rechte vorbehalten."
+  },
+  "fr": {
+    "meta.title":"Assistance — BatchCraft",
+    "nav.home":"Accueil","nav.privacy":"Confidentialité","nav.terms":"Conditions",
+    "hdr.title":"Assistance","hdr.sub":"Questions fréquentes et contact",
+    "faq.title":"Questions fréquentes",
+    "q1":"Comment restaurer mon achat Pro ?",
+    "a1":"Ouvrez l'app, touchez l'icône d'engrenage en haut à droite de la photothèque, puis « Restaurer l'achat ». Vérifiez que vous êtes connecté avec l'identifiant Apple utilisé lors de l'achat. Si le problème persiste, déconnectez-vous puis reconnectez-vous à l'App Store.",
+    "q2":"Que comprend le déblocage Pro ?",
+    "a2":"Pro est un achat unique de 4,99 $ qui débloque : 4 filtres LUT supplémentaires (Golden Hour, Teal & Orange, Matte Fade, Cyberpunk), 5 polices supplémentaires, toutes les mises en page, l'export par lot illimité (gratuit : 5 photos), la qualité d'export 100 % (gratuit : 75 %), l'import de LUT personnalisées (.cube) et des préréglages illimités (gratuit : 3).",
+    "q3":"Comment importer un filtre LUT personnalisé ?",
+    "a3":"Les utilisateurs Pro peuvent importer tout fichier LUT .cube standard. Dans l'éditeur, ouvrez l'onglet « LUT » et touchez « Importer une LUT » en haut à droite. Choisissez votre fichier .cube dans Fichiers. La LUT apparaît dans la section « Importé ».",
+    "q4":"Comment fonctionne l'export par lot ?",
+    "a4":"Dans l'éditeur, touchez l'icône Pile pour passer en mode lot. Sélectionnez plusieurs photos, appliquez les modifications une fois (filtres, réglages, cadres, texte) et exportez tout ensemble. Gratuit : 5 photos ; Pro : illimité.",
+    "q5":"Comment utiliser la grille / le collage ?",
+    "a5":"Dans l'éditeur, touchez l'icône Grille, choisissez une mise en page, ajoutez des photos dans chaque case, ajustez l'espacement et la couleur de fond, puis exportez. Pro : les 7 mises en page ; gratuit : les 3 de base.",
+    "q6":"Comment enregistrer un préréglage ?",
+    "a6":"Après avoir modifié une photo, touchez l'icône Marque-page, puis « Enregistrer les réglages actuels », nommez le préréglage et enregistrez. Vous pourrez l'appliquer à d'autres photos depuis la liste. Gratuit : 3 préréglages.",
+    "q7":"Mes modifications ne s'enregistrent pas.",
+    "a7":"Vérifiez que BatchCraft dispose de « Accès complet » (et non « Limité » ou « Aucun ») dans Réglages iOS → Confidentialité et sécurité → Photos. L'app a besoin d'un accès en écriture pour enregistrer les photos modifiées.",
+    "q8":"L'app nécessite-t-elle une connexion internet ?",
+    "a8":"Non. BatchCraft fonctionne entièrement hors ligne : montage, traitement et export se font sur votre appareil. Internet n'est nécessaire que pour acheter ou restaurer Pro (via l'App Store).",
+    "q9":"Mes modifications seront-elles perdues si je supprime l'app ?",
+    "a9":"Les photos exportées dans votre photothèque sont en sécurité : ce sont des fichiers image standard. En revanche, les préréglages non enregistrés et les LUT importées dans l'app seront supprimés si vous désinstallez l'app.",
+    "contact.title":"Besoin d'aide ?","contact.body":"Écrivez-nous et nous répondrons dès que possible.",
+    "contact.cta":"✉ Contacter l'assistance",
+    "footer.home":"Accueil","footer.privacy":"Confidentialité","footer.privacy2":"Confidentialité",
+    "footer.terms":"Conditions d'utilisation","footer.support":"Assistance",
+    "footer.copy":"© 2025 Yuxuan Xiao. Tous droits réservés."
+  },
+  "es": {
+    "meta.title":"Soporte — BatchCraft",
+    "nav.home":"Inicio","nav.privacy":"Privacidad","nav.terms":"Términos",
+    "hdr.title":"Soporte","hdr.sub":"Preguntas frecuentes e información de contacto",
+    "faq.title":"Preguntas frecuentes",
+    "q1":"¿Cómo restauro mi compra Pro?",
+    "a1":"Abre la app, toca el icono de engranaje en la esquina superior derecha de la fototeca y luego «Restaurar compra». Asegúrate de haber iniciado sesión con el mismo Apple ID de la compra original. Si el problema continúa, cierra sesión y vuelve a iniciarla en el App Store.",
+    "q2":"¿Qué incluye el desbloqueo Pro?",
+    "a2":"Pro es una compra única de 4,99 $ que desbloquea: 4 filtros LUT adicionales (Golden Hour, Teal & Orange, Matte Fade, Cyberpunk), 5 tipografías adicionales, todos los diseños de cuadrícula, exportación por lotes ilimitada (gratis: hasta 5 fotos), calidad de exportación del 100 % (gratis: hasta 75 %), importación de LUT propias (archivos .cube) y preajustes ilimitados (gratis: hasta 3).",
+    "q3":"¿Cómo importo un filtro LUT personalizado?",
+    "a3":"Los usuarios Pro pueden importar cualquier archivo LUT .cube estándar. En el editor, ve a la pestaña «LUT» y toca «Importar LUT» arriba a la derecha. Elige tu archivo .cube en Archivos. La LUT aparecerá en la sección «Importado».",
+    "q4":"¿Cómo funciona la exportación por lotes?",
+    "a4":"En el editor, toca el icono de pila para entrar en modo lote. Selecciona varias fotos, aplica la edición una vez (filtros, ajustes, marcos, texto) y expórtalas todas juntas. Gratis: hasta 5 fotos; Pro: sin límite.",
+    "q5":"¿Cómo uso la cuadrícula / el collage?",
+    "a5":"En el editor, toca el icono de cuadrícula, elige un diseño, añade fotos en cada hueco, ajusta el espaciado y el color de fondo, y exporta. Pro: los 7 diseños; gratis: los 3 básicos.",
+    "q6":"¿Cómo guardo un preajuste de edición?",
+    "a6":"Tras editar una foto, toca el icono de marcador, luego «Guardar ajustes actuales», ponle nombre y guarda. Después puedes aplicar esos ajustes a otras fotos desde la lista. Gratis: hasta 3 preajustes.",
+    "q7":"Mis ediciones no se guardan.",
+    "a7":"Comprueba que BatchCraft tenga «Acceso completo» (no «Limitado» ni «Ninguno») en Ajustes de iOS → Privacidad y seguridad → Fotos. La app necesita permiso de escritura para guardar las fotos editadas.",
+    "q8":"¿La app necesita conexión a internet?",
+    "a8":"No. BatchCraft funciona totalmente sin conexión: la edición, el procesado y la exportación ocurren en tu dispositivo. Solo necesitas internet para comprar o restaurar Pro (gestionado por el App Store).",
+    "q9":"¿Perderé mis ediciones si elimino la app?",
+    "a9":"Las fotos exportadas a tu fototeca están a salvo: son archivos de imagen estándar. Sin embargo, los preajustes no guardados y las LUT importadas dentro de la app se eliminarán si desinstalas la app.",
+    "contact.title":"¿Aún necesitas ayuda?","contact.body":"Escríbenos y te responderemos lo antes posible.",
+    "contact.cta":"✉ Contactar con soporte",
+    "footer.home":"Inicio","footer.privacy":"Privacidad","footer.privacy2":"Privacidad",
+    "footer.terms":"Términos de uso","footer.support":"Soporte",
+    "footer.copy":"© 2025 Yuxuan Xiao. Todos los derechos reservados."
+  },
+  "pt-BR": {
+    "meta.title":"Suporte — BatchCraft",
+    "nav.home":"Início","nav.privacy":"Privacidade","nav.terms":"Termos",
+    "hdr.title":"Suporte","hdr.sub":"Perguntas frequentes e contato",
+    "faq.title":"Perguntas frequentes",
+    "q1":"Como restauro minha compra Pro?",
+    "a1":"Abra o app, toque no ícone de engrenagem no canto superior direito da fototeca e toque em “Restaurar compra”. Verifique se você está conectado com o mesmo Apple ID da compra original. Se persistir, saia e entre novamente na App Store.",
+    "q2":"O que está incluído na liberação Pro?",
+    "a2":"O Pro é uma compra única de US$ 4,99 que libera: 4 filtros LUT adicionais (Golden Hour, Teal & Orange, Matte Fade, Cyberpunk), 5 fontes adicionais, todos os layouts de grade, exportação em lote ilimitada (grátis: até 5 fotos), qualidade de exportação de 100% (grátis: até 75%), importação de LUTs personalizadas (arquivos .cube) e predefinições ilimitadas (grátis: até 3).",
+    "q3":"Como importo um filtro LUT personalizado?",
+    "a3":"Usuários Pro podem importar qualquer arquivo LUT .cube padrão. No editor, abra a aba “LUT” e toque em “Importar LUT” no canto superior direito. Escolha o arquivo .cube nos Arquivos. A LUT aparecerá na seção “Importado”.",
+    "q4":"Como funciona a exportação em lote?",
+    "a4":"No editor, toque no ícone de pilha para entrar no modo lote. Selecione várias fotos, aplique as edições uma vez (filtros, ajustes, molduras, texto) e exporte todas juntas. Grátis: até 5 fotos; Pro: ilimitado.",
+    "q5":"Como uso a grade / colagem?",
+    "a5":"No editor, toque no ícone de grade, escolha um layout, adicione fotos em cada espaço, ajuste o espaçamento e a cor de fundo, e exporte. Pro: os 7 layouts; grátis: os 3 básicos.",
+    "q6":"Como salvo uma predefinição de edição?",
+    "a6":"Depois de editar, toque no ícone de marcador, em “Salvar ajustes atuais”, dê um nome e salve. Depois você pode aplicar os mesmos ajustes a outras fotos pela lista. Grátis: até 3 predefinições.",
+    "q7":"Minhas edições não estão sendo salvas.",
+    "a7":"Verifique se o BatchCraft tem “Acesso total” (não “Limitado” ou “Nenhum”) em Ajustes do iOS → Privacidade e Segurança → Fotos. O app precisa de permissão de escrita para salvar as fotos editadas.",
+    "q8":"O app precisa de internet?",
+    "a8":"Não. O BatchCraft funciona totalmente offline: edição, processamento e exportação acontecem no aparelho. A internet só é necessária para comprar ou restaurar o Pro (pela App Store).",
+    "q9":"Perco minhas edições se apagar o app?",
+    "a9":"As fotos exportadas para a sua fototeca estão seguras: são arquivos de imagem comuns. Porém, predefinições não salvas e LUTs importadas dentro do app serão apagadas se você desinstalar o app.",
+    "contact.title":"Ainda precisa de ajuda?","contact.body":"Envie um e-mail e responderemos o mais rápido possível.",
+    "contact.cta":"✉ Falar com o suporte",
+    "footer.home":"Início","footer.privacy":"Política de Privacidade","footer.privacy2":"Política de Privacidade",
+    "footer.terms":"Termos de Uso","footer.support":"Suporte",
+    "footer.copy":"© 2025 Yuxuan Xiao. Todos os direitos reservados."
+  },
+  "ru": {
+    "meta.title":"Поддержка — BatchCraft",
+    "nav.home":"Главная","nav.privacy":"Конфиденциальность","nav.terms":"Условия",
+    "hdr.title":"Поддержка","hdr.sub":"Частые вопросы и контакты",
+    "faq.title":"Частые вопросы",
+    "q1":"Как восстановить покупку Pro?",
+    "a1":"Откройте приложение, нажмите значок шестерёнки в правом верхнем углу медиатеки и выберите «Восстановить покупку». Убедитесь, что вы вошли с тем же Apple ID, что и при покупке. Если не помогло, выйдите из App Store и войдите снова.",
+    "q2":"Что входит в Pro?",
+    "a2":"Pro — разовая покупка за 4,99 $, которая открывает: 4 дополнительных LUT-фильтра (Golden Hour, Teal & Orange, Matte Fade, Cyberpunk), 5 дополнительных шрифтов, все макеты сеток, неограниченный пакетный экспорт (бесплатно: до 5 фото), экспорт в 100 % качестве (бесплатно: до 75 %), импорт своих LUT (.cube) и неограниченные пресеты (бесплатно: до 3).",
+    "q3":"Как импортировать свой LUT-фильтр?",
+    "a3":"Пользователи Pro могут импортировать любой стандартный файл .cube. В редакторе откройте вкладку «LUT» и нажмите «Импорт LUT» справа вверху. Выберите файл .cube в «Файлах». LUT появится в разделе «Импортировано».",
+    "q4":"Как работает пакетный экспорт?",
+    "a4":"В редакторе нажмите значок стопки, чтобы войти в пакетный режим. Выберите несколько фото, примените обработку один раз (фильтры, настройки, рамки, текст) и экспортируйте все сразу. Бесплатно: до 5 фото; Pro: без ограничений.",
+    "q5":"Как пользоваться сеткой / коллажем?",
+    "a5":"В редакторе нажмите значок сетки, выберите макет, добавьте фото в ячейки, настройте отступы и цвет фона и экспортируйте. Pro: все 7 макетов; бесплатно: 3 базовых.",
+    "q6":"Как сохранить пресет обработки?",
+    "a6":"После обработки нажмите значок закладки, затем «Сохранить текущие настройки», задайте имя и сохраните. Потом те же настройки можно применить к другим фото из списка. Бесплатно: до 3 пресетов.",
+    "q7":"Правки не сохраняются.",
+    "a7":"Проверьте, что в «Настройки iOS → Конфиденциальность и безопасность → Фото» для BatchCraft выбрано «Полный доступ» (не «Ограниченный» и не «Нет»). Для записи обработанных фото нужен доступ на запись.",
+    "q8":"Нужен ли интернет?",
+    "a8":"Нет. BatchCraft работает полностью офлайн: обработка и экспорт идут на устройстве. Интернет нужен только для покупки или восстановления Pro (через App Store).",
+    "q9":"Пропадут ли правки при удалении приложения?",
+    "a9":"Фото, экспортированные в медиатеку, в безопасности — это обычные файлы изображений. Но несохранённые пресеты и импортированные LUT внутри приложения будут удалены вместе с приложением.",
+    "contact.title":"Нужна помощь?","contact.body":"Напишите нам, и мы ответим как можно скорее.",
+    "contact.cta":"✉ Написать в поддержку",
+    "footer.home":"Главная","footer.privacy":"Конфиденциальность","footer.privacy2":"Конфиденциальность",
+    "footer.terms":"Условия использования","footer.support":"Поддержка",
+    "footer.copy":"© 2025 Yuxuan Xiao. Все права защищены."
+  },
+  "ar": {
+    "meta.title":"الدعم — BatchCraft",
+    "nav.home":"الرئيسية","nav.privacy":"الخصوصية","nav.terms":"الشروط",
+    "hdr.title":"الدعم","hdr.sub":"الأسئلة الشائعة ومعلومات التواصل",
+    "faq.title":"الأسئلة الشائعة",
+    "q1":"كيف أستعيد شراء Pro؟",
+    "a1":"افتح التطبيق، واضغط أيقونة الترس أعلى يمين المكتبة، ثم اضغط «استعادة الشراء». تأكد من تسجيل الدخول بمعرّف Apple نفسه المستخدم في الشراء الأصلي. إن استمرت المشكلة، سجّل الخروج من App Store ثم ادخل مجددًا.",
+    "q2":"ماذا يشمل فتح Pro؟",
+    "a2":"Pro عملية شراء واحدة بقيمة 4.99 دولارًا تفتح: 4 مرشحات LUT إضافية (Golden Hour، Teal & Orange، Matte Fade، Cyberpunk)، و5 خطوط إضافية، وكل تخطيطات الشبكة، وتصديرًا دفعيًا بلا حدود (المجاني: حتى 5 صور)، وجودة تصدير 100% (المجاني: حتى 75%)، واستيراد LUT مخصصة (ملفات .cube)، وإعدادات مسبقة بلا حدود (المجاني: حتى 3).",
+    "q3":"كيف أستورد مرشح LUT مخصصًا؟",
+    "a3":"يمكن لمستخدمي Pro استيراد أي ملف LUT ‎.cube قياسي. في المحرر، افتح تبويب «LUT» واضغط «استيراد LUT» أعلى اليمين. اختر ملف .cube من الملفات. سيظهر LUT في قسم «مستورد».",
+    "q4":"كيف يعمل التصدير الدفعي؟",
+    "a4":"في المحرر، اضغط أيقونة المكدس للدخول إلى وضع الدفعة. اختر عدة صور، وطبّق التعديلات مرة واحدة (مرشحات، ضبط، إطارات، نص)، ثم صدّرها كلها معًا. المجاني: حتى 5 صور؛ Pro: بلا حدود.",
+    "q5":"كيف أستخدم الشبكة / التجميعة؟",
+    "a5":"في المحرر، اضغط أيقونة الشبكة، واختر تخطيطًا، وأضف صورًا إلى كل خانة، واضبط التباعد ولون الخلفية، ثم صدّر. Pro: كل التخطيطات السبعة؛ المجاني: الثلاثة الأساسية.",
+    "q6":"كيف أحفظ إعدادًا مسبقًا للتحرير؟",
+    "a6":"بعد التحرير، اضغط أيقونة الإشارة المرجعية، ثم «حفظ الإعدادات الحالية»، وأدخل اسمًا واحفظ. بعد ذلك يمكنك تطبيق الإعدادات نفسها على صور أخرى من القائمة. المجاني: حتى 3 إعدادات.",
+    "q7":"تعديلاتي لا تُحفظ.",
+    "a7":"تأكد من أن BatchCraft يملك «وصولًا كاملًا» (وليس «محدودًا» أو «لا شيء») في إعدادات iOS ← الخصوصية والأمان ← الصور. يحتاج التطبيق إلى إذن كتابة لحفظ الصور المحررة.",
+    "q8":"هل يحتاج التطبيق إلى الإنترنت؟",
+    "a8":"لا. يعمل BatchCraft دون اتصال بالكامل، وكل التحرير والمعالجة والتصدير تتم على جهازك. الإنترنت مطلوب فقط لشراء Pro أو استعادته (عبر App Store).",
+    "q9":"هل سأفقد تعديلاتي إذا حذفت التطبيق؟",
+    "a9":"الصور المصدّرة إلى مكتبتك آمنة لأنها ملفات صور عادية. أما الإعدادات المسبقة غير المحفوظة وملفات LUT المستوردة داخل التطبيق فستُحذف عند إزالة التطبيق.",
+    "contact.title":"هل تحتاج مساعدة إضافية؟","contact.body":"أرسل لنا بريدًا وسنرد في أقرب وقت ممكن.",
+    "contact.cta":"✉ التواصل مع الدعم",
+    "footer.home":"الرئيسية","footer.privacy":"سياسة الخصوصية","footer.privacy2":"سياسة الخصوصية",
+    "footer.terms":"شروط الاستخدام","footer.support":"الدعم",
+    "footer.copy":"© 2025 Yuxuan Xiao. جميع الحقوق محفوظة."
+  },
+  "id": {
+    "meta.title":"Dukungan — BatchCraft",
+    "nav.home":"Beranda","nav.privacy":"Privasi","nav.terms":"Ketentuan",
+    "hdr.title":"Dukungan","hdr.sub":"Pertanyaan umum dan informasi kontak",
+    "faq.title":"Pertanyaan Umum",
+    "q1":"Bagaimana cara memulihkan pembelian Pro?",
+    "a1":"Buka aplikasi, ketuk ikon roda gigi di kanan atas pustaka, lalu ketuk “Pulihkan Pembelian”. Pastikan Anda masuk dengan Apple ID yang sama seperti saat membeli. Jika masih gagal, keluar lalu masuk lagi ke App Store.",
+    "q2":"Apa saja yang termasuk dalam pembukaan Pro?",
+    "a2":"Pro adalah pembelian sekali bayar $4.99 yang membuka: 4 filter LUT tambahan (Golden Hour, Teal & Orange, Matte Fade, Cyberpunk), 5 font tambahan, semua tata letak kisi, ekspor batch tanpa batas (gratis: hingga 5 foto), kualitas ekspor 100% (gratis: hingga 75%), impor LUT khusus (berkas .cube), dan preset tersimpan tanpa batas (gratis: hingga 3).",
+    "q3":"Bagaimana cara mengimpor filter LUT khusus?",
+    "a3":"Pengguna Pro dapat mengimpor berkas LUT .cube standar apa pun. Di editor, buka tab “LUT” dan ketuk “Impor LUT” di kanan atas. Pilih berkas .cube dari Files. LUT akan muncul di bagian “Diimpor”.",
+    "q4":"Bagaimana cara kerja ekspor batch?",
+    "a4":"Di editor, ketuk ikon Tumpuk untuk masuk mode batch. Pilih beberapa foto, terapkan edit sekali (filter, penyesuaian, bingkai, teks), lalu ekspor semuanya bersamaan. Gratis: hingga 5 foto; Pro: tanpa batas.",
+    "q5":"Bagaimana cara memakai Kisi / Kolase?",
+    "a5":"Di editor, ketuk ikon Kisi, pilih tata letak, tambahkan foto ke tiap slot, atur jarak dan warna latar, lalu ekspor. Pro: semua 7 tata letak; gratis: 3 tata letak dasar.",
+    "q6":"Bagaimana cara menyimpan preset edit?",
+    "a6":"Setelah mengedit, ketuk ikon Bookmark, lalu “Simpan Pengaturan Saat Ini”, beri nama dan simpan. Setelah itu Anda bisa menerapkannya ke foto lain dari daftar. Gratis: hingga 3 preset.",
+    "q7":"Edit saya tidak tersimpan.",
+    "a7":"Pastikan BatchCraft memiliki “Akses Penuh” (bukan “Terbatas” atau “Tidak Ada”) di Pengaturan iOS → Privasi & Keamanan → Foto. Aplikasi butuh izin tulis untuk menyimpan foto hasil edit.",
+    "q8":"Apakah aplikasi memerlukan internet?",
+    "a8":"Tidak. BatchCraft berfungsi sepenuhnya offline: pengeditan, pemrosesan, dan ekspor terjadi di perangkat. Internet hanya diperlukan untuk membeli atau memulihkan Pro (lewat App Store).",
+    "q9":"Apakah edit saya hilang jika aplikasi dihapus?",
+    "a9":"Foto yang diekspor ke pustaka aman karena tersimpan sebagai berkas gambar biasa. Namun preset yang belum disimpan dan LUT yang diimpor di dalam aplikasi akan terhapus jika aplikasi dihapus.",
+    "contact.title":"Masih butuh bantuan?","contact.body":"Kirim email dan kami akan membalas secepatnya.",
+    "contact.cta":"✉ Hubungi Dukungan",
+    "footer.home":"Beranda","footer.privacy":"Kebijakan Privasi","footer.privacy2":"Kebijakan Privasi",
+    "footer.terms":"Ketentuan Penggunaan","footer.support":"Dukungan",
+    "footer.copy":"© 2025 Yuxuan Xiao. Hak cipta dilindungi."
+  },
+  "ms": {
+    "meta.title":"Sokongan — BatchCraft",
+    "nav.home":"Utama","nav.privacy":"Privasi","nav.terms":"Terma",
+    "hdr.title":"Sokongan","hdr.sub":"Soalan lazim dan maklumat hubungan",
+    "faq.title":"Soalan Lazim",
+    "q1":"Bagaimana saya memulihkan pembelian Pro?",
+    "a1":"Buka aplikasi, ketik ikon gear di penjuru kanan atas pustaka, kemudian ketik “Pulihkan Pembelian”. Pastikan anda log masuk dengan Apple ID yang sama seperti semasa membeli. Jika masih gagal, log keluar dan log masuk semula ke App Store.",
+    "q2":"Apa yang termasuk dalam pembukaan Pro?",
+    "a2":"Pro ialah pembelian sekali bayar $4.99 yang membuka: 4 penapis LUT tambahan (Golden Hour, Teal & Orange, Matte Fade, Cyberpunk), 5 fon tambahan, semua susun atur grid, eksport kelompok tanpa had (percuma: sehingga 5 foto), kualiti eksport 100% (percuma: sehingga 75%), import LUT tersuai (fail .cube) dan pratetap disimpan tanpa had (percuma: sehingga 3).",
+    "q3":"Bagaimana saya mengimport penapis LUT tersuai?",
+    "a3":"Pengguna Pro boleh mengimport mana-mana fail LUT .cube standard. Dalam editor, buka tab “LUT” dan ketik “Import LUT” di penjuru kanan atas. Pilih fail .cube dari Fail. LUT akan muncul dalam bahagian “Diimport”.",
+    "q4":"Bagaimana eksport kelompok berfungsi?",
+    "a4":"Dalam editor, ketik ikon Timbun untuk masuk mod kelompok. Pilih beberapa foto, gunakan suntingan sekali (penapis, pelarasan, bingkai, teks), kemudian eksport semuanya serentak. Percuma: sehingga 5 foto; Pro: tanpa had.",
+    "q5":"Bagaimana saya menggunakan Grid / Kolaj?",
+    "a5":"Dalam editor, ketik ikon Grid, pilih susun atur, tambah foto pada setiap slot, laraskan jarak dan warna latar, kemudian eksport. Pro: kesemua 7 susun atur; percuma: 3 susun atur asas.",
+    "q6":"Bagaimana saya menyimpan pratetap suntingan?",
+    "a6":"Selepas menyunting, ketik ikon Penanda Buku, kemudian “Simpan Tetapan Semasa”, beri nama dan simpan. Selepas itu anda boleh menggunakannya pada foto lain dari senarai. Percuma: sehingga 3 pratetap.",
+    "q7":"Suntingan saya tidak disimpan.",
+    "a7":"Pastikan BatchCraft mempunyai “Akses Penuh” (bukan “Terhad” atau “Tiada”) dalam Tetapan iOS → Privasi & Keselamatan → Foto. Aplikasi memerlukan kebenaran menulis untuk menyimpan foto yang disunting.",
+    "q8":"Adakah aplikasi memerlukan internet?",
+    "a8":"Tidak. BatchCraft berfungsi sepenuhnya luar talian: suntingan, pemprosesan dan eksport berlaku pada peranti. Internet hanya diperlukan untuk membeli atau memulihkan Pro (melalui App Store).",
+    "q9":"Adakah suntingan saya hilang jika aplikasi dipadam?",
+    "a9":"Foto yang dieksport ke pustaka adalah selamat kerana disimpan sebagai fail imej biasa. Namun pratetap yang belum disimpan dan LUT yang diimport dalam aplikasi akan dipadam jika aplikasi dibuang.",
+    "contact.title":"Masih perlukan bantuan?","contact.body":"Hantar e-mel dan kami akan membalas secepat mungkin.",
+    "contact.cta":"✉ Hubungi Sokongan",
+    "footer.home":"Utama","footer.privacy":"Dasar Privasi","footer.privacy2":"Dasar Privasi",
+    "footer.terms":"Terma Penggunaan","footer.support":"Sokongan",
+    "footer.copy":"© 2025 Yuxuan Xiao. Hak cipta terpelihara."
+  },
+  "tr": {
+    "meta.title":"Destek — BatchCraft",
+    "nav.home":"Ana sayfa","nav.privacy":"Gizlilik","nav.terms":"Koşullar",
+    "hdr.title":"Destek","hdr.sub":"Sık sorulan sorular ve iletişim",
+    "faq.title":"Sık Sorulan Sorular",
+    "q1":"Pro satın alımımı nasıl geri yüklerim?",
+    "a1":"Uygulamayı açın, kitaplığın sağ üst köşesindeki dişli simgesine dokunun ve “Satın Alımı Geri Yükle”yi seçin. İlk satın alımdaki Apple ID ile oturum açtığınızdan emin olun. Sorun sürerse App Store'dan çıkış yapıp yeniden giriş yapın.",
+    "q2":"Pro'nun kilidini açmak neleri kapsar?",
+    "a2":"Pro, 4,99 $ tek seferlik bir satın alımdır ve şunları açar: 4 ek LUT filtresi (Golden Hour, Teal & Orange, Matte Fade, Cyberpunk), 5 ek yazı tipi, tüm ızgara düzenleri, sınırsız toplu dışa aktarma (ücretsiz: 5 fotoğrafa kadar), %100 dışa aktarma kalitesi (ücretsiz: %75'e kadar), özel LUT içe aktarma (.cube dosyaları) ve sınırsız kayıtlı ön ayar (ücretsiz: 3'e kadar).",
+    "q3":"Özel LUT filtresini nasıl içe aktarırım?",
+    "a3":"Pro kullanıcılar standart .cube LUT dosyalarını içe aktarabilir. Düzenleyicide “LUT” sekmesine gidin ve sağ üstteki “LUT içe aktar”a dokunun. Dosyalar'dan .cube dosyanızı seçin. LUT, filtre şeridinin “İçe Aktarılan” bölümünde görünür.",
+    "q4":"Toplu dışa aktarma nasıl çalışır?",
+    "a4":"Düzenleyicide üst çubuktaki yığın simgesine dokunarak toplu moda geçin. Birden çok fotoğraf seçin, düzenlemeleri bir kez uygulayın (filtreler, ayarlar, çerçeveler, metin) ve hepsini birlikte dışa aktarın. Ücretsiz: 5 fotoğrafa kadar; Pro: sınırsız.",
+    "q5":"Izgara / kolaj özelliğini nasıl kullanırım?",
+    "a5":"Düzenleyicide ızgara simgesine dokunun, bir düzen seçin, her yuvaya fotoğraf ekleyin, aralığı ve arka plan rengini ayarlayın ve dışa aktarın. Pro: 7 düzenin tümü; ücretsiz: 3 temel düzen.",
+    "q6":"Düzenleme ön ayarını nasıl kaydederim?",
+    "a6":"Düzenledikten sonra üst çubuktaki yer imi simgesine, ardından “Geçerli Ayarları Kaydet”e dokunun, ad verip kaydedin. Sonra aynı ayarları listeden başka fotoğraflara uygulayabilirsiniz. Ücretsiz: 3 ön ayara kadar.",
+    "q7":"Düzenlemelerim kaydedilmiyor.",
+    "a7":"iOS Ayarlar → Gizlilik ve Güvenlik → Fotoğraflar bölümünde BatchCraft'ın “Tam Erişim” (sınırlı veya yok değil) olduğundan emin olun. Düzenlenen fotoğrafları kaydetmek için yazma izni gerekir.",
+    "q8":"Uygulama internet gerektiriyor mu?",
+    "a8":"Hayır. BatchCraft tamamen çevrimdışı çalışır: düzenleme, işleme ve dışa aktarma cihazınızda olur. İnternet yalnızca Pro'yu satın almak veya geri yüklemek için gerekir (App Store üzerinden).",
+    "q9":"Uygulamayı silersem düzenlemelerim kaybolur mu?",
+    "a9":"Kitaplığa aktarılan fotoğraflar standart görüntü dosyası olduğu için güvendedir. Ancak kaydedilmemiş ön ayarlar ve uygulama içinde içe aktarılan LUT dosyaları, uygulama silinirse kaybolur.",
+    "contact.title":"Hâlâ yardım gerekiyor mu?","contact.body":"E-posta gönderin, en kısa sürede yanıtlayalım.",
+    "contact.cta":"✉ Desteğe yaz",
+    "footer.home":"Ana sayfa","footer.privacy":"Gizlilik Politikası","footer.privacy2":"Gizlilik Politikası",
+    "footer.terms":"Kullanım Koşulları","footer.support":"Destek",
+    "footer.copy":"© 2025 Yuxuan Xiao. Tüm hakları saklıdır."
+  },
+  "nb": {
+    "meta.title":"Støtte — BatchCraft",
+    "nav.home":"Hjem","nav.privacy":"Personvern","nav.terms":"Vilkår",
+    "hdr.title":"Støtte","hdr.sub":"Ofte stilte spørsmål og kontaktinformasjon",
+    "faq.title":"Ofte stilte spørsmål",
+    "q1":"Hvordan gjenoppretter jeg Pro-kjøpet?",
+    "a1":"Åpne appen, trykk på tannhjulet øverst til høyre i biblioteket og velg «Gjenopprett kjøp». Sørg for at du er logget på med samme Apple-ID som ved kjøpet. Hvis det ikke hjelper, logg ut og inn igjen i App Store.",
+    "q2":"Hva er inkludert i Pro?",
+    "a2":"Pro er et engangskjøp på 4,99 $ som låser opp: 4 ekstra LUT-filtre (Golden Hour, Teal & Orange, Matte Fade, Cyberpunk), 5 ekstra skrifter, alle rutenettoppsett, ubegrenset batcheksport (gratis: opptil 5 bilder), 100 % eksportkvalitet (gratis: opptil 75 %), import av egne LUT-er (.cube-filer) og ubegrensede forhåndsinnstillinger (gratis: opptil 3).",
+    "q3":"Hvordan importerer jeg et eget LUT-filter?",
+    "a3":"Pro-brukere kan importere alle standard .cube-LUT-filer. I redigereren går du til «LUT»-fanen og trykker «Importer LUT» øverst til høyre. Velg .cube-filen i Filer. LUT-en vises under «Importert».",
+    "q4":"Hvordan fungerer batcheksport?",
+    "a4":"Trykk på stabelikonet i verktøylinjen for å gå til batchmodus. Velg flere bilder, bruk redigeringen én gang (filtre, justeringer, rammer, tekst) og eksporter alle samtidig. Gratis: opptil 5 bilder; Pro: ubegrenset.",
+    "q5":"Hvordan bruker jeg rutenett / collage?",
+    "a5":"Trykk på rutenettikonet, velg et oppsett, legg bilder i hver plass, juster avstand og bakgrunnsfarge, og eksporter. Pro: alle 7 oppsett; gratis: de 3 grunnleggende.",
+    "q6":"Hvordan lagrer jeg en redigeringsforhåndsinnstilling?",
+    "a6":"Etter redigering trykker du på bokmerkeikonet, deretter «Lagre gjeldende innstillinger», gir den et navn og lagrer. Deretter kan du bruke samme innstillinger på andre bilder fra listen. Gratis: opptil 3.",
+    "q7":"Redigeringene mine lagres ikke.",
+    "a7":"Sjekk at BatchCraft har «Full tilgang» (ikke «Begrenset» eller «Ingen») i iOS-innstillinger → Personvern og sikkerhet → Bilder. Appen trenger skrivetilgang for å lagre redigerte bilder.",
+    "q8":"Trenger appen internett?",
+    "a8":"Nei. BatchCraft fungerer helt frakoblet: redigering, behandling og eksport skjer på enheten. Internett trengs bare for å kjøpe eller gjenopprette Pro (via App Store).",
+    "q9":"Mister jeg redigeringene hvis jeg sletter appen?",
+    "a9":"Bilder du har eksportert til biblioteket er trygge – de ligger som vanlige bildefiler. Forhåndsinnstillinger som ikke er lagret, og importerte LUT-filer i appen, slettes sammen med appen.",
+    "contact.title":"Trenger du mer hjelp?","contact.body":"Send oss en e-post, så svarer vi så raskt vi kan.",
+    "contact.cta":"✉ Kontakt støtte",
+    "footer.home":"Hjem","footer.privacy":"Personvernerklæring","footer.privacy2":"Personvernerklæring",
+    "footer.terms":"Bruksvilkår","footer.support":"Støtte",
+    "footer.copy":"© 2025 Yuxuan Xiao. Med enerett."
+  },
+  "nl": {
+    "meta.title":"Ondersteuning — BatchCraft",
+    "nav.home":"Start","nav.privacy":"Privacy","nav.terms":"Voorwaarden",
+    "hdr.title":"Ondersteuning","hdr.sub":"Veelgestelde vragen en contactgegevens",
+    "faq.title":"Veelgestelde vragen",
+    "q1":"Hoe herstel ik mijn Pro-aankoop?",
+    "a1":"Open de app, tik op het tandwiel rechtsboven in de bibliotheek en tik op ‘Aankoop herstellen’. Zorg dat je bent ingelogd met dezelfde Apple ID als bij de aankoop. Helpt dat niet, log dan uit en weer in bij de App Store.",
+    "q2":"Wat zit er in de Pro-ontgrendeling?",
+    "a2":"Pro is een eenmalige aankoop van $4.99 die het volgende ontgrendelt: 4 extra LUT-filters (Golden Hour, Teal & Orange, Matte Fade, Cyberpunk), 5 extra lettertypen, alle rasterindelingen, onbeperkte batch-export (gratis: tot 5 foto's), 100% exportkwaliteit (gratis: tot 75%), eigen LUT's importeren (.cube-bestanden) en onbeperkte voorinstellingen (gratis: tot 3).",
+    "q3":"Hoe importeer ik een eigen LUT-filter?",
+    "a3":"Pro-gebruikers kunnen elk standaard .cube LUT-bestand importeren. Ga in de editor naar het tabblad ‘LUT’ en tik rechtsboven op ‘LUT importeren’. Kies je .cube-bestand in Bestanden. De LUT verschijnt onder ‘Geïmporteerd’.",
+    "q4":"Hoe werkt batch-export?",
+    "a4":"Tik in de editor op het stapelicoon om de batchmodus te openen. Selecteer meerdere foto's, pas de bewerking één keer toe (filters, aanpassingen, kaders, tekst) en exporteer alles tegelijk. Gratis: tot 5 foto's; Pro: onbeperkt.",
+    "q5":"Hoe gebruik ik het raster / de collage?",
+    "a5":"Tik op het rastericoon, kies een indeling, voeg foto's toe aan elk vak, pas afstand en achtergrondkleur aan en exporteer. Pro: alle 7 indelingen; gratis: de 3 basisindelingen.",
+    "q6":"Hoe bewaar ik een bewerkingsvoorinstelling?",
+    "a6":"Tik na het bewerken op het bladwijzericoon, dan op ‘Huidige instellingen bewaren’, geef een naam en bewaar. Daarna kun je dezelfde instellingen op andere foto's toepassen. Gratis: tot 3 voorinstellingen.",
+    "q7":"Mijn bewerkingen worden niet bewaard.",
+    "a7":"Controleer of BatchCraft ‘Volledige toegang’ heeft (niet ‘Beperkt’ of ‘Geen’) in iOS-instellingen → Privacy en beveiliging → Foto's. De app heeft schrijfrechten nodig om bewerkte foto's terug te zetten.",
+    "q8":"Hebt de app een internetverbinding nodig?",
+    "a8":"Nee. BatchCraft werkt volledig offline: bewerken, verwerken en exporteren gebeurt op je apparaat. Internet is alleen nodig om Pro te kopen of te herstellen (via de App Store).",
+    "q9":"Raak ik mijn bewerkingen kwijt als ik de app verwijder?",
+    "a9":"Geëxporteerde foto's in je bibliotheek zijn veilig: het zijn gewone afbeeldingsbestanden. Niet-bewaarde voorinstellingen en geïmporteerde LUT-bestanden in de app worden gewist als je de app verwijdert.",
+    "contact.title":"Nog hulp nodig?","contact.body":"Stuur ons een e-mail en we reageren zo snel mogelijk.",
+    "contact.cta":"✉ Contact met ondersteuning",
+    "footer.home":"Start","footer.privacy":"Privacybeleid","footer.privacy2":"Privacybeleid",
+    "footer.terms":"Gebruiksvoorwaarden","footer.support":"Ondersteuning",
+    "footer.copy":"© 2025 Yuxuan Xiao. Alle rechten voorbehouden."
+  },
+  "vi": {
+    "meta.title":"Hỗ trợ — BatchCraft",
+    "nav.home":"Trang chủ","nav.privacy":"Quyền riêng tư","nav.terms":"Điều khoản",
+    "hdr.title":"Hỗ trợ","hdr.sub":"Câu hỏi thường gặp và thông tin liên hệ",
+    "faq.title":"Câu hỏi thường gặp",
+    "q1":"Làm sao để khôi phục giao dịch Pro?",
+    "a1":"Mở ứng dụng, chạm biểu tượng bánh răng ở góc trên phải thư viện rồi chọn “Khôi phục giao dịch”. Đảm bảo bạn đăng nhập bằng Apple ID đã dùng khi mua. Nếu vẫn không được, hãy đăng xuất rồi đăng nhập lại App Store.",
+    "q2":"Gói Pro bao gồm những gì?",
+    "a2":"Pro là giao dịch mua một lần $4.99, mở khóa: 4 bộ lọc LUT bổ sung (Golden Hour, Teal & Orange, Matte Fade, Cyberpunk), 5 phông chữ bổ sung, toàn bộ bố cục lưới, xuất hàng loạt không giới hạn (miễn phí: tối đa 5 ảnh), chất lượng xuất 100% (miễn phí: tối đa 75%), nhập LUT tùy chỉnh (tệp .cube) và lưu cài đặt sẵn không giới hạn (miễn phí: tối đa 3).",
+    "q3":"Làm sao để nhập bộ lọc LUT tùy chỉnh?",
+    "a3":"Người dùng Pro có thể nhập bất kỳ tệp LUT .cube tiêu chuẩn nào. Trong trình sửa, mở tab “LUT” và chạm “Nhập LUT” ở góc trên phải. Chọn tệp .cube trong Tệp. LUT sẽ xuất hiện trong mục “Đã nhập”.",
+    "q4":"Xuất hàng loạt hoạt động thế nào?",
+    "a4":"Trong trình sửa, chạm biểu tượng chồng ảnh để vào chế độ hàng loạt. Chọn nhiều ảnh, áp dụng chỉnh sửa một lần (bộ lọc, điều chỉnh, khung, văn bản) rồi xuất tất cả cùng lúc. Miễn phí: tối đa 5 ảnh; Pro: không giới hạn.",
+    "q5":"Làm sao để dùng Lưới / Ảnh ghép?",
+    "a5":"Trong trình sửa, chạm biểu tượng lưới, chọn bố cục, thêm ảnh vào từng ô, điều chỉnh khoảng cách và màu nền rồi xuất. Pro: cả 7 bố cục; miễn phí: 3 bố cục cơ bản.",
+    "q6":"Làm sao để lưu cài đặt sẵn chỉnh sửa?",
+    "a6":"Sau khi chỉnh sửa, chạm biểu tượng dấu trang, chọn “Lưu cài đặt hiện tại”, đặt tên và lưu. Sau đó bạn có thể áp dụng cho ảnh khác từ danh sách. Miễn phí: tối đa 3 cài đặt sẵn.",
+    "q7":"Chỉnh sửa của tôi không được lưu.",
+    "a7":"Kiểm tra BatchCraft có quyền “Toàn quyền truy cập” (không phải “Giới hạn” hay “Không”) trong Cài đặt iOS → Quyền riêng tư và bảo mật → Ảnh. Ứng dụng cần quyền ghi để lưu ảnh đã chỉnh sửa.",
+    "q8":"Ứng dụng có cần internet không?",
+    "a8":"Không. BatchCraft hoạt động hoàn toàn ngoại tuyến: chỉnh sửa, xử lý và xuất đều trên thiết bị. Internet chỉ cần khi mua hoặc khôi phục Pro (qua App Store).",
+    "q9":"Chỉnh sửa của tôi có mất nếu gỡ ứng dụng?",
+    "a9":"Ảnh đã xuất vào thư viện vẫn an toàn vì là tệp ảnh thông thường. Tuy nhiên cài đặt sẵn chưa lưu và tệp LUT đã nhập trong ứng dụng sẽ bị xóa khi gỡ ứng dụng.",
+    "contact.title":"Vẫn cần trợ giúp?","contact.body":"Gửi email cho chúng tôi, chúng tôi sẽ phản hồi sớm nhất có thể.",
+    "contact.cta":"✉ Liên hệ hỗ trợ",
+    "footer.home":"Trang chủ","footer.privacy":"Chính sách quyền riêng tư","footer.privacy2":"Chính sách quyền riêng tư",
+    "footer.terms":"Điều khoản sử dụng","footer.support":"Hỗ trợ",
+    "footer.copy":"© 2025 Yuxuan Xiao. Bảo lưu mọi quyền."
+  },
+  "th": {
+    "meta.title":"ช่วยเหลือ — BatchCraft",
+    "nav.home":"หน้าแรก","nav.privacy":"ความเป็นส่วนตัว","nav.terms":"ข้อกำหนด",
+    "hdr.title":"ช่วยเหลือ","hdr.sub":"คำถามที่พบบ่อยและข้อมูลติดต่อ",
+    "faq.title":"คำถามที่พบบ่อย",
+    "q1":"จะกู้คืนการซื้อ Pro ได้อย่างไร?",
+    "a1":"เปิดแอป แตะไอคอนเฟืองที่มุมขวาบนของคลังภาพ แล้วแตะ “กู้คืนการซื้อ” ตรวจสอบว่าคุณลงชื่อเข้าใช้ด้วย Apple ID เดียวกับตอนซื้อ หากยังไม่ได้ ให้ลงชื่อออกจาก App Store แล้วลงชื่อเข้าใช้อีกครั้ง",
+    "q2":"การปลดล็อก Pro รวมอะไรบ้าง?",
+    "a2":"Pro คือการซื้อครั้งเดียวราคา $4.99 ปลดล็อก: ฟิลเตอร์ LUT เพิ่ม 4 ตัว (Golden Hour, Teal & Orange, Matte Fade, Cyberpunk) ฟอนต์เพิ่ม 5 แบบ เลย์เอาต์ตารางทั้งหมด ส่งออกหลายภาพไม่จำกัด (ฟรี: สูงสุด 5 ภาพ) คุณภาพส่งออก 100% (ฟรี: สูงสุด 75%) นำเข้า LUT กำหนดเอง (ไฟล์ .cube) และบันทึกพรีเซ็ตไม่จำกัด (ฟรี: สูงสุด 3)",
+    "q3":"จะนำเข้าฟิลเตอร์ LUT กำหนดเองได้อย่างไร?",
+    "a3":"ผู้ใช้ Pro นำเข้าไฟล์ LUT .cube มาตรฐานได้ ไปที่แท็บ “LUT” แล้วแตะ “นำเข้า LUT” ที่มุมขวาบน เลือกไฟล์ .cube จากไฟล์ LUT จะแสดงในส่วน “นำเข้าแล้ว”",
+    "q4":"การส่งออกหลายภาพทำงานอย่างไร?",
+    "a4":"แตะไอคอนกองที่แถบเครื่องมือบนเพื่อเข้าสู่โหมดกลุ่ม เลือกหลายภาพ ใช้การแก้ไขหนึ่งครั้ง (ฟิลเตอร์ การปรับ กรอบ ข้อความ) แล้วส่งออกทั้งหมดพร้อมกัน ฟรี: สูงสุด 5 ภาพ; Pro: ไม่จำกัด",
+    "q5":"จะใช้ตาราง / คอลลาจได้อย่างไร?",
+    "a5":"แตะไอคอนตาราง เลือกเลย์เอาต์ ใส่ภาพในแต่ละช่อง ปรับระยะห่างและสีพื้นหลัง แล้วส่งออก Pro: ทั้ง 7 เลย์เอาต์; ฟรี: 3 เลย์เอาต์พื้นฐาน",
+    "q6":"จะบันทึกพรีเซ็ตการแก้ไขได้อย่างไร?",
+    "a6":"หลังแก้ไข แตะไอคอนบุ๊กมาร์ก แล้วแตะ “บันทึกการตั้งค่าปัจจุบัน” ตั้งชื่อและบันทึก จากนั้นใช้กับการตั้งค่ากับภาพอื่นได้ ฟรี: สูงสุด 3 พรีเซ็ต",
+    "q7":"การแก้ไขไม่ถูกบันทึก",
+    "a7":"ตรวจสอบว่า BatchCraft ได้รับสิทธิ์ “เข้าถึงทั้งหมด” (ไม่ใช่จำกัดหรือไม่มี) ในการตั้งค่า iOS → ความเป็นส่วนตัวและความปลอดภัย → รูปภาพ แอปต้องมีสิทธิ์เขียนเพื่อบันทึกภาพที่แก้ไข",
+    "q8":"แอปต้องใช้อินเทอร์เน็ตหรือไม่?",
+    "a8":"ไม่ต้อง BatchCraft ทำงานออฟไลน์ทั้งหมด การแก้ไขและการส่งออกเกิดบนอุปกรณ์ ต้องใช้อินเทอร์เน็ตเฉพาะเมื่อซื้อหรือกู้คืน Pro (ผ่าน App Store)",
+    "q9":"การแก้ไขจะหายไหมถ้าลบแอป?",
+    "a9":"ภาพที่ส่งออกไปยังคลังภาพปลอดภัยเพราะเป็นไฟล์ภาพปกติ แต่พรีเซ็ตที่ยังไม่บันทึกและไฟล์ LUT ที่นำเข้าในแอปจะถูกลบเมื่อถอนการติดตั้ง",
+    "contact.title":"ยังต้องการความช่วยเหลือ?","contact.body":"ส่งอีเมลมา เราจะตอบกลับโดยเร็วที่สุด",
+    "contact.cta":"✉ ติดต่อฝ่ายสนับสนุน",
+    "footer.home":"หน้าแรก","footer.privacy":"นโยบายความเป็นส่วนตัว","footer.privacy2":"นโยบายความเป็นส่วนตัว",
+    "footer.terms":"ข้อกำหนดการใช้งาน","footer.support":"ช่วยเหลือ",
+    "footer.copy":"© 2025 Yuxuan Xiao สงวนลิขสิทธิ์"
+  }
+};
+
+(function () {
+  const langs = Object.keys(I18N);
+  const params = new URLSearchParams(location.search);
+  const stored = localStorage.getItem("bc.lang");
+  const nav = navigator.language || "en";
+  const guess = params.get("lang") || stored ||
+    (I18N[nav] ? nav : null) ||
+    (nav.startsWith("zh") ? (nav.includes("TW") || nav.includes("HK") ? "zh-Hant" : "zh-Hans") : null) ||
+    (nav.split("-")[0] === "pt" ? "pt-BR" : null) || "en";
+  const lang = I18N[guess] ? guess : "en";
+
+  const select = document.getElementById("lang");
+  langs.forEach(function (code) {
+    const opt = document.createElement("option");
+    opt.value = code; opt.textContent = NAMES[code] || code;
+    select.appendChild(opt);
+  });
+  select.value = lang;
+
+  function apply(code) {
+    const dict = I18N[code] || I18N.en;
+    document.documentElement.lang = code;
+    document.documentElement.dir = code === "ar" ? "rtl" : "ltr";
+    document.title = dict["meta.title"];
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      const v = dict[el.getAttribute("data-i18n")];
+      if (v) el.textContent = v;
+    });
+    localStorage.setItem("bc.lang", code);
+  }
+
+  apply(lang);
+  select.addEventListener("change", function () { apply(select.value); });
+})();
+</script>
 
 </body>
 </html>
