@@ -418,3 +418,13 @@ footer a:hover { color: var(--accent); }
   .hero .cta-group { display: flex; flex-direction: column; align-items: center; gap: 12px; }
   .btn-secondary { margin: 0; }
 }
+
+/* Right-to-left: mirror the list markers and their padding. */
+[dir="rtl"] .prose ul li {
+  padding-left: 0;
+  padding-right: 20px;
+}
+[dir="rtl"] .prose ul li::before {
+  left: auto;
+  right: 0;
+}
