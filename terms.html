@@ -1,10 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Terms of Use — BatchCraft</title>
   <link rel="stylesheet" href="assets/style.css" />
+  <style>
+    .lang-switcher select {
+      background: transparent; color: var(--text-sec); border: 1px solid var(--border, #2a2724);
+      border-radius: 6px; padding: 3px 6px; font-size: 0.75rem; font-family: inherit; cursor: pointer;
+    }
+    html[dir="rtl"] .nav-inner { flex-direction: row-reverse; }
+    html[dir="rtl"] .prose ul { padding-right: 22px; padding-left: 0; }
+  </style>
 </head>
 <body>
 
@@ -12,113 +20,827 @@
   <div class="nav-inner">
     <span class="nav-brand">BatchCraft</span>
     <div class="nav-links">
-      <a href="index.html">Home</a>
-      <a href="support.html">Support</a>
-      <a href="privacy.html">Privacy</a>
-      <div class="lang-switcher">
-        <a href="terms.html" class="active">EN</a>
-        <a href="terms-zh-hans.html">简体</a>
-        <a href="terms-zh-hant.html">繁體</a>
-      </div>
+      <a href="index.html" data-i18n="nav.home">Home</a>
+      <a href="support.html" data-i18n="nav.support">Support</a>
+      <a href="privacy.html" data-i18n="nav.privacy">Privacy</a>
+      <div class="lang-switcher"><select id="lang" aria-label="Language"></select></div>
     </div>
   </div>
 </nav>
 
 <div class="page-header container">
-  <h1>Terms of Use</h1>
-  <p>Effective date: April 2025 &nbsp;·&nbsp; Developer: Yuxuan Xiao</p>
+  <h1 data-i18n="hdr.title">Terms of Use</h1>
+  <p data-i18n="hdr.sub">Effective date: April 2025 · Developer: Yuxuan Xiao</p>
 </div>
 
 <div class="prose">
 
-  <h2>1. Acceptance of Terms</h2>
-  <p>
-    By downloading, installing, or using BatchCraft ("the app"), you agree to be bound by these Terms of Use. If you do not agree with any part of these terms, you must not use the app.
-  </p>
+  <h2 data-i18n="s1">1. Acceptance of Terms</h2>
+  <p data-i18n="p1">By downloading, installing, or using BatchCraft ("the app"), you agree to be bound by these Terms of Use. If you do not agree with any part of these terms, you must not use the app.</p>
 
-  <h2>2. End User License Agreement (EULA)</h2>
-  <p>
-    Your use of the app is also governed by Apple's Standard End User License Agreement (EULA). In the event of a conflict between these Terms and Apple's EULA, Apple's EULA shall prevail.
-  </p>
-  <p>
-    Apple's Standard EULA: <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">https://www.apple.com/legal/internet-services/itunes/dev/stdeula/</a>
-  </p>
+  <h2 data-i18n="s2">2. End User License Agreement (EULA)</h2>
+  <p data-i18n="p2a">Your use of the app is also governed by Apple's Standard End User License Agreement (EULA). In the event of a conflict between these Terms and Apple's EULA, Apple's EULA shall prevail.</p>
+  <p data-i18n="p2b">Apple's Standard EULA: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/</p>
 
-  <h2>3. License</h2>
-  <p>
-    The developer grants you a limited, non-exclusive, non-transferable, revocable license to use the app on any Apple device you own or control, subject to these Terms and Apple's Usage Rules as set forth in the App Store Terms of Service.
-  </p>
+  <h2 data-i18n="s3">3. License</h2>
+  <p data-i18n="p3">The developer grants you a limited, non-exclusive, non-transferable, revocable license to use the app on any Apple device you own or control, subject to these Terms and Apple's Usage Rules as set forth in the App Store Terms of Service.</p>
 
-  <h2>4. In-App Purchases</h2>
-  <p>
-    The app offers a one-time "Pro" purchase that permanently unlocks additional features. All purchases are processed by Apple through the App Store. The developer does not handle any payment or billing information. Purchases are non-refundable except as required by applicable law or Apple's refund policies.
-  </p>
-  <p>
-    Offer codes may be redeemed through the app. Offer codes are subject to the terms and conditions set by the developer and Apple at the time of issuance.
-  </p>
+  <h2 data-i18n="s4">4. In-App Purchases</h2>
+  <p data-i18n="p4a">The app offers a one-time "Pro" purchase that permanently unlocks additional features. All purchases are processed by Apple through the App Store. The developer does not handle any payment or billing information. Purchases are non-refundable except as required by applicable law or Apple's refund policies.</p>
+  <p data-i18n="p4b">Offer codes may be redeemed through the app. Offer codes are subject to the terms and conditions set by the developer and Apple at the time of issuance.</p>
 
-  <h2>5. Intellectual Property</h2>
-  <p>
-    The app, including its design, code, graphics, icons, and documentation, is the intellectual property of Yuxuan Xiao and is protected by copyright and other intellectual property laws. You may not copy, modify, distribute, sell, or create derivative works based on the app.
-  </p>
-  <p>
-    Photos you edit using the app remain your property. The app does not claim any rights to your content.
-  </p>
+  <h2 data-i18n="s5">5. Intellectual Property</h2>
+  <p data-i18n="p5a">The app, including its design, code, graphics, icons, and documentation, is the intellectual property of Yuxuan Xiao and is protected by copyright and other intellectual property laws. You may not copy, modify, distribute, sell, or create derivative works based on the app.</p>
+  <p data-i18n="p5b">Photos you edit using the app remain your property. The app does not claim any rights to your content.</p>
 
-  <h2>6. User Content</h2>
-  <p>
-    All photos and media you import into the app are processed locally on your device. The developer has no access to your content. You are solely responsible for the content you create and export using the app.
-  </p>
+  <h2 data-i18n="s6">6. User Content</h2>
+  <p data-i18n="p6">All photos and media you import into the app are processed locally on your device. The developer has no access to your content. You are solely responsible for the content you create and export using the app.</p>
 
-  <h2>7. Restrictions</h2>
-  <p>You agree not to:</p>
+  <h2 data-i18n="s7">7. Restrictions</h2>
+  <p data-i18n="p7a">You agree not to:</p>
   <ul>
-    <li>Reverse engineer, decompile, or disassemble the app</li>
-    <li>Circumvent or attempt to circumvent the app's purchase verification</li>
-    <li>Use the app for any unlawful purpose</li>
-    <li>Redistribute the app or any part of it</li>
+    <li data-i18n="p7li1">Reverse engineer, decompile, or disassemble the app</li>
+    <li data-i18n="p7li2">Circumvent or attempt to circumvent the app's purchase verification</li>
+    <li data-i18n="p7li3">Use the app for any unlawful purpose</li>
+    <li data-i18n="p7li4">Redistribute the app or any part of it</li>
   </ul>
 
-  <h2>8. Disclaimer of Warranties</h2>
-  <p>
-    The app is provided "as is" and "as available" without warranties of any kind, either express or implied. The developer does not warrant that the app will be error-free, uninterrupted, or free of harmful components.
-  </p>
+  <h2 data-i18n="s8">8. Disclaimer of Warranties</h2>
+  <p data-i18n="p8">The app is provided "as is" and "as available" without warranties of any kind, either express or implied. The developer does not warrant that the app will be error-free, uninterrupted, or free of harmful components.</p>
 
-  <h2>9. Limitation of Liability</h2>
-  <p>
-    To the maximum extent permitted by applicable law, the developer shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of data, profits, or goodwill, arising from or related to your use of the app.
-  </p>
+  <h2 data-i18n="s9">9. Limitation of Liability</h2>
+  <p data-i18n="p9">To the maximum extent permitted by applicable law, the developer shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of data, profits, or goodwill, arising from or related to your use of the app.</p>
 
-  <h2>10. Changes to Terms</h2>
-  <p>
-    The developer reserves the right to update these Terms at any time. The updated version will be posted at this URL. Continued use of the app after changes constitutes acceptance of the updated terms.
-  </p>
+  <h2 data-i18n="s10">10. Changes to Terms</h2>
+  <p data-i18n="p10">The developer reserves the right to update these Terms at any time. The updated version will be posted at this URL. Continued use of the app after changes constitutes acceptance of the updated terms.</p>
 
-  <h2>11. Governing Law</h2>
-  <p>
-    These Terms shall be governed by and construed in accordance with the laws of the jurisdiction in which the developer resides, without regard to conflict of law provisions.
-  </p>
+  <h2 data-i18n="s11">11. Governing Law</h2>
+  <p data-i18n="p11">These Terms shall be governed by and construed in accordance with the laws of the jurisdiction in which the developer resides, without regard to conflict of law provisions.</p>
 
-  <h2>12. Contact</h2>
-  <p>
-    If you have questions about these Terms, please contact:
-  </p>
-  <p>
-    <strong>Yuxuan Xiao</strong><br />
-    Email: <a href="mailto:rafaelxiao@hotmail.com">rafaelxiao@hotmail.com</a>
-  </p>
+  <h2 data-i18n="s12">12. Contact</h2>
+  <p data-i18n="p12a">If you have questions about these Terms, please contact:</p>
+  <p data-i18n="p12b">Yuxuan Xiao · rafaelxiao@hotmail.com</p>
 
 </div>
 
 <footer>
   <div class="footer-links">
-    <a href="index.html">Home</a>
-    <a href="privacy.html">Privacy Policy</a>
-    <a href="terms.html">Terms of Use</a>
-    <a href="support.html">Support</a>
+    <a href="index.html" data-i18n="footer.home">Home</a>
+    <a href="privacy.html" data-i18n="footer.privacy">Privacy Policy</a>
+    <a href="terms.html" data-i18n="footer.terms">Terms of Use</a>
+    <a href="support.html" data-i18n="footer.support">Support</a>
   </div>
-  <p>© 2025 Yuxuan Xiao. All rights reserved.</p>
+  <p data-i18n="footer.copy">© 2025 Yuxuan Xiao. All rights reserved.</p>
 </footer>
+
+<script>
+const NAMES = {
+  "en":"English","zh-Hans":"简体中文","zh-Hant":"繁體中文","ja":"日本語","ko":"한국어",
+  "de":"Deutsch","fr":"Français","es":"Español","pt-BR":"Português (Brasil)","ru":"Русский",
+  "ar":"العربية","id":"Bahasa Indonesia","ms":"Bahasa Melayu","tr":"Türkçe","nb":"Norsk bokmål",
+  "nl":"Nederlands","vi":"Tiếng Việt","th":"ไทย"
+};
+
+const I18N = {
+  "en": {
+    "meta.title":"Terms of Use — BatchCraft",
+    "nav.home":"Home","nav.support":"Support","nav.privacy":"Privacy",
+    "hdr.title":"Terms of Use","hdr.sub":"Effective date: April 2025 · Developer: Yuxuan Xiao",
+    "s1":"1. Acceptance of Terms",
+    "p1":"By downloading, installing, or using BatchCraft (\"the app\"), you agree to be bound by these Terms of Use. If you do not agree with any part of these terms, you must not use the app.",
+    "s2":"2. End User License Agreement (EULA)",
+    "p2a":"Your use of the app is also governed by Apple's Standard End User License Agreement (EULA). In the event of a conflict between these Terms and Apple's EULA, Apple's EULA shall prevail.",
+    "p2b":"Apple's Standard EULA: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+    "s3":"3. License",
+    "p3":"The developer grants you a limited, non-exclusive, non-transferable, revocable license to use the app on any Apple device you own or control, subject to these Terms and Apple's Usage Rules as set forth in the App Store Terms of Service.",
+    "s4":"4. In-App Purchases",
+    "p4a":"The app offers a one-time \"Pro\" purchase that permanently unlocks additional features. All purchases are processed by Apple through the App Store. The developer does not handle any payment or billing information. Purchases are non-refundable except as required by applicable law or Apple's refund policies.",
+    "p4b":"Offer codes may be redeemed through the app. Offer codes are subject to the terms and conditions set by the developer and Apple at the time of issuance.",
+    "s5":"5. Intellectual Property",
+    "p5a":"The app, including its design, code, graphics, icons, and documentation, is the intellectual property of Yuxuan Xiao and is protected by copyright and other intellectual property laws. You may not copy, modify, distribute, sell, or create derivative works based on the app.",
+    "p5b":"Photos you edit using the app remain your property. The app does not claim any rights to your content.",
+    "s6":"6. User Content",
+    "p6":"All photos and media you import into the app are processed locally on your device. The developer has no access to your content. You are solely responsible for the content you create and export using the app.",
+    "s7":"7. Restrictions",
+    "p7a":"You agree not to:",
+    "p7li1":"Reverse engineer, decompile, or disassemble the app",
+    "p7li2":"Circumvent or attempt to circumvent the app's purchase verification",
+    "p7li3":"Use the app for any unlawful purpose",
+    "p7li4":"Redistribute the app or any part of it",
+    "s8":"8. Disclaimer of Warranties",
+    "p8":"The app is provided \"as is\" and \"as available\" without warranties of any kind, either express or implied. The developer does not warrant that the app will be error-free, uninterrupted, or free of harmful components.",
+    "s9":"9. Limitation of Liability",
+    "p9":"To the maximum extent permitted by applicable law, the developer shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of data, profits, or goodwill, arising from or related to your use of the app.",
+    "s10":"10. Changes to Terms",
+    "p10":"The developer reserves the right to update these Terms at any time. The updated version will be posted at this URL. Continued use of the app after changes constitutes acceptance of the updated terms.",
+    "s11":"11. Governing Law",
+    "p11":"These Terms shall be governed by and construed in accordance with the laws of the jurisdiction in which the developer resides, without regard to conflict of law provisions.",
+    "s12":"12. Contact",
+    "p12a":"If you have questions about these Terms, please contact:",
+    "p12b":"Yuxuan Xiao · rafaelxiao@hotmail.com",
+    "footer.home":"Home","footer.privacy":"Privacy Policy","footer.terms":"Terms of Use","footer.support":"Support",
+    "footer.copy":"© 2025 Yuxuan Xiao. All rights reserved."
+  },
+  "zh-Hans": {
+    "meta.title":"使用条款 — BatchCraft",
+    "nav.home":"首页","nav.support":"支持","nav.privacy":"隐私",
+    "hdr.title":"使用条款","hdr.sub":"生效日期：2025 年 4 月 · 开发者：Yuxuan Xiao",
+    "s1":"1. 条款的接受",
+    "p1":"下载、安装或使用 BatchCraft（下称「本应用」）即表示你同意受本使用条款约束。若你不同意其中任何部分，请勿使用本应用。",
+    "s2":"2. 最终用户许可协议（EULA）",
+    "p2a":"你对本应用的使用同时受 Apple 标准最终用户许可协议（EULA）约束。本条款与 Apple EULA 冲突时，以 Apple EULA 为准。",
+    "p2b":"Apple 标准 EULA：https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+    "s3":"3. 许可",
+    "p3":"开发者授予你一项有限、非独占、不可转让、可撤销的许可，允许你在自有或控制的 Apple 设备上使用本应用，但须遵守本条款及 App Store 服务条款中的 Apple 使用规则。",
+    "s4":"4. 应用内购买",
+    "p4a":"本应用提供一次性的「Pro」购买，可永久解锁额外功能。所有购买均由 Apple 通过 App Store 处理，开发者不处理任何支付或账单信息。除适用法律或 Apple 退款政策要求外，购买不予退款。",
+    "p4b":"兑换码可通过本应用兑换。兑换码须遵守开发者与 Apple 在发放时设定的条款。",
+    "s5":"5. 知识产权",
+    "p5a":"本应用（包括其设计、代码、图形、图标与文档）属 Yuxuan Xiao 的知识产权，受著作权及其他知识产权法保护。你不得复制、修改、分发、销售本应用或基于其创作衍生作品。",
+    "p5b":"你使用本应用编辑的照片仍归你所有。本应用不对你的内容主张任何权利。",
+    "s6":"6. 用户内容",
+    "p6":"你导入本应用的所有照片与媒体都在你的设备上本地处理。开发者无法访问你的内容。你对使用本应用创建与导出的内容负全部责任。",
+    "s7":"7. 限制",
+    "p7a":"你同意不会：",
+    "p7li1":"对本应用进行逆向工程、反编译或反汇编",
+    "p7li2":"绕过或试图绕过本应用的购买验证",
+    "p7li3":"将本应用用于任何非法目的",
+    "p7li4":"再分发本应用或其任何部分",
+    "s8":"8. 免责声明",
+    "p8":"本应用按「现状」和「现有」提供，不附带任何明示或暗示的保证。开发者不保证本应用无错误、不中断或不含有害组件。",
+    "s9":"9. 责任限制",
+    "p9":"在适用法律允许的最大范围内，开发者不对因使用本应用而产生的任何间接、附带、特殊、后果性或惩罚性损害，或任何数据、利润、商誉的损失承担责任。",
+    "s10":"10. 条款的变更",
+    "p10":"开发者保留随时更新本条款的权利，更新后的版本将发布于此网址。变更后继续使用本应用即表示接受更新后的条款。",
+    "s11":"11. 适用法律",
+    "p11":"本条款受开发者所在司法管辖区的法律管辖并依其解释，不适用法律冲突规则。",
+    "s12":"12. 联系我们",
+    "p12a":"如对本条款有疑问，请联系：",
+    "p12b":"Yuxuan Xiao · rafaelxiao@hotmail.com",
+    "footer.home":"首页","footer.privacy":"隐私政策","footer.terms":"使用条款","footer.support":"支持",
+    "footer.copy":"© 2025 Yuxuan Xiao。保留所有权利。"
+  },
+  "zh-Hant": {
+    "meta.title":"使用條款 — BatchCraft",
+    "nav.home":"首頁","nav.support":"支援","nav.privacy":"隱私",
+    "hdr.title":"使用條款","hdr.sub":"生效日期：2025 年 4 月 · 開發者：Yuxuan Xiao",
+    "s1":"1. 條款的接受",
+    "p1":"下載、安裝或使用 BatchCraft（下稱「本應用程式」）即表示你同意受本使用條款拘束。若你不同意其中任何部分，請勿使用本應用程式。",
+    "s2":"2. 最終使用者授權合約（EULA）",
+    "p2a":"你對本應用程式的使用同時受 Apple 標準最終使用者授權合約（EULA）拘束。本條款與 Apple EULA 衝突時，以 Apple EULA 為準。",
+    "p2b":"Apple 標準 EULA：https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+    "s3":"3. 授權",
+    "p3":"開發者授予你一項有限、非專屬、不可轉讓、可撤銷的授權，允許你在自有或控制的 Apple 裝置上使用本應用程式，但須遵守本條款及 App Store 服務條款中的 Apple 使用規則。",
+    "s4":"4. 應用程式內購買",
+    "p4a":"本應用程式提供一次性的「Pro」購買，可永久解鎖額外功能。所有購買均由 Apple 透過 App Store 處理，開發者不處理任何付款或帳單資訊。除適用法律或 Apple 退款政策要求外，購買不予退款。",
+    "p4b":"兌換碼可透過本應用程式兌換。兌換碼須遵守開發者與 Apple 於發放時設定的條款。",
+    "s5":"5. 智慧財產權",
+    "p5a":"本應用程式（包括其設計、程式碼、圖形、圖示與文件）屬 Yuxuan Xiao 的智慧財產，受著作權及其他智慧財產法保護。你不得複製、修改、散布、販售本應用程式或據以創作衍生作品。",
+    "p5b":"你使用本應用程式編輯的照片仍歸你所有。本應用程式不對你的內容主張任何權利。",
+    "s6":"6. 使用者內容",
+    "p6":"你匯入本應用程式的所有照片與媒體都在你的裝置上本機處理。開發者無法存取你的內容。你對使用本應用程式建立與匯出的內容負全部責任。",
+    "s7":"7. 限制",
+    "p7a":"你同意不會：",
+    "p7li1":"對本應用程式進行逆向工程、反編譯或反組譯",
+    "p7li2":"繞過或試圖繞過本應用程式的購買驗證",
+    "p7li3":"將本應用程式用於任何非法目的",
+    "p7li4":"再散布本應用程式或其任何部分",
+    "s8":"8. 免責聲明",
+    "p8":"本應用程式依「現狀」與「現有」提供，不附任何明示或默示的保證。開發者不保證本應用程式無錯誤、不中斷或不含有害元件。",
+    "s9":"9. 責任限制",
+    "p9":"於適用法律允許的最大範圍內，開發者不對因使用本應用程式而生的任何間接、附隨、特殊、後果性或懲罰性損害，或任何資料、利潤、商譽的損失負責。",
+    "s10":"10. 條款的變更",
+    "p10":"開發者保留隨時更新本條款的權利，更新後的版本將發布於此網址。變更後繼續使用本應用程式即表示接受更新後的條款。",
+    "s11":"11. 準據法",
+    "p11":"本條款受開發者所在地司法管轄區的法律管轄並依其解釋，不適用法律衝突規則。",
+    "s12":"12. 聯絡我們",
+    "p12a":"如對本條款有疑問，請聯絡：",
+    "p12b":"Yuxuan Xiao · rafaelxiao@hotmail.com",
+    "footer.home":"首頁","footer.privacy":"隱私政策","footer.terms":"使用條款","footer.support":"支援",
+    "footer.copy":"© 2025 Yuxuan Xiao。保留所有權利。"
+  },
+  "ja": {
+    "meta.title":"利用規約 — BatchCraft",
+    "nav.home":"ホーム","nav.support":"サポート","nav.privacy":"プライバシー",
+    "hdr.title":"利用規約","hdr.sub":"施行日：2025年4月 · 開発者：Yuxuan Xiao",
+    "s1":"1. 規約への同意",
+    "p1":"BatchCraft（以下「本アプリ」）をダウンロード、インストール、または使用することにより、あなたは本規約に拘束されることに同意します。同意できない場合は本アプリを使用しないでください。",
+    "s2":"2. エンドユーザーライセンス契約（EULA）",
+    "p2a":"本アプリの使用は Apple の標準エンドユーザーライセンス契約（EULA）にも従います。本規約と Apple EULA が矛盾する場合は Apple EULA が優先します。",
+    "p2b":"Apple 標準 EULA：https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+    "s3":"3. ライセンス",
+    "p3":"開発者は、本規約および App Store 利用規約に定める Apple の使用規則に従うことを条件に、あなたが所有または管理する Apple デバイスで本アプリを使用する、限定的・非独占的・譲渡不可・取消可能なライセンスを付与します。",
+    "s4":"4. アプリ内課金",
+    "p4a":"本アプリは追加機能を永久に解放する一度限りの「Pro」購入を提供します。購入はすべて Apple が App Store を通じて処理し、開発者は支払い情報を取り扱いません。返金は適用法または Apple の返金ポリシーによる場合を除き行われません。",
+    "p4b":"オファーコードは本アプリで引き換えできます。オファーコードには発行時に開発者と Apple が定めた条件が適用されます。",
+    "s5":"5. 知的財産",
+    "p5a":"本アプリ（デザイン、コード、グラフィック、アイコン、ドキュメントを含む）は Yuxuan Xiao の知的財産であり、著作権法などで保護されています。複製、改変、配布、販売、二次的著作物の作成はできません。",
+    "p5b":"本アプリで編集した写真はあなたの財産であり続けます。本アプリはあなたのコンテンツにいかなる権利も主張しません。",
+    "s6":"6. ユーザーコンテンツ",
+    "p6":"本アプリに読み込んだ写真やメディアはすべて端末内で処理されます。開発者はあなたのコンテンツにアクセスできません。作成・書き出した内容についてはあなたが全責任を負います。",
+    "s7":"7. 制限事項",
+    "p7a":"あなたは以下を行わないことに同意します：",
+    "p7li1":"本アプリのリバースエンジニアリング、逆コンパイル、逆アセンブル",
+    "p7li2":"本アプリの購入確認を回避または回避しようとすること",
+    "p7li3":"本アプリを違法な目的で使用すること",
+    "p7li4":"本アプリまたはその一部を再配布すること",
+    "s8":"8. 保証の否認",
+    "p8":"本アプリは「現状有姿」かつ「提供可能な範囲」で提供され、明示・黙示を問わずいかなる保証も伴いません。開発者は、エラーがないこと、中断しないこと、有害な要素がないことを保証しません。",
+    "s9":"9. 責任の制限",
+    "p9":"適用法が許す最大限の範囲で、開発者は本アプリの使用に起因する間接的、偶発的、特別、結果的または懲罰的損害、ならびにデータ・利益・信用の損失について責任を負いません。",
+    "s10":"10. 規約の変更",
+    "p10":"開発者はいつでも本規約を更新する権利を留保します。更新版はこの URL に掲載されます。変更後も使用を続けた場合、更新後の規約に同意したものとみなされます。",
+    "s11":"11. 準拠法",
+    "p11":"本規約は開発者の居住する法域の法律に準拠し、同法に従って解釈されます。国際私法の規定は適用しません。",
+    "s12":"12. お問い合わせ",
+    "p12a":"本規約についてのご質問は、こちらまで：",
+    "p12b":"Yuxuan Xiao · rafaelxiao@hotmail.com",
+    "footer.home":"ホーム","footer.privacy":"プライバシーポリシー","footer.terms":"利用規約","footer.support":"サポート",
+    "footer.copy":"© 2025 Yuxuan Xiao. All rights reserved."
+  },
+  "ko": {
+    "meta.title":"이용약관 — BatchCraft",
+    "nav.home":"홈","nav.support":"지원","nav.privacy":"개인정보",
+    "hdr.title":"이용약관","hdr.sub":"시행일: 2025년 4월 · 개발자: Yuxuan Xiao",
+    "s1":"1. 약관의 동의",
+    "p1":"BatchCraft(이하 '본 앱')를 다운로드, 설치 또는 사용함으로써 귀하는 본 약관에 구속되는 데 동의합니다. 동의하지 않는 경우 본 앱을 사용하지 마십시오.",
+    "s2":"2. 최종 사용자 라이선스 계약(EULA)",
+    "p2a":"본 앱의 사용은 Apple의 표준 최종 사용자 라이선스 계약(EULA)에도 적용됩니다. 본 약관과 Apple EULA가 충돌하는 경우 Apple EULA가 우선합니다.",
+    "p2b":"Apple 표준 EULA: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+    "s3":"3. 라이선스",
+    "p3":"개발자는 본 약관과 App Store 이용약관의 Apple 사용 규칙을 준수하는 조건으로, 귀하가 소유하거나 관리하는 Apple 기기에서 본 앱을 사용할 수 있는 제한적·비독점적·양도 불가·철회 가능한 라이선스를 부여합니다.",
+    "s4":"4. 앱 내 구입",
+    "p4a":"본 앱은 추가 기능을 영구히 잠금 해제하는 1회성 'Pro' 구입을 제공합니다. 모든 구입은 Apple이 App Store를 통해 처리하며, 개발자는 결제나 청구 정보를 취급하지 않습니다. 환불은 관련 법령이나 Apple의 환불 정책이 요구하는 경우를 제외하고 제공되지 않습니다.",
+    "p4b":"프로모션 코드는 앱에서 사용할 수 있으며, 발급 시 개발자와 Apple이 정한 조건이 적용됩니다.",
+    "s5":"5. 지적 재산권",
+    "p5a":"본 앱(디자인, 코드, 그래픽, 아이콘, 문서 포함)은 Yuxuan Xiao의 지적 재산이며 저작권법 등으로 보호됩니다. 복제, 수정, 배포, 판매 또는 2차적 저작물 작성은 금지됩니다.",
+    "p5b":"본 앱으로 편집한 사진은 계속 귀하의 소유입니다. 본 앱은 귀하의 콘텐츠에 어떤 권리도 주장하지 않습니다.",
+    "s6":"6. 사용자 콘텐츠",
+    "p6":"앱으로 가져온 모든 사진과 미디어는 기기에서 처리됩니다. 개발자는 귀하의 콘텐츠에 접근할 수 없습니다. 생성·내보낸 콘텐츠에 대한 책임은 전적으로 귀하에게 있습니다.",
+    "s7":"7. 제한",
+    "p7a":"귀하는 다음을 하지 않기로 동의합니다:",
+    "p7li1":"본 앱을 리버스 엔지니어링, 디컴파일 또는 디스어셈블하는 행위",
+    "p7li2":"본 앱의 구입 검증을 우회하거나 우회하려는 행위",
+    "p7li3":"본 앱을 불법 목적으로 사용하는 행위",
+    "p7li4":"본 앱 또는 그 일부를 재배포하는 행위",
+    "s8":"8. 보증의 부인",
+    "p8":"본 앱은 '있는 그대로' 제공되며 명시적·묵시적 보증을 하지 않습니다. 개발자는 앱에 오류가 없거나 중단되지 않거나 유해 요소가 없음을 보증하지 않습니다.",
+    "s9":"9. 책임의 제한",
+    "p9":"관련 법령이 허용하는 최대 범위에서, 개발자는 본 앱 사용과 관련된 간접적·부수적·특별·결과적·징벌적 손해 및 데이터·이익·신용의 손실에 대해 책임지지 않습니다.",
+    "s10":"10. 약관의 변경",
+    "p10":"개발자는 언제든지 본 약관을 업데이트할 권리를 보유하며, 변경된 버전은 이 URL에 게시됩니다. 변경 후 계속 사용하면 업데이트된 약관에 동의한 것으로 간주됩니다.",
+    "s11":"11. 준거법",
+    "p11":"본 약관은 개발자의 거주 관할 법률에 따라 규율되고 해석되며, 국제사법 규정은 적용되지 않습니다.",
+    "s12":"12. 문의",
+    "p12a":"본 약관에 대해 문의하려면:",
+    "p12b":"Yuxuan Xiao · rafaelxiao@hotmail.com",
+    "footer.home":"홈","footer.privacy":"개인정보 처리방침","footer.terms":"이용약관","footer.support":"지원",
+    "footer.copy":"© 2025 Yuxuan Xiao. All rights reserved."
+  },
+  "de": {
+    "meta.title":"Nutzungsbedingungen — BatchCraft",
+    "nav.home":"Start","nav.support":"Support","nav.privacy":"Datenschutz",
+    "hdr.title":"Nutzungsbedingungen","hdr.sub":"Gültig ab: April 2025 · Entwickler: Yuxuan Xiao",
+    "s1":"1. Annahme der Bedingungen",
+    "p1":"Mit dem Herunterladen, Installieren oder Nutzen von BatchCraft („die App“) stimmst du diesen Nutzungsbedingungen zu. Wenn du nicht einverstanden bist, darfst du die App nicht verwenden.",
+    "s2":"2. Endnutzer-Lizenzvertrag (EULA)",
+    "p2a":"Deine Nutzung unterliegt zusätzlich Apples Standard-EULA. Bei Widersprüchen zwischen diesen Bedingungen und Apples EULA geht Apples EULA vor.",
+    "p2b":"Apples Standard-EULA: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+    "s3":"3. Lizenz",
+    "p3":"Der Entwickler gewährt dir eine begrenzte, nicht ausschließliche, nicht übertragbare und widerrufliche Lizenz zur Nutzung der App auf Apple-Geräten, die du besitzt oder kontrollierst – vorbehaltlich dieser Bedingungen und Apples Nutzungsregeln.",
+    "s4":"4. In-App-Käufe",
+    "p4a":"Die App bietet einen einmaligen „Pro“-Kauf, der zusätzliche Funktionen dauerhaft freischaltet. Alle Käufe wickelt Apple über den App Store ab. Der Entwickler verarbeitet keine Zahlungs- oder Rechnungsdaten. Rückerstattungen nur, soweit gesetzlich oder nach Apples Richtlinien vorgeschrieben.",
+    "p4b":"Angebotscodes können in der App eingelöst werden. Es gelten die bei Ausgabe festgelegten Bedingungen von Entwickler und Apple.",
+    "s5":"5. Geistiges Eigentum",
+    "p5a":"Die App einschließlich Design, Code, Grafiken, Symbolen und Dokumentation ist geistiges Eigentum von Yuxuan Xiao und urheberrechtlich geschützt. Kopieren, Verändern, Vertreiben, Verkaufen oder Erstellen abgeleiteter Werke ist untersagt.",
+    "p5b":"Mit der App bearbeitete Fotos bleiben dein Eigentum. Die App erhebt keine Ansprüche auf deine Inhalte.",
+    "s6":"6. Nutzerinhalte",
+    "p6":"Alle importierten Fotos und Medien werden lokal auf deinem Gerät verarbeitet. Der Entwickler hat keinen Zugriff auf deine Inhalte. Du bist allein verantwortlich für die erstellten und exportierten Inhalte.",
+    "s7":"7. Einschränkungen",
+    "p7a":"Du verpflichtest dich, nicht:",
+    "p7li1":"die App zurückzuentwickeln, zu dekompilieren oder zu disassemblieren",
+    "p7li2":"die Kaufprüfung der App zu umgehen oder zu versuchen, sie zu umgehen",
+    "p7li3":"die App für rechtswidrige Zwecke zu nutzen",
+    "p7li4":"die App oder Teile davon weiterzuverbreiten",
+    "s8":"8. Gewährleistungsausschluss",
+    "p8":"Die App wird „wie besehen“ und „wie verfügbar“ ohne jegliche Gewährleistung bereitgestellt. Der Entwickler garantiert nicht, dass die App fehlerfrei, unterbrechungsfrei oder frei von schädlichen Komponenten ist.",
+    "s9":"9. Haftungsbeschränkung",
+    "p9":"Soweit gesetzlich zulässig, haftet der Entwickler nicht für indirekte, zufällige, besondere, Folge- oder Strafschäden sowie für Daten-, Gewinn- oder Rufschäden aus der Nutzung der App.",
+    "s10":"10. Änderungen der Bedingungen",
+    "p10":"Der Entwickler darf diese Bedingungen jederzeit aktualisieren. Die neue Fassung wird unter dieser URL veröffentlicht. Weitere Nutzung nach Änderungen gilt als Zustimmung.",
+    "s11":"11. Anwendbares Recht",
+    "p11":"Es gilt das Recht des Wohnsitzes des Entwicklers, unter Ausschluss kollisionsrechtlicher Regelungen.",
+    "s12":"12. Kontakt",
+    "p12a":"Bei Fragen zu diesen Bedingungen kontaktiere:",
+    "p12b":"Yuxuan Xiao · rafaelxiao@hotmail.com",
+    "footer.home":"Start","footer.privacy":"Datenschutz","footer.terms":"Nutzungsbedingungen","footer.support":"Support",
+    "footer.copy":"© 2025 Yuxuan Xiao. Alle Rechte vorbehalten."
+  },
+  "fr": {
+    "meta.title":"Conditions d'utilisation — BatchCraft",
+    "nav.home":"Accueil","nav.support":"Assistance","nav.privacy":"Confidentialité",
+    "hdr.title":"Conditions d'utilisation","hdr.sub":"Entrée en vigueur : avril 2025 · Développeur : Yuxuan Xiao",
+    "s1":"1. Acceptation des conditions",
+    "p1":"En téléchargeant, installant ou utilisant BatchCraft (« l'app »), vous acceptez d'être lié par ces conditions. Si vous n'acceptez pas une partie de ces conditions, n'utilisez pas l'app.",
+    "s2":"2. Contrat de licence utilisateur final (EULA)",
+    "p2a":"Votre utilisation est aussi régie par l'EULA standard d'Apple. En cas de conflit, l'EULA d'Apple prévaut.",
+    "p2b":"EULA standard d'Apple : https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+    "s3":"3. Licence",
+    "p3":"Le développeur vous accorde une licence limitée, non exclusive, non transférable et révocable pour utiliser l'app sur tout appareil Apple que vous possédez ou contrôlez, sous réserve de ces conditions et des règles d'usage d'Apple.",
+    "s4":"4. Achats intégrés",
+    "p4a":"L'app propose un achat « Pro » unique qui débloque définitivement des fonctions supplémentaires. Tous les achats sont traités par Apple via l'App Store. Le développeur ne traite aucune donnée de paiement. Aucun remboursement, sauf obligation légale ou politique d'Apple.",
+    "p4b":"Les codes promotionnels peuvent être utilisés dans l'app, selon les conditions fixées par le développeur et Apple lors de leur émission.",
+    "s5":"5. Propriété intellectuelle",
+    "p5a":"L'app, y compris son design, son code, ses graphismes, ses icônes et sa documentation, est la propriété intellectuelle de Yuxuan Xiao et protégée par le droit d'auteur. Toute copie, modification, distribution, vente ou œuvre dérivée est interdite.",
+    "p5b":"Les photos que vous modifiez restent votre propriété. L'app ne revendique aucun droit sur votre contenu.",
+    "s6":"6. Contenu utilisateur",
+    "p6":"Toutes les photos et médias importés sont traités localement sur votre appareil. Le développeur n'a pas accès à votre contenu. Vous êtes seul responsable du contenu créé et exporté.",
+    "s7":"7. Restrictions",
+    "p7a":"Vous acceptez de ne pas :",
+    "p7li1":"faire de l'ingénierie inverse, décompiler ou désassembler l'app",
+    "p7li2":"contourner ou tenter de contourner la vérification d'achat",
+    "p7li3":"utiliser l'app à des fins illégales",
+    "p7li4":"redistribuer l'app ou une partie de celle-ci",
+    "s8":"8. Exclusion de garanties",
+    "p8":"L'app est fournie « en l'état » et « selon disponibilité », sans garantie d'aucune sorte. Le développeur ne garantit pas l'absence d'erreurs, d'interruptions ou de composants nuisibles.",
+    "s9":"9. Limitation de responsabilité",
+    "p9":"Dans les limites permises par la loi, le développeur n'est pas responsable des dommages indirects, accessoires, spéciaux, consécutifs ou punitifs, ni des pertes de données, de profits ou de clientèle.",
+    "s10":"10. Modifications des conditions",
+    "p10":"Le développeur peut mettre à jour ces conditions à tout moment. La version actualisée sera publiée à cette adresse. Continuer à utiliser l'app vaut acceptation.",
+    "s11":"11. Droit applicable",
+    "p11":"Ces conditions sont régies par le droit de la juridiction de résidence du développeur, à l'exclusion des règles de conflit de lois.",
+    "s12":"12. Contact",
+    "p12a":"Pour toute question sur ces conditions, contactez :",
+    "p12b":"Yuxuan Xiao · rafaelxiao@hotmail.com",
+    "footer.home":"Accueil","footer.privacy":"Confidentialité","footer.terms":"Conditions d'utilisation","footer.support":"Assistance",
+    "footer.copy":"© 2025 Yuxuan Xiao. Tous droits réservés."
+  },
+  "es": {
+    "meta.title":"Términos de uso — BatchCraft",
+    "nav.home":"Inicio","nav.support":"Soporte","nav.privacy":"Privacidad",
+    "hdr.title":"Términos de uso","hdr.sub":"Fecha de entrada en vigor: abril de 2025 · Desarrollador: Yuxuan Xiao",
+    "s1":"1. Aceptación de los términos",
+    "p1":"Al descargar, instalar o usar BatchCraft («la app»), aceptas quedar vinculado por estos términos. Si no estás de acuerdo con alguna parte, no uses la app.",
+    "s2":"2. Contrato de licencia de usuario final (EULA)",
+    "p2a":"Tu uso también se rige por el EULA estándar de Apple. En caso de conflicto, prevalece el EULA de Apple.",
+    "p2b":"EULA estándar de Apple: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+    "s3":"3. Licencia",
+    "p3":"El desarrollador te concede una licencia limitada, no exclusiva, no transferible y revocable para usar la app en dispositivos Apple que poseas o controles, sujeta a estos términos y a las reglas de uso de Apple.",
+    "s4":"4. Compras dentro de la app",
+    "p4a":"La app ofrece una compra «Pro» única que desbloquea funciones adicionales de forma permanente. Todas las compras las procesa Apple mediante el App Store. El desarrollador no gestiona datos de pago. No hay reembolsos salvo que la ley o las políticas de Apple lo exijan.",
+    "p4b":"Los códigos promocionales pueden canjearse en la app, sujetos a las condiciones fijadas por el desarrollador y Apple al emitirlos.",
+    "s5":"5. Propiedad intelectual",
+    "p5a":"La app, incluidos su diseño, código, gráficos, iconos y documentación, es propiedad intelectual de Yuxuan Xiao y está protegida por derechos de autor. No puedes copiarla, modificarla, distribuirla, venderla ni crear obras derivadas.",
+    "p5b":"Las fotos que edites siguen siendo tuyas. La app no reclama derechos sobre tu contenido.",
+    "s6":"6. Contenido del usuario",
+    "p6":"Todas las fotos y medios que importes se procesan localmente en tu dispositivo. El desarrollador no tiene acceso a tu contenido. Eres el único responsable del contenido que crees y exportes.",
+    "s7":"7. Restricciones",
+    "p7a":"Aceptas no:",
+    "p7li1":"aplicar ingeniería inversa, descompilar o desensamblar la app",
+    "p7li2":"eludir o intentar eludir la verificación de compra",
+    "p7li3":"usar la app con fines ilícitos",
+    "p7li4":"redistribuir la app o parte de ella",
+    "s8":"8. Exención de garantías",
+    "p8":"La app se ofrece «tal cual» y «según disponibilidad», sin garantías de ningún tipo. El desarrollador no garantiza que funcione sin errores, sin interrupciones ni sin componentes dañinos.",
+    "s9":"9. Limitación de responsabilidad",
+    "p9":"En la máxima medida permitida por la ley, el desarrollador no responde de daños indirectos, incidentales, especiales, consecuentes o punitivos, ni de pérdida de datos, beneficios o reputación.",
+    "s10":"10. Cambios en los términos",
+    "p10":"El desarrollador puede actualizar estos términos en cualquier momento. La versión actualizada se publicará en esta URL. Seguir usando la app implica aceptarlos.",
+    "s11":"11. Legislación aplicable",
+    "p11":"Estos términos se rigen por la legislación de la jurisdicción de residencia del desarrollador, sin atender a normas de conflicto de leyes.",
+    "s12":"12. Contacto",
+    "p12a":"Si tienes dudas sobre estos términos, contacta con:",
+    "p12b":"Yuxuan Xiao · rafaelxiao@hotmail.com",
+    "footer.home":"Inicio","footer.privacy":"Privacidad","footer.terms":"Términos de uso","footer.support":"Soporte",
+    "footer.copy":"© 2025 Yuxuan Xiao. Todos los derechos reservados."
+  },
+  "pt-BR": {
+    "meta.title":"Termos de Uso — BatchCraft",
+    "nav.home":"Início","nav.support":"Suporte","nav.privacy":"Privacidade",
+    "hdr.title":"Termos de Uso","hdr.sub":"Data de vigência: abril de 2025 · Desenvolvedor: Yuxuan Xiao",
+    "s1":"1. Aceitação dos termos",
+    "p1":"Ao baixar, instalar ou usar o BatchCraft (“o app”), você concorda com estes Termos de Uso. Se não concordar com alguma parte, não use o app.",
+    "s2":"2. Contrato de Licença de Usuário Final (EULA)",
+    "p2a":"O uso também é regido pelo EULA padrão da Apple. Em caso de conflito, prevalece o EULA da Apple.",
+    "p2b":"EULA padrão da Apple: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+    "s3":"3. Licença",
+    "p3":"O desenvolvedor concede uma licença limitada, não exclusiva, intransferível e revogável para usar o app em aparelhos Apple que você possua ou controle, sujeita a estes termos e às regras de uso da Apple.",
+    "s4":"4. Compras no app",
+    "p4a":"O app oferece uma compra “Pro” única que libera recursos adicionais permanentemente. Todas as compras são processadas pela Apple via App Store. O desenvolvedor não trata dados de pagamento. Não há reembolso, salvo exigência legal ou das políticas da Apple.",
+    "p4b":"Códigos promocionais podem ser resgatados no app, conforme as condições definidas pelo desenvolvedor e pela Apple na emissão.",
+    "s5":"5. Propriedade intelectual",
+    "p5a":"O app, incluindo design, código, gráficos, ícones e documentação, é propriedade intelectual de Yuxuan Xiao e protegido por direitos autorais. Não é permitido copiar, modificar, distribuir, vender ou criar obras derivadas.",
+    "p5b":"As fotos que você edita continuam suas. O app não reivindica direitos sobre seu conteúdo.",
+    "s6":"6. Conteúdo do usuário",
+    "p6":"Todas as fotos e mídias importadas são processadas localmente no aparelho. O desenvolvedor não tem acesso ao seu conteúdo. Você é o único responsável pelo que cria e exporta.",
+    "s7":"7. Restrições",
+    "p7a":"Você concorda em não:",
+    "p7li1":"fazer engenharia reversa, descompilar ou desmontar o app",
+    "p7li2":"contornar ou tentar contornar a verificação de compra",
+    "p7li3":"usar o app para fins ilícitos",
+    "p7li4":"redistribuir o app ou parte dele",
+    "s8":"8. Isenção de garantias",
+    "p8":"O app é fornecido “como está” e “conforme disponível”, sem garantias de qualquer tipo. O desenvolvedor não garante ausência de erros, interrupções ou componentes nocivos.",
+    "s9":"9. Limitação de responsabilidade",
+    "p9":"Na máxima extensão permitida por lei, o desenvolvedor não responde por danos indiretos, incidentais, especiais, consequentes ou punitivos, nem por perda de dados, lucros ou reputação.",
+    "s10":"10. Alterações nos termos",
+    "p10":"O desenvolvedor pode atualizar estes termos a qualquer momento. A versão atualizada será publicada nesta URL. Continuar usando o app significa aceitá-los.",
+    "s11":"11. Lei aplicável",
+    "p11":"Estes termos são regidos pelas leis da jurisdição de residência do desenvolvedor, sem considerar regras de conflito de leis.",
+    "s12":"12. Contato",
+    "p12a":"Se tiver dúvidas sobre estes termos, fale conosco:",
+    "p12b":"Yuxuan Xiao · rafaelxiao@hotmail.com",
+    "footer.home":"Início","footer.privacy":"Política de Privacidade","footer.terms":"Termos de Uso","footer.support":"Suporte",
+    "footer.copy":"© 2025 Yuxuan Xiao. Todos os direitos reservados."
+  },
+  "ru": {
+    "meta.title":"Условия использования — BatchCraft",
+    "nav.home":"Главная","nav.support":"Поддержка","nav.privacy":"Конфиденциальность",
+    "hdr.title":"Условия использования","hdr.sub":"Дата вступления в силу: апрель 2025 г. · Разработчик: Yuxuan Xiao",
+    "s1":"1. Принятие условий",
+    "p1":"Загружая, устанавливая или используя BatchCraft («приложение»), вы соглашаетесь с этими условиями. Если вы не согласны с какой-либо частью, не используйте приложение.",
+    "s2":"2. Лицензионное соглашение с конечным пользователем (EULA)",
+    "p2a":"Использование также регулируется стандартным EULA Apple. При противоречии приоритет имеет EULA Apple.",
+    "p2b":"Стандартный EULA Apple: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+    "s3":"3. Лицензия",
+    "p3":"Разработчик предоставляет ограниченную, неисключительную, непередаваемую и отзывную лицензию на использование приложения на устройствах Apple, которыми вы владеете или управляете, при соблюдении этих условий и правил Apple.",
+    "s4":"4. Встроенные покупки",
+    "p4a":"Приложение предлагает разовую покупку «Pro», навсегда открывающую дополнительные функции. Все покупки обрабатывает Apple через App Store. Разработчик не обрабатывает платёжные данные. Возврат возможен только в случаях, предусмотренных законом или политикой Apple.",
+    "p4b":"Промокоды можно активировать в приложении на условиях, установленных разработчиком и Apple при выпуске.",
+    "s5":"5. Интеллектуальная собственность",
+    "p5a":"Приложение, включая дизайн, код, графику, значки и документацию, является интеллектуальной собственностью Yuxuan Xiao и защищено авторским правом. Копирование, изменение, распространение, продажа и создание производных работ запрещены.",
+    "p5b":"Фотографии, которые вы редактируете, остаются вашей собственностью. Приложение не претендует на права на ваш контент.",
+    "s6":"6. Пользовательский контент",
+    "p6":"Все импортированные фото и медиа обрабатываются локально на устройстве. У разработчика нет доступа к вашему контенту. Ответственность за созданный и экспортированный контент несёте вы.",
+    "s7":"7. Ограничения",
+    "p7a":"Вы обязуетесь не:",
+    "p7li1":"декомпилировать, дизассемблировать приложение или применять обратную разработку",
+    "p7li2":"обходить или пытаться обойти проверку покупки",
+    "p7li3":"использовать приложение в незаконных целях",
+    "p7li4":"распространять приложение или его части",
+    "s8":"8. Отказ от гарантий",
+    "p8":"Приложение предоставляется «как есть» и «по мере доступности», без каких-либо гарантий. Разработчик не гарантирует отсутствие ошибок, перерывов или вредоносных компонентов.",
+    "s9":"9. Ограничение ответственности",
+    "p9":"В максимально допустимой законом степени разработчик не несёт ответственности за косвенные, случайные, особые, последующие или штрафные убытки, а также за потерю данных, прибыли или деловой репутации.",
+    "s10":"10. Изменения условий",
+    "p10":"Разработчик вправе обновлять эти условия в любое время. Новая версия будет опубликована по этому адресу. Продолжение использования означает согласие.",
+    "s11":"11. Применимое право",
+    "p11":"Условия регулируются правом юрисдикции проживания разработчика, без учёта коллизионных норм.",
+    "s12":"12. Контакты",
+    "p12a":"По вопросам об условиях напишите:",
+    "p12b":"Yuxuan Xiao · rafaelxiao@hotmail.com",
+    "footer.home":"Главная","footer.privacy":"Конфиденциальность","footer.terms":"Условия использования","footer.support":"Поддержка",
+    "footer.copy":"© 2025 Yuxuan Xiao. Все права защищены."
+  },
+  "ar": {
+    "meta.title":"شروط الاستخدام — BatchCraft",
+    "nav.home":"الرئيسية","nav.support":"الدعم","nav.privacy":"الخصوصية",
+    "hdr.title":"شروط الاستخدام","hdr.sub":"تاريخ السريان: أبريل 2025 · المطوّر: Yuxuan Xiao",
+    "s1":"1. قبول الشروط",
+    "p1":"بتحميل BatchCraft («التطبيق») أو تثبيته أو استخدامه، فإنك توافق على الالتزام بهذه الشروط. إذا لم توافق على أي جزء منها، فلا تستخدم التطبيق.",
+    "s2":"2. اتفاقية ترخيص المستخدم النهائي (EULA)",
+    "p2a":"يخضع استخدامك أيضًا لاتفاقية الترخيص القياسية من Apple. وعند التعارض، تُعتمد اتفاقية Apple.",
+    "p2b":"اتفاقية Apple القياسية: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+    "s3":"3. الترخيص",
+    "p3":"يمنحك المطوّر ترخيصًا محدودًا وغير حصري وغير قابل للتحويل وقابلًا للإلغاء لاستخدام التطبيق على أجهزة Apple التي تملكها أو تتحكم بها، وفقًا لهذه الشروط وقواعد الاستخدام لدى Apple.",
+    "s4":"4. عمليات الشراء داخل التطبيق",
+    "p4a":"يقدّم التطبيق عملية شراء «Pro» واحدة تفتح ميزات إضافية بشكل دائم. تعالج Apple جميع عمليات الشراء عبر App Store، ولا يتعامل المطوّر مع أي بيانات دفع. لا تُرد المبالغ إلا وفق ما يقتضيه القانون أو سياسات Apple.",
+    "p4b":"يمكن استخدام رموز العرض داخل التطبيق وفق الشروط التي يحددها المطوّر وApple عند الإصدار.",
+    "s5":"5. الملكية الفكرية",
+    "p5a":"التطبيق، بما في ذلك التصميم والرمز والرسومات والأيقونات والوثائق، ملكية فكرية لـ Yuxuan Xiao ومحمي بحقوق النشر. لا يجوز نسخه أو تعديله أو توزيعه أو بيعه أو إنشاء أعمال مشتقة منه.",
+    "p5b":"الصور التي تحررها تبقى ملكك، ولا يطالب التطبيق بأي حقوق على محتواك.",
+    "s6":"6. محتوى المستخدم",
+    "p6":"تُعالج كل الصور والوسائط التي تستوردها محليًا على جهازك. لا يصل المطوّر إلى محتواك، وأنت وحدك مسؤول عن المحتوى الذي تنشئه وتصدّره.",
+    "s7":"7. القيود",
+    "p7a":"توافق على عدم:",
+    "p7li1":"إجراء هندسة عكسية للتطبيق أو فك تجميعه أو تفكيكه",
+    "p7li2":"التحايل على التحقق من الشراء أو محاولة ذلك",
+    "p7li3":"استخدام التطبيق لأي غرض غير قانوني",
+    "p7li4":"إعادة توزيع التطبيق أو أي جزء منه",
+    "s8":"8. إخلاء المسؤولية عن الضمانات",
+    "p8":"يُقدَّم التطبيق «كما هو» و«حسب التوفر» دون أي ضمانات صريحة أو ضمنية. ولا يضمن المطوّر خلوه من الأخطاء أو الانقطاع أو المكونات الضارة.",
+    "s9":"9. حدود المسؤولية",
+    "p9":"إلى أقصى حدّ يسمح به القانون، لا يتحمل المطوّر مسؤولية أي أضرار غير مباشرة أو عرضية أو خاصة أو تبعية أو تأديبية، أو أي فقدان للبيانات أو الأرباح أو السمعة.",
+    "s10":"10. تغييرات الشروط",
+    "p10":"يحق للمطوّر تحديث هذه الشروط في أي وقت، وسيُنشر الإصدار المحدّث على هذا الرابط. استمرار الاستخدام يعني القبول.",
+    "s11":"11. القانون الحاكم",
+    "p11":"تخضع هذه الشروط لقوانين الاختصاص القضائي الذي يقيم فيه المطوّر وتُفسَّر وفقًا لها، دون اعتبار لقواعد تنازع القوانين.",
+    "s12":"12. التواصل",
+    "p12a":"لأي أسئلة حول هذه الشروط، تواصل مع:",
+    "p12b":"Yuxuan Xiao · rafaelxiao@hotmail.com",
+    "footer.home":"الرئيسية","footer.privacy":"سياسة الخصوصية","footer.terms":"شروط الاستخدام","footer.support":"الدعم",
+    "footer.copy":"© 2025 Yuxuan Xiao. جميع الحقوق محفوظة."
+  },
+  "id": {
+    "meta.title":"Ketentuan Penggunaan — BatchCraft",
+    "nav.home":"Beranda","nav.support":"Dukungan","nav.privacy":"Privasi",
+    "hdr.title":"Ketentuan Penggunaan","hdr.sub":"Berlaku sejak: April 2025 · Pengembang: Yuxuan Xiao",
+    "s1":"1. Penerimaan Ketentuan",
+    "p1":"Dengan mengunduh, memasang, atau menggunakan BatchCraft (“aplikasi”), Anda setuju terikat oleh ketentuan ini. Jika tidak setuju, jangan gunakan aplikasi.",
+    "s2":"2. Perjanjian Lisensi Pengguna Akhir (EULA)",
+    "p2a":"Penggunaan Anda juga diatur oleh EULA standar Apple. Jika terjadi pertentangan, EULA Apple yang berlaku.",
+    "p2b":"EULA standar Apple: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+    "s3":"3. Lisensi",
+    "p3":"Pengembang memberi Anda lisensi terbatas, non-eksklusif, tidak dapat dialihkan, dan dapat dicabut untuk menggunakan aplikasi pada perangkat Apple yang Anda miliki atau kendalikan, dengan tunduk pada ketentuan ini dan aturan penggunaan Apple.",
+    "s4":"4. Pembelian Dalam Aplikasi",
+    "p4a":"Aplikasi menawarkan pembelian “Pro” sekali bayar yang membuka fitur tambahan secara permanen. Semua pembelian diproses Apple melalui App Store. Pengembang tidak menangani data pembayaran. Tidak ada pengembalian dana kecuali diwajibkan hukum atau kebijakan Apple.",
+    "p4b":"Kode penawaran dapat ditukarkan di aplikasi, sesuai syarat yang ditetapkan pengembang dan Apple saat diterbitkan.",
+    "s5":"5. Kekayaan Intelektual",
+    "p5a":"Aplikasi, termasuk desain, kode, grafik, ikon, dan dokumentasinya, adalah kekayaan intelektual Yuxuan Xiao dan dilindungi hak cipta. Anda tidak boleh menyalin, mengubah, mendistribusikan, menjual, atau membuat karya turunan.",
+    "p5b":"Foto yang Anda sunting tetap milik Anda. Aplikasi tidak mengklaim hak apa pun atas konten Anda.",
+    "s6":"6. Konten Pengguna",
+    "p6":"Semua foto dan media yang diimpor diproses secara lokal di perangkat Anda. Pengembang tidak memiliki akses ke konten Anda. Anda bertanggung jawab penuh atas konten yang dibuat dan diekspor.",
+    "s7":"7. Pembatasan",
+    "p7a":"Anda setuju untuk tidak:",
+    "p7li1":"melakukan rekayasa balik, dekompilasi, atau pembongkaran aplikasi",
+    "p7li2":"mengakali atau mencoba mengakali verifikasi pembelian",
+    "p7li3":"menggunakan aplikasi untuk tujuan melanggar hukum",
+    "p7li4":"mendistribusikan ulang aplikasi atau bagiannya",
+    "s8":"8. Penafian Jaminan",
+    "p8":"Aplikasi disediakan “sebagaimana adanya” dan “sebagaimana tersedia” tanpa jaminan apa pun. Pengembang tidak menjamin aplikasi bebas kesalahan, tanpa gangguan, atau bebas komponen berbahaya.",
+    "s9":"9. Batasan Tanggung Jawab",
+    "p9":"Sejauh diizinkan hukum, pengembang tidak bertanggung jawab atas kerugian tidak langsung, insidental, khusus, konsekuensial, atau punitif, maupun kehilangan data, keuntungan, atau reputasi.",
+    "s10":"10. Perubahan Ketentuan",
+    "p10":"Pengembang berhak memperbarui ketentuan ini kapan saja. Versi terbaru akan dipublikasikan di URL ini. Penggunaan berkelanjutan berarti menyetujuinya.",
+    "s11":"11. Hukum yang Berlaku",
+    "p11":"Ketentuan ini diatur dan ditafsirkan menurut hukum yurisdiksi tempat pengembang berdomisili, tanpa memperhatikan ketentuan pertentangan hukum.",
+    "s12":"12. Kontak",
+    "p12a":"Jika ada pertanyaan tentang ketentuan ini, hubungi:",
+    "p12b":"Yuxuan Xiao · rafaelxiao@hotmail.com",
+    "footer.home":"Beranda","footer.privacy":"Kebijakan Privasi","footer.terms":"Ketentuan Penggunaan","footer.support":"Dukungan",
+    "footer.copy":"© 2025 Yuxuan Xiao. Hak cipta dilindungi."
+  },
+  "ms": {
+    "meta.title":"Terma Penggunaan — BatchCraft",
+    "nav.home":"Utama","nav.support":"Sokongan","nav.privacy":"Privasi",
+    "hdr.title":"Terma Penggunaan","hdr.sub":"Berkuat kuasa: April 2025 · Pembangun: Yuxuan Xiao",
+    "s1":"1. Penerimaan Terma",
+    "p1":"Dengan memuat turun, memasang atau menggunakan BatchCraft (“aplikasi”), anda bersetuju terikat dengan terma ini. Jika tidak bersetuju, jangan gunakan aplikasi.",
+    "s2":"2. Perjanjian Lesen Pengguna Akhir (EULA)",
+    "p2a":"Penggunaan anda juga tertakluk kepada EULA standard Apple. Jika bercanggah, EULA Apple terpakai.",
+    "p2b":"EULA standard Apple: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+    "s3":"3. Lesen",
+    "p3":"Pembangun memberi anda lesen terhad, bukan eksklusif, tidak boleh dipindah milik dan boleh ditarik balik untuk menggunakan aplikasi pada peranti Apple yang anda miliki atau kawal, tertakluk pada terma ini dan peraturan penggunaan Apple.",
+    "s4":"4. Pembelian Dalam Aplikasi",
+    "p4a":"Aplikasi menawarkan pembelian “Pro” sekali bayar yang membuka ciri tambahan secara kekal. Semua pembelian diproses oleh Apple melalui App Store. Pembangun tidak mengendalikan data pembayaran. Tiada bayaran balik kecuali dikehendaki undang-undang atau polisi Apple.",
+    "p4b":"Kod tawaran boleh ditebus dalam aplikasi, tertakluk pada syarat yang ditetapkan pembangun dan Apple semasa dikeluarkan.",
+    "s5":"5. Harta Intelek",
+    "p5a":"Aplikasi, termasuk reka bentuk, kod, grafik, ikon dan dokumentasi, ialah harta intelek Yuxuan Xiao dan dilindungi hak cipta. Anda tidak boleh menyalin, mengubah, mengedar, menjual atau mencipta karya terbitan.",
+    "p5b":"Foto yang anda sunting kekal milik anda. Aplikasi tidak menuntut apa-apa hak ke atas kandungan anda.",
+    "s6":"6. Kandungan Pengguna",
+    "p6":"Semua foto dan media yang diimport diproses secara setempat pada peranti anda. Pembangun tiada akses kepada kandungan anda. Anda bertanggungjawab sepenuhnya atas kandungan yang dicipta dan dieksport.",
+    "s7":"7. Sekatan",
+    "p7a":"Anda bersetuju untuk tidak:",
+    "p7li1":"melakukan kejuruteraan balik, menyahkompil atau menyahhimpun aplikasi",
+    "p7li2":"memintas atau cuba memintas pengesahan pembelian",
+    "p7li3":"menggunakan aplikasi untuk tujuan haram",
+    "p7li4":"mengedarkan semula aplikasi atau mana-mana bahagiannya",
+    "s8":"8. Penafian Waranti",
+    "p8":"Aplikasi disediakan “seadanya” dan “sebagaimana tersedia” tanpa sebarang waranti. Pembangun tidak menjamin aplikasi bebas ralat, tanpa gangguan atau bebas komponen berbahaya.",
+    "s9":"9. Had Liabiliti",
+    "p9":"Setakat yang dibenarkan undang-undang, pembangun tidak bertanggungjawab atas kerosakan tidak langsung, sampingan, khas, berbangkit atau punitif, atau kehilangan data, keuntungan atau reputasi.",
+    "s10":"10. Perubahan Terma",
+    "p10":"Pembangun berhak mengemas kini terma ini pada bila-bila masa. Versi terkini akan disiarkan di URL ini. Penggunaan berterusan bermaksud penerimaan.",
+    "s11":"11. Undang-undang Yang Mentadbir",
+    "p11":"Terma ini ditadbir dan ditafsir menurut undang-undang bidang kuasa tempat pembangun bermastautin, tanpa mengambil kira peruntukan konflik undang-undang.",
+    "s12":"12. Hubungi",
+    "p12a":"Jika ada soalan tentang terma ini, hubungi:",
+    "p12b":"Yuxuan Xiao · rafaelxiao@hotmail.com",
+    "footer.home":"Utama","footer.privacy":"Dasar Privasi","footer.terms":"Terma Penggunaan","footer.support":"Sokongan",
+    "footer.copy":"© 2025 Yuxuan Xiao. Hak cipta terpelihara."
+  },
+  "tr": {
+    "meta.title":"Kullanım Koşulları — BatchCraft",
+    "nav.home":"Ana sayfa","nav.support":"Destek","nav.privacy":"Gizlilik",
+    "hdr.title":"Kullanım Koşulları","hdr.sub":"Yürürlük tarihi: Nisan 2025 · Geliştirici: Yuxuan Xiao",
+    "s1":"1. Koşulların Kabulü",
+    "p1":"BatchCraft'ı (“uygulama”) indirerek, kurarak veya kullanarak bu koşullara bağlı kalmayı kabul edersiniz. Kabul etmiyorsanız uygulamayı kullanmayın.",
+    "s2":"2. Son Kullanıcı Lisans Sözleşmesi (EULA)",
+    "p2a":"Kullanımınız ayrıca Apple'ın standart EULA'sına tabidir. Çelişki halinde Apple EULA'sı geçerlidir.",
+    "p2b":"Apple standart EULA: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+    "s3":"3. Lisans",
+    "p3":"Geliştirici, bu koşullara ve Apple'ın kullanım kurallarına uymanız kaydıyla, sahip olduğunuz veya kontrol ettiğiniz Apple cihazlarında uygulamayı kullanmanız için sınırlı, münhasır olmayan, devredilemez ve geri alınabilir bir lisans verir.",
+    "s4":"4. Uygulama İçi Satın Alımlar",
+    "p4a":"Uygulama, ek özellikleri kalıcı olarak açan tek seferlik bir “Pro” satın alımı sunar. Tüm satın alımlar Apple tarafından App Store üzerinden işlenir. Geliştirici ödeme verilerini işlemez. Yasal zorunluluk veya Apple politikaları dışında iade yapılmaz.",
+    "p4b":"Promosyon kodları uygulamada kullanılabilir; veriliş anında geliştirici ve Apple'ın belirlediği koşullar geçerlidir.",
+    "s5":"5. Fikri Mülkiyet",
+    "p5a":"Uygulama; tasarımı, kodu, grafikleri, simgeleri ve belgeleriyle birlikte Yuxuan Xiao'nun fikri mülkiyetidir ve telif hakkıyla korunur. Kopyalanamaz, değiştirilemez, dağıtılamaz, satılamaz veya türev eser oluşturulamaz.",
+    "p5b":"Düzenlediğiniz fotoğraflar sizin mülkünüz olarak kalır. Uygulama içeriğiniz üzerinde hak iddia etmez.",
+    "s6":"6. Kullanıcı İçeriği",
+    "p6":"İçe aktardığınız tüm fotoğraf ve medya cihazınızda işlenir. Geliştiricinin içeriğinize erişimi yoktur. Oluşturduğunuz ve dışa aktardığınız içerikten yalnızca siz sorumlusunuz.",
+    "s7":"7. Kısıtlamalar",
+    "p7a":"Şunları yapmamayı kabul edersiniz:",
+    "p7li1":"uygulamada tersine mühendislik yapmak, kaynak koda dönüştürmek veya parçalamak",
+    "p7li2":"satın alma doğrulamasını atlatmak veya atlatmaya çalışmak",
+    "p7li3":"uygulamayı yasa dışı amaçlarla kullanmak",
+    "p7li4":"uygulamayı veya bir bölümünü yeniden dağıtmak",
+    "s8":"8. Garanti Reddi",
+    "p8":"Uygulama “olduğu gibi” ve “mevcut olduğu şekilde” sunulur, hiçbir garanti verilmez. Geliştirici hatasızlık, kesintisizlik veya zararlı bileşen bulunmaması garantisi vermez.",
+    "s9":"9. Sorumluluğun Sınırlandırılması",
+    "p9":"Yasaların izin verdiği azami ölçüde geliştirici; dolaylı, arızi, özel, sonuçsal veya cezai zararlardan ya da veri, kâr veya itibar kaybından sorumlu değildir.",
+    "s10":"10. Koşullarda Değişiklik",
+    "p10":"Geliştirici bu koşulları istediği zaman güncelleyebilir. Güncel sürüm bu adreste yayınlanır. Kullanmaya devam etmek kabul sayılır.",
+    "s11":"11. Uygulanacak Hukuk",
+    "p11":"Bu koşullar, kanunlar ihtilafı kuralları hariç olmak üzere geliştiricinin ikamet ettiği yargı bölgesinin hukukuna tabidir.",
+    "s12":"12. İletişim",
+    "p12a":"Bu koşullarla ilgili sorularınız için:",
+    "p12b":"Yuxuan Xiao · rafaelxiao@hotmail.com",
+    "footer.home":"Ana sayfa","footer.privacy":"Gizlilik Politikası","footer.terms":"Kullanım Koşulları","footer.support":"Destek",
+    "footer.copy":"© 2025 Yuxuan Xiao. Tüm hakları saklıdır."
+  },
+  "nb": {
+    "meta.title":"Bruksvilkår — BatchCraft",
+    "nav.home":"Hjem","nav.support":"Støtte","nav.privacy":"Personvern",
+    "hdr.title":"Bruksvilkår","hdr.sub":"Gyldig fra: april 2025 · Utvikler: Yuxuan Xiao",
+    "s1":"1. Godkjenning av vilkårene",
+    "p1":"Ved å laste ned, installere eller bruke BatchCraft («appen») godtar du disse vilkårene. Godtar du ikke dem, må du ikke bruke appen.",
+    "s2":"2. Sluttbrukerlisens (EULA)",
+    "p2a":"Bruken er også underlagt Apples standard-EULA. Ved konflikt går Apples EULA foran.",
+    "p2b":"Apples standard-EULA: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+    "s3":"3. Lisens",
+    "p3":"Utvikleren gir deg en begrenset, ikke-eksklusiv, ikke-overførbar og tilbakekallbar lisens til å bruke appen på Apple-enheter du eier eller kontrollerer, forutsatt at du følger disse vilkårene og Apples bruksregler.",
+    "s4":"4. Kjøp i appen",
+    "p4a":"Appen tilbyr et engangskjøp av «Pro» som låser opp flere funksjoner permanent. Alle kjøp behandles av Apple via App Store. Utvikleren håndterer ingen betalingsdata. Refusjon gis bare når lov eller Apples retningslinjer krever det.",
+    "p4b":"Tilbudskoder kan løses inn i appen, på vilkår fastsatt av utvikleren og Apple ved utstedelse.",
+    "s5":"5. Immaterielle rettigheter",
+    "p5a":"Appen, inkludert design, kode, grafikk, ikoner og dokumentasjon, er Yuxuan Xiaos immaterielle eiendom og beskyttes av opphavsrett. Kopiering, endring, distribusjon, salg eller avledede verk er ikke tillatt.",
+    "p5b":"Bilder du redigerer, forblir dine. Appen krever ingen rettigheter til innholdet ditt.",
+    "s6":"6. Brukerinnhold",
+    "p6":"Alle bilder og medier du importerer, behandles lokalt på enheten. Utvikleren har ingen tilgang til innholdet ditt. Du er alene ansvarlig for innhold du lager og eksporterer.",
+    "s7":"7. Begrensninger",
+    "p7a":"Du godtar å ikke:",
+    "p7li1":"reverse-engineere, dekompilere eller disassemblere appen",
+    "p7li2":"omgå eller forsøke å omgå kjøpsverifiseringen",
+    "p7li3":"bruke appen til ulovlige formål",
+    "p7li4":"videredistribuere appen eller deler av den",
+    "s8":"8. Ansvarsfraskrivelse",
+    "p8":"Appen leveres «som den er» og «som tilgjengelig», uten garantier av noe slag. Utvikleren garanterer ikke at appen er feilfri, uten avbrudd eller fri for skadelige komponenter.",
+    "s9":"9. Ansvarsbegrensning",
+    "p9":"Så langt loven tillater, er utvikleren ikke ansvarlig for indirekte, tilfeldige, spesielle, følge- eller straffeskader, eller tap av data, fortjeneste eller omdømme.",
+    "s10":"10. Endringer i vilkårene",
+    "p10":"Utvikleren kan oppdatere vilkårene når som helst. Oppdatert versjon publiseres på denne URL-en. Fortsatt bruk betyr at du godtar dem.",
+    "s11":"11. Gjeldende lov",
+    "p11":"Vilkårene reguleres av loven i jurisdiksjonen der utvikleren bor, uten hensyn til lovvalgsregler.",
+    "s12":"12. Kontakt",
+    "p12a":"Spørsmål om vilkårene kan sendes til:",
+    "p12b":"Yuxuan Xiao · rafaelxiao@hotmail.com",
+    "footer.home":"Hjem","footer.privacy":"Personvernerklæring","footer.terms":"Bruksvilkår","footer.support":"Støtte",
+    "footer.copy":"© 2025 Yuxuan Xiao. Med enerett."
+  },
+  "nl": {
+    "meta.title":"Gebruiksvoorwaarden — BatchCraft",
+    "nav.home":"Start","nav.support":"Ondersteuning","nav.privacy":"Privacy",
+    "hdr.title":"Gebruiksvoorwaarden","hdr.sub":"Ingangsdatum: april 2025 · Ontwikkelaar: Yuxuan Xiao",
+    "s1":"1. Aanvaarding van de voorwaarden",
+    "p1":"Door BatchCraft (‘de app’) te downloaden, installeren of gebruiken, ga je akkoord met deze voorwaarden. Ben je het niet eens, gebruik de app dan niet.",
+    "s2":"2. Eindgebruikerslicentie (EULA)",
+    "p2a":"Je gebruik valt ook onder Apple's standaard-EULA. Bij strijd prevaleert Apple's EULA.",
+    "p2b":"Apple's standaard-EULA: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+    "s3":"3. Licentie",
+    "p3":"De ontwikkelaar verleent je een beperkte, niet-exclusieve, niet-overdraagbare en herroepbare licentie om de app te gebruiken op Apple-apparaten die je bezit of beheert, mits je deze voorwaarden en Apple's gebruiksregels naleeft.",
+    "s4":"4. Aankopen in de app",
+    "p4a":"De app biedt een eenmalige ‘Pro’-aankoop die extra functies permanent ontgrendelt. Alle aankopen worden door Apple via de App Store verwerkt. De ontwikkelaar verwerkt geen betaalgegevens. Restitutie alleen zoals vereist door wet of Apple-beleid.",
+    "p4b":"Aanbiedingscodes kunnen in de app worden ingewisseld, volgens de voorwaarden die ontwikkelaar en Apple bij uitgifte bepalen.",
+    "s5":"5. Intellectueel eigendom",
+    "p5a":"De app, inclusief ontwerp, code, graphics, pictogrammen en documentatie, is intellectueel eigendom van Yuxuan Xiao en auteursrechtelijk beschermd. Kopiëren, wijzigen, verspreiden, verkopen of afgeleide werken maken is niet toegestaan.",
+    "p5b":"Foto's die je bewerkt blijven van jou. De app claimt geen rechten op je inhoud.",
+    "s6":"6. Gebruikersinhoud",
+    "p6":"Alle foto's en media die je importeert worden lokaal op je apparaat verwerkt. De ontwikkelaar heeft geen toegang tot je inhoud. Je bent zelf verantwoordelijk voor wat je maakt en exporteert.",
+    "s7":"7. Beperkingen",
+    "p7a":"Je gaat ermee akkoord niet:",
+    "p7li1":"de app te reverse-engineeren, decompileren of disassembleren",
+    "p7li2":"de aankoopverificatie te omzeilen of te proberen omzeilen",
+    "p7li3":"de app voor onwettige doeleinden te gebruiken",
+    "p7li4":"de app of delen daarvan te herdistribueren",
+    "s8":"8. Uitsluiting van garanties",
+    "p8":"De app wordt geleverd ‘zoals hij is’ en ‘zoals beschikbaar’, zonder enige garantie. De ontwikkelaar garandeert niet dat de app foutloos, ononderbroken of vrij van schadelijke onderdelen is.",
+    "s9":"9. Beperking van aansprakelijkheid",
+    "p9":"Voor zover wettelijk toegestaan is de ontwikkelaar niet aansprakelijk voor indirecte, incidentele, bijzondere, gevolg- of strafschade, of verlies van gegevens, winst of reputatie.",
+    "s10":"10. Wijzigingen van de voorwaarden",
+    "p10":"De ontwikkelaar kan deze voorwaarden altijd bijwerken. De nieuwe versie verschijnt op deze URL. Blijven gebruiken betekent acceptatie.",
+    "s11":"11. Toepasselijk recht",
+    "p11":"Deze voorwaarden vallen onder het recht van de jurisdictie waar de ontwikkelaar woont, zonder verwijzingsregels.",
+    "s12":"12. Contact",
+    "p12a":"Vragen over deze voorwaarden kun je sturen naar:",
+    "p12b":"Yuxuan Xiao · rafaelxiao@hotmail.com",
+    "footer.home":"Start","footer.privacy":"Privacybeleid","footer.terms":"Gebruiksvoorwaarden","footer.support":"Ondersteuning",
+    "footer.copy":"© 2025 Yuxuan Xiao. Alle rechten voorbehouden."
+  },
+  "vi": {
+    "meta.title":"Điều khoản sử dụng — BatchCraft",
+    "nav.home":"Trang chủ","nav.support":"Hỗ trợ","nav.privacy":"Quyền riêng tư",
+    "hdr.title":"Điều khoản sử dụng","hdr.sub":"Ngày hiệu lực: tháng 4 năm 2025 · Nhà phát triển: Yuxuan Xiao",
+    "s1":"1. Chấp nhận điều khoản",
+    "p1":"Khi tải xuống, cài đặt hoặc sử dụng BatchCraft (“ứng dụng”), bạn đồng ý bị ràng buộc bởi các điều khoản này. Nếu không đồng ý, vui lòng không sử dụng ứng dụng.",
+    "s2":"2. Thỏa thuận cấp phép người dùng cuối (EULA)",
+    "p2a":"Việc sử dụng cũng tuân theo EULA tiêu chuẩn của Apple. Nếu có xung đột, EULA của Apple được ưu tiên.",
+    "p2b":"EULA tiêu chuẩn của Apple: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+    "s3":"3. Giấy phép",
+    "p3":"Nhà phát triển cấp cho bạn giấy phép có giới hạn, không độc quyền, không chuyển nhượng và có thể thu hồi để dùng ứng dụng trên thiết bị Apple bạn sở hữu hoặc kiểm soát, với điều kiện tuân thủ các điều khoản này và quy tắc sử dụng của Apple.",
+    "s4":"4. Mua trong ứng dụng",
+    "p4a":"Ứng dụng cung cấp giao dịch “Pro” mua một lần, mở khóa vĩnh viễn các tính năng bổ sung. Mọi giao dịch do Apple xử lý qua App Store. Nhà phát triển không xử lý dữ liệu thanh toán. Không hoàn tiền trừ khi luật hoặc chính sách của Apple yêu cầu.",
+    "p4b":"Mã ưu đãi có thể dùng trong ứng dụng, theo điều kiện do nhà phát triển và Apple đặt ra khi phát hành.",
+    "s5":"5. Sở hữu trí tuệ",
+    "p5a":"Ứng dụng, gồm thiết kế, mã nguồn, đồ họa, biểu tượng và tài liệu, là tài sản trí tuệ của Yuxuan Xiao và được bảo hộ bản quyền. Không được sao chép, sửa đổi, phân phối, bán hoặc tạo tác phẩm phái sinh.",
+    "p5b":"Ảnh bạn chỉnh sửa vẫn thuộc về bạn. Ứng dụng không đòi quyền gì đối với nội dung của bạn.",
+    "s6":"6. Nội dung người dùng",
+    "p6":"Mọi ảnh và media bạn nhập đều được xử lý cục bộ trên thiết bị. Nhà phát triển không truy cập được nội dung của bạn. Bạn chịu trách nhiệm hoàn toàn về nội dung mình tạo và xuất.",
+    "s7":"7. Hạn chế",
+    "p7a":"Bạn đồng ý không:",
+    "p7li1":"dịch ngược, biên dịch ngược hoặc tháo rời ứng dụng",
+    "p7li2":"vượt qua hoặc tìm cách vượt qua kiểm tra mua hàng",
+    "p7li3":"dùng ứng dụng cho mục đích trái pháp luật",
+    "p7li4":"phân phối lại ứng dụng hoặc bất kỳ phần nào",
+    "s8":"8. Từ chối bảo đảm",
+    "p8":"Ứng dụng được cung cấp “nguyên trạng” và “theo khả dụng”, không kèm bảo đảm nào. Nhà phát triển không bảo đảm ứng dụng không lỗi, không gián đoạn hay không có thành phần gây hại.",
+    "s9":"9. Giới hạn trách nhiệm",
+    "p9":"Trong phạm vi pháp luật cho phép, nhà phát triển không chịu trách nhiệm cho thiệt hại gián tiếp, ngẫu nhiên, đặc biệt, hệ quả hoặc trừng phạt, hay mất mát dữ liệu, lợi nhuận, uy tín.",
+    "s10":"10. Thay đổi điều khoản",
+    "p10":"Nhà phát triển có quyền cập nhật các điều khoản này bất cứ lúc nào. Bản mới sẽ được đăng tại URL này. Tiếp tục sử dụng nghĩa là chấp nhận.",
+    "s11":"11. Luật áp dụng",
+    "p11":"Các điều khoản này được điều chỉnh bởi pháp luật nơi nhà phát triển cư trú, không áp dụng quy tắc xung đột pháp luật.",
+    "s12":"12. Liên hệ",
+    "p12a":"Nếu có câu hỏi về điều khoản này, vui lòng liên hệ:",
+    "p12b":"Yuxuan Xiao · rafaelxiao@hotmail.com",
+    "footer.home":"Trang chủ","footer.privacy":"Chính sách quyền riêng tư","footer.terms":"Điều khoản sử dụng","footer.support":"Hỗ trợ",
+    "footer.copy":"© 2025 Yuxuan Xiao. Bảo lưu mọi quyền."
+  },
+  "th": {
+    "meta.title":"ข้อกำหนดการใช้งาน — BatchCraft",
+    "nav.home":"หน้าแรก","nav.support":"ช่วยเหลือ","nav.privacy":"ความเป็นส่วนตัว",
+    "hdr.title":"ข้อกำหนดการใช้งาน","hdr.sub":"วันที่มีผล: เมษายน 2025 · ผู้พัฒนา: Yuxuan Xiao",
+    "s1":"1. การยอมรับข้อกำหนด",
+    "p1":"การดาวน์โหลด ติดตั้ง หรือใช้งาน BatchCraft (“แอป”) ถือว่าคุณยอมรับข้อกำหนดเหล่านี้ หากไม่ยอมรับส่วนใด โปรดอย่าใช้แอป",
+    "s2":"2. สัญญาอนุญาตผู้ใช้ปลายทาง (EULA)",
+    "p2a":"การใช้งานยังอยู่ภายใต้ EULA มาตรฐานของ Apple หากขัดแย้งกัน ให้ EULA ของ Apple มีผลเหนือกว่า",
+    "p2b":"EULA มาตรฐานของ Apple: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+    "s3":"3. สิทธิการใช้งาน",
+    "p3":"ผู้พัฒนาให้สิทธิแบบจำกัด ไม่ผูกขาด โอนไม่ได้ และเพิกถอนได้ ในการใช้แอปบนอุปกรณ์ Apple ที่คุณเป็นเจ้าของหรือควบคุม ภายใต้ข้อกำหนดเหล่านี้และกฎการใช้งานของ Apple",
+    "s4":"4. การซื้อในแอป",
+    "p4a":"แอปมีการซื้อ “Pro” ครั้งเดียวที่ปลดล็อกฟีเจอร์เพิ่มเติมถาวร การซื้อทั้งหมดดำเนินการโดย Apple ผ่าน App Store ผู้พัฒนาไม่ได้จัดการข้อมูลการชำระเงิน จะไม่มีการคืนเงินเว้นแต่กฎหมายหรือนโยบายของ Apple กำหนด",
+    "p4b":"โค้ดส่วนลดใช้ได้ในแอป ตามเงื่อนไขที่ผู้พัฒนาและ Apple กำหนดตอนออกโค้ด",
+    "s5":"5. ทรัพย์สินทางปัญญา",
+    "p5a":"แอป รวมถึงการออกแบบ โค้ด กราฟิก ไอคอน และเอกสาร เป็นทรัพย์สินทางปัญญาของ Yuxuan Xiao และได้รับความคุ้มครองลิขสิทธิ์ ห้ามคัดลอก ดัดแปลง เผยแพร่ ขาย หรือสร้างงานดัดแปลง",
+    "p5b":"รูปที่คุณแก้ไขยังเป็นสมบัติของคุณ แอปไม่เรียกร้องสิทธิใด ๆ ในเนื้อหาของคุณ",
+    "s6":"6. เนื้อหาของผู้ใช้",
+    "p6":"รูปและสื่อทั้งหมดที่คุณนำเข้าจะประมวลผลบนอุปกรณ์ของคุณ ผู้พัฒนาไม่สามารถเข้าถึงเนื้อหาของคุณ คุณรับผิดชอบเนื้อหาที่สร้างและส่งออกเองทั้งหมด",
+    "s7":"7. ข้อจำกัด",
+    "p7a":"คุณตกลงที่จะไม่:",
+    "p7li1":"ทำวิศวกรรมย้อนกลับ แยกคอมไพล์ หรือแยกแอสเซมบลีของแอป",
+    "p7li2":"หลบเลี่ยงหรือพยายามหลบเลี่ยงการตรวจสอบการซื้อ",
+    "p7li3":"ใช้แอปในทางที่ผิดกฎหมาย",
+    "p7li4":"เผยแพร่แอปหรือส่วนใดส่วนหนึ่งซ้ำ",
+    "s8":"8. การปฏิเสธการรับประกัน",
+    "p8":"แอปให้บริการ “ตามสภาพ” และ “ตามที่มีให้” โดยไม่มีการรับประกันใด ๆ ผู้พัฒนาไม่รับประกันว่าแอปจะไม่มีข้อผิดพลาด ไม่หยุดชะงัก หรือไม่มีองค์ประกอบที่เป็นอันตราย",
+    "s9":"9. ข้อจำกัดความรับผิด",
+    "p9":"ตามขอบเขตสูงสุดที่กฎหมายอนุญาต ผู้พัฒนาจะไม่รับผิดชอบต่อความเสียหายทางอ้อม โดยบังเอิญ พิเศษ สืบเนื่อง หรือเชิงลงโทษ รวมถึงการสูญเสียข้อมูล กำไร หรือชื่อเสียง",
+    "s10":"10. การเปลี่ยนแปลงข้อกำหนด",
+    "p10":"ผู้พัฒนาขอสงวนสิทธิ์ปรับปรุงข้อกำหนดเหล่านี้ได้ทุกเมื่อ ฉบับปรับปรุงจะเผยแพร่ที่ URL นี้ การใช้งานต่อถือว่ายอมรับ",
+    "s11":"11. กฎหมายที่ใช้บังคับ",
+    "p11":"ข้อกำหนดนี้อยู่ภายใต้และตีความตามกฎหมายของเขตอำนาจที่ผู้พัฒนาพำนัก โดยไม่คำนึงถึงข้อกำหนดว่าด้วยความขัดแย้งของกฎหมาย",
+    "s12":"12. ติดต่อ",
+    "p12a":"หากมีคำถามเกี่ยวกับข้อกำหนดนี้ โปรดติดต่อ:",
+    "p12b":"Yuxuan Xiao · rafaelxiao@hotmail.com",
+    "footer.home":"หน้าแรก","footer.privacy":"นโยบายความเป็นส่วนตัว","footer.terms":"ข้อกำหนดการใช้งาน","footer.support":"ช่วยเหลือ",
+    "footer.copy":"© 2025 Yuxuan Xiao สงวนลิขสิทธิ์"
+  }
+};
+
+(function () {
+  const langs = Object.keys(I18N);
+  const params = new URLSearchParams(location.search);
+  const stored = localStorage.getItem("bc.lang");
+  const nav = navigator.language || "en";
+  const guess = params.get("lang") || stored ||
+    (I18N[nav] ? nav : null) ||
+    (nav.startsWith("zh") ? (nav.includes("TW") || nav.includes("HK") ? "zh-Hant" : "zh-Hans") : null) ||
+    (nav.split("-")[0] === "pt" ? "pt-BR" : null) || "en";
+  const lang = I18N[guess] ? guess : "en";
+
+  const select = document.getElementById("lang");
+  langs.forEach(function (code) {
+    const opt = document.createElement("option");
+    opt.value = code; opt.textContent = NAMES[code] || code;
+    select.appendChild(opt);
+  });
+  select.value = lang;
+
+  function apply(code) {
+    const dict = I18N[code] || I18N.en;
+    document.documentElement.lang = code;
+    document.documentElement.dir = code === "ar" ? "rtl" : "ltr";
+    document.title = dict["meta.title"];
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      const v = dict[el.getAttribute("data-i18n")];
+      if (v) el.textContent = v;
+    });
+    localStorage.setItem("bc.lang", code);
+  }
+
+  apply(lang);
+  select.addEventListener("change", function () { apply(select.value); });
+})();
+</script>
 
 </body>
 </html>
